@@ -2,7 +2,7 @@
   description = "NixOS configuration for my desktops, laptops, and local network.";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-2605.url = "github:NixOS/nixpkgs/nixos-26.05";
 
     nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi";

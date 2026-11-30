@@ -212,15 +212,16 @@ nixos-rebuild boot --target-host alpha.edwardh.dev --sudo --no-reexec --flake .#
 Build the nixos configurations for all machines, without deploying.
 
 ```bash
-nixos-rebuild build --flake .#edward-desktop
-nixos-rebuild build --flake .#edward-laptop
-nixos-rebuild build --flake .#gateway-alpha
-nixos-rebuild build --flake .#rpi4-alpha
-nixos-rebuild build --flake .#rpi4-bravo
-nixos-rebuild build --flake .#rpi5-alpha
-nixos-rebuild build --flake .#rpi5-bravo
-nixos-rebuild build --flake .#rpi5-charlie
-nixos-rebuild build --flake .#aws-alpha
+nixos-rebuild build --flake .#edward-desktop & 
+nixos-rebuild build --flake .#edward-laptop & 
+nixos-rebuild build --flake .#gateway-alpha & 
+nixos-rebuild build --flake .#rpi4-alpha & 
+nixos-rebuild build --flake .#rpi4-bravo & 
+nixos-rebuild build --flake .#rpi5-alpha & 
+nixos-rebuild build --flake .#rpi5-bravo & 
+nixos-rebuild build --flake .#rpi5-charlie & 
+nixos-rebuild build --flake .#aws-alpha & 
+wait
 ```
 
 ### clean
@@ -242,11 +243,12 @@ ssh alpha.edwardh.dev -p 26 sudo nix-collect-garbage -d --quiet
 Reboot servers.
 
 ```bash
-ssh alpha.edwardh.dev -p 26 sudo systemctl reboot
-ssh alpha.rpi4.lan -p 26 sudo systemctl reboot
-ssh bravo.rpi4.lan -p 26 sudo systemctl reboot
-ssh alpha.rpi5.lan -p 26 sudo systemctl reboot
-ssh bravo.rpi5.lan -p 26 sudo systemctl reboot
-ssh charlie.rpi5.lan -p 26 sudo systemctl reboot
+ssh alpha.edwardh.dev -p 26 sudo systemctl reboot &
+ssh alpha.rpi4.lan -p 26 sudo systemctl reboot &
+ssh bravo.rpi4.lan -p 26 sudo systemctl reboot &
+ssh alpha.rpi5.lan -p 26 sudo systemctl reboot &
+ssh bravo.rpi5.lan -p 26 sudo systemctl reboot &
+ssh charlie.rpi5.lan -p 26 sudo systemctl reboot &
+wait
 ssh alpha.gateway.lan -p 26 sudo systemctl reboot
 ```
