@@ -142,7 +142,7 @@
           automatic-location = true;
         };
         "org/gnome/shell/extensions/display-brightness-ddcutil" = {
-          ddcutil-binary-path = "${pkgs.ddcutil}/bin/ddcutil";
+          ddcutil-binary-path = lib.getExe pkgs.ddcutil;
           button-location = lib.gvariant.mkInt32 1; # system menu
           position-system-menu = lib.gvariant.mkDouble 2.0;
           hide-system-indicator = true;

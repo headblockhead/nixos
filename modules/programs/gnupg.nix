@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   programs.gnupg.agent = {
     enable = true;
@@ -6,7 +6,7 @@
   };
   programs.git.config = {
     commit.gpgsign = true;
-    gpg.program = "${pkgs.gnupg}/bin/gpg";
+    gpg.program = lib.getExe pkgs.gnupg;
     tag.gpgsign = true;
   };
 }

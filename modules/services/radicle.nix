@@ -1,5 +1,6 @@
 {
   inputs,
+  pkgs,
   lib,
   config,
   radicleAlias,
@@ -73,7 +74,8 @@ in
     before = [ "sysinit-reactivation.target" ];
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "${lib.getExe' config.services.radicle.package "rad"} seed ${builtins.concatStringsSep " " radiclePrefixedRepoIDs}";
+      ExecStartPre = "${lib.getExe' pkgs.coreutils "sleep"} 1";
+      ExecStart = "${lib.getExe config.services.radicle.package} seed ${builtins.concatStringsSep " " radiclePrefixedRepoIDs}";
       User = config.systemd.services.radicle-node.serviceConfig.User;
       Group = config.systemd.services.radicle-node.serviceConfig.Group;
       Environment = lib.toShellVars {

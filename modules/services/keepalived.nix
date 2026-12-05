@@ -1,10 +1,10 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   services.keepalived = {
     enable = true;
     vrrpScripts.check_haproxy = {
       script = "${pkgs.writeShellScript "check-haproxy-is-running.sh" ''
-        ${pkgs.killall}/bin/killall -0 haproxy
+        ${lib.getExe pkgs.killall} -0 haproxy
       ''}";
       interval = 2;
     };
