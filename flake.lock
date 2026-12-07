@@ -420,11 +420,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796410677,
-        "narHash": "sha256-r5PUG4K5lr530RAk6wEEWRXCeOhrUBQb9la7jcggyps=",
+        "lastModified": 1796581518,
+        "narHash": "sha256-jDu9GsGt2W795SUcD2yZTTe+XbjMdUqBY9Cp1xrAYD0=",
         "owner": "nvmd",
         "repo": "nixos-raspberrypi",
-        "rev": "f00bfb1d901328a8f4c159ad635e303e17f06313",
+        "rev": "18a3c345367561211dd0bd24d5d1217fe0493569",
         "type": "github"
       },
       "original": {
@@ -451,11 +451,11 @@
     },
     "nixpkgs-2605": {
       "locked": {
-        "lastModified": 1796369363,
-        "narHash": "sha256-ZFSdGT2a6iMRkmZY7tVc6Tuxuh2+udijk/COzwU+9Uo=",
+        "lastModified": 1796497007,
+        "narHash": "sha256-OLXAYm7X3o5DT6GcQrD/RzZ5EzR1gPrAja/KVTvVoYI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "64ac961a07ffd23b52f06ae9f6e6fc84dad7906e",
+        "rev": "3c1b4aef12b6d7161428c0a4caf721a9ebc69277",
         "type": "github"
       },
       "original": {
@@ -668,11 +668,11 @@
         "timeless-fonts-src": "timeless-fonts-src"
       },
       "locked": {
-        "lastModified": 1796479742,
-        "narHash": "sha256-X8x03FrnMJDs8IAvEslYoX433/tgr1k1Y0EpIxTBknY=",
+        "lastModified": 1796585069,
+        "narHash": "sha256-bUlDr82Ob0SeiBQXXmXxbD5dWjws+lRCpTzcqBZ9JMc=",
         "ref": "refs/heads/master",
-        "rev": "65109580fcb2696bc889ebc1f6a1e6f16e3dcf6c",
-        "revCount": 7074,
+        "rev": "72d6d2d2b24f789b2db6016f59b3f6c0964be053",
+        "revCount": 7088,
         "type": "git",
         "url": "https://tangled.org/tangled.org/core"
       },
