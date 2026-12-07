@@ -120,5 +120,9 @@
           accounts = findFiles (f: import f) ./accounts;
         }
       ) ./machines;
+
+      allNixosConfigurations =
+        nixpkgs.legacyPackages.x86_64-linux.linkFarmFromDrvs "allNixosConfigurations"
+          (nixpkgs.lib.mapAttrsToList (name: value: value.config.system.build.toplevel) nixosConfigurations);
     };
 }

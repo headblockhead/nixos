@@ -207,21 +207,13 @@ nixos-rebuild boot --target-host bravo.rpi5.lan --sudo --no-reexec --flake .#rpi
 nixos-rebuild boot --target-host charlie.rpi5.lan --sudo --no-reexec --flake .#rpi5-charlie
 nixos-rebuild boot --target-host alpha.edwardh.dev --sudo --no-reexec --flake .#aws-alpha
 ```
+
 ### build
 
 Build the nixos configurations for all machines, without deploying.
 
 ```bash
-nixos-rebuild build --flake .#edward-desktop & 
-nixos-rebuild build --flake .#edward-laptop & 
-nixos-rebuild build --flake .#gateway-alpha & 
-nixos-rebuild build --flake .#rpi4-alpha & 
-nixos-rebuild build --flake .#rpi4-bravo & 
-nixos-rebuild build --flake .#rpi5-alpha & 
-nixos-rebuild build --flake .#rpi5-bravo & 
-nixos-rebuild build --flake .#rpi5-charlie & 
-nixos-rebuild build --flake .#aws-alpha & 
-wait
+nix build .#allNixosConfigurations
 ```
 
 ### clean
