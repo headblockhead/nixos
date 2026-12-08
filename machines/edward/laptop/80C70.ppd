@@ -1,0 +1,3803 @@
+*PPD-Adobe: "4.3"
+*% PPD file for SHARP BP-80C70 PS with CUPS.
+*% Copyright (c) 2026 SHARP CORPORATION. All rights reserved.
+*% 
+*% This software is free software; you can redistribute it and/or
+*% modify it under the terms of the GNU General Public License as
+*% published by the Free Software Foundation; either version 2 of
+*% the License, or (at your option) any later version.
+*% 
+*% This software is distributed in the hope that it will be useful,
+*% but WITHOUT ANY WARRANTY; without even the implied warranty of
+*% MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+*% GNU General Public License for more details.
+*% 
+*% You should have received a copy of the GNU General Public
+*% License along with this software; if not, write to the Free
+*% Software Foundation, Inc., 59 Temple Place, Suite 330, Boston,
+*% MA 02111 USA
+*% 
+*FormatVersion: "4.3"
+*FileVersion: "1.3"
+*LanguageVersion: English
+*LanguageEncoding: ISOLatin1
+*PCFileName: "SHP80C70.PPD"
+*Product: "(Sharp BP-80C70)"
+*Manufacturer: "Sharp"
+*ModelName: "Sharp BP-80C70 PS"
+*ShortNickName: "Sharp BP-80C70 PS"
+*NickName: "Sharp BP-80C70 PS, 1.3"
+*PSVersion: "(3018.103) 0"
+*LanguageLevel: "3"
+*ColorDevice: True
+*DefaultColorSpace: CMYK
+*FileSystem: False
+*Throughput: "70"
+*LandscapeOrientation: Plus90
+*TTRasterizer: Type42
+*% Driver-defined attributes...
+*1284Modes Parallel: Compat Nibble
+*AccurateScreensSupport: False
+*CenterRegistered: False
+*DefaultHalftoneType: 9
+*DefaultScreenProc: Dot
+*DefaultTransfer: Null
+*ExitServer: "
+	count 0 eq
+	{ false } { true exch startjob } ifelse
+	not
+	{ (WARNING: Cannot modify initial VM.) =
+	(Missing or invalid password.) =
+	(Please contact the author of this software.) = flush quit
+	} if"
+*End
+*FreeVM: "32767000"
+*HWMargins: "12 12 12 12"
+*JCLBegin: "<1B>%-12345X@PJL JOB<0A>"
+*JCLEnd: "<1B>%-12345X@PJL EOJ<0A><1B>%-12345X"
+*JCLToPSInterpreter: "@PJL ENTER LANGUAGE = POSTSCRIPT <0A>"
+*Password: "(0)"
+*Protocols: PJL
+*RequiresPageRegion All: True
+*Reset: "
+	count 0 eq
+	{ false } { true exch startjob } ifelse
+	not
+	{ (WARNING: Cannot reset printer.) =
+	(Missing or invalid password.) =
+	(Please contact the author of this software.) = flush quit
+	} if
+	systemdict /quit get exec
+	(WARNING : Printer Reset Failed.) = flush"
+*End
+*ScreenAngle: "45.0"
+*ScreenFreq: "80.0"
+*ScreenProc Dot: "{180 mul cos exch 180 mul cos add 2 div} bind"
+*SuggestedJobTimeout: "0"
+*SuggestedManualFeedTimeout: "60"
+*SuggestedWaitTimeout: "300"
+*Transfer Null: "{ }"
+*Transfer Null.Inverse: "{ 1 exch sub } bind"
+*VMOption None/Standard: "32767000"
+
+*% === Constraints =============================================================
+
+*% **** InstallableOption <---> InstallableOption ******************************
+*% ---- Input Tray Options  <--->  Bypass Tray ---------------------------------
+*UIConstraints: *Option6 NotInstalled		*Option8 NotInstalled
+*UIConstraints: *Option6 MXLCX3N			*Option8 NotInstalled
+*UIConstraints: *Option6 BPLC12				*Option8 NotInstalled
+
+*% ---- Input Tray Options <---> Right Tray ------------------------------------
+*UIConstraints: *Option6 BPLC13				*Option2 True
+
+*% ---- Input Tray Options <---> Paper Tray ------------------------------------
+*UIConstraints: *Option6 NotInstalled		*InputSlot Tray5
+*UIConstraints: *Option6 NotInstalled		*InputSlot Tray6
+*UIConstraints: *Option6 MXLCX3N			*InputSlot Tray6
+*UIConstraints: *Option6 BPLC12				*InputSlot Tray6
+
+*% ---- Bypass Tray <---> Paper Tray -------------------------------------------
+*UIConstraints: *Option8 NotInstalled		*InputSlot Bypass
+
+*% ---- Output Tray Options <---> Punch Module ---------------------------------
+*UIConstraints: *Option1 NotInstalled		*Option9 PModule33
+*UIConstraints: *Option1 NotInstalled		*Option9 PModule24
+*UIConstraints: *Option1 NotInstalled		*Option9 PModule4W
+
+*% ---- Output Tray Options <---> Trimming Module ------------------------------
+*UIConstraints: *Option1 NotInstalled		*OptionB True
+*UIConstraints: *Option1 Finisher			*OptionB True
+*UIConstraints: *Option1 LSFinisher			*OptionB True
+*UIConstraints: *Option1 SSFinisher			*OptionB True
+
+*% ---- Output Tray Options <---> Folding Unit ---------------------------------
+*UIConstraints: *Option1 NotInstalled		*Option7 True
+*UIConstraints: *Option1 Finisher			*Option7 True
+*UIConstraints: *Option1 SSFinisher			*Option7 True
+
+*% ---- Output Tray Options <---> GBC Punch Unit -------------------------------
+*UIConstraints: *Option1 NotInstalled		*OptionC True
+*UIConstraints: *Option1 Finisher			*OptionC True
+*UIConstraints: *Option1 SSFinisher			*OptionC True
+
+*% ---- Output Tray Options <---> Output ---------------------------------------
+*UIConstraints: *Option1 NotInstalled	*OutputBin Output2
+*UIConstraints: *Option1 NotInstalled	*OutputBin Output3
+*UIConstraints: *Option1 NotInstalled	*OutputBin OutputSS
+*UIConstraints: *Option1 Finisher		*OutputBin Output0
+*UIConstraints: *Option1 Finisher		*OutputBin OutputSS
+*UIConstraints: *Option1 LSFinisher		*OutputBin Output0
+*UIConstraints: *Option1 LSFinisher		*OutputBin OutputSS
+*UIConstraints: *Option1 SSFinisher		*OutputBin Output0
+*UIConstraints: *Option1 LSSFinisher	*OutputBin Output0
+
+*% ---- Folding Unit <---> Output ----------------------------------------------
+*UIConstraints: *Option7 False          *OutputBin OutputFU
+
+*% ---- Right Tray <---> Output ------------------------------------------------
+*UIConstraints: *Option2 False          *OutputBin Output8
+
+*% ---- Output Tray Options <---> Staple ---------------------------------------
+*UIConstraints: *Option1 NotInstalled	*ARStaple Staple1
+*UIConstraints: *Option1 NotInstalled	*ARStaple Staple2
+*UIConstraints: *Option1 NotInstalled	*ARStaple Staple3
+*UIConstraints: *Option1 NotInstalled	*ARStaple Staple4
+*UIConstraints: *Option1 Finisher		*ARStaple Staple4
+*UIConstraints: *Option1 LSFinisher		*ARStaple Staple3
+*UIConstraints: *Option1 LSFinisher		*ARStaple Staple4
+*UIConstraints: *Option1 LSSFinisher	*ARStaple Staple3
+
+*% ---- Output Tray Options <---> Fold -----------------------------------------
+*UIConstraints: *Option1 NotInstalled	*ARFold FoldSaddleSingle
+*UIConstraints: *Option1 NotInstalled	*ARFold FoldSaddleMultiple
+*UIConstraints: *Option1 NotInstalled	*ARFold FoldCSingle
+*UIConstraints: *Option1 NotInstalled	*ARFold FoldCMultiple
+*UIConstraints: *Option1 Finisher		*ARFold FoldSaddleSingle
+*UIConstraints: *Option1 Finisher		*ARFold FoldSaddleMultiple
+*UIConstraints: *Option1 Finisher		*ARFold FoldCSingle
+*UIConstraints: *Option1 Finisher		*ARFold FoldCMultiple
+*UIConstraints: *Option1 LSFinisher		*ARFold FoldSaddleSingle
+*UIConstraints: *Option1 LSFinisher		*ARFold FoldSaddleMultiple
+*UIConstraints: *Option1 LSFinisher		*ARFold FoldCSingle
+*UIConstraints: *Option1 LSFinisher		*ARFold FoldCMultiple
+*UIConstraints: *Option1 LSSFinisher	*ARFold FoldCSingle
+*UIConstraints: *Option1 LSSFinisher	*ARFold FoldCMultiple
+
+*% ---- Folding Unit <---> Fold ------------------------------------------------
+*UIConstraints: *Option7 False			*ARFold FoldHalf
+*UIConstraints: *Option7 False			*ARFold FoldC
+*UIConstraints: *Option7 False			*ARFold FoldAccordion
+*UIConstraints: *Option7 False			*ARFold FoldDouble
+
+*% ---- Punch Module <---> Punch -----------------------------------------------
+*UIConstraints: *Option9 NotInstalled   *ARPunch Punch2
+*UIConstraints: *Option9 NotInstalled   *ARPunch Punch3
+*UIConstraints: *Option9 NotInstalled   *ARPunch Punch4
+*UIConstraints: *Option9 NotInstalled   *ARPunch PunchW
+*UIConstraints: *Option9 PModule33      *ARPunch Punch2
+*UIConstraints: *Option9 PModule33      *ARPunch Punch4
+*UIConstraints: *Option9 PModule33      *ARPunch PunchW
+*UIConstraints: *Option9 PModule24      *ARPunch Punch3
+*UIConstraints: *Option9 PModule24      *ARPunch PunchW
+*UIConstraints: *Option9 PModule4W      *ARPunch Punch2
+*UIConstraints: *Option9 PModule4W      *ARPunch Punch3
+*UIConstraints: *Option9 PModule4W      *ARPunch Punch4
+
+*% ---- GBC Punch Unit <---> Punch ---------------------------------------------
+*UIConstraints: *OptionC False			*ARPunch PunchGBC
+*UIConstraints: *OptionC False			*ARPunch PunchDoubleGBC
+
+*% ---- Trimming Modulet <---> Trimming ----------------------------------------
+*UIConstraints: *OptionB False			*ARTrimming Trimming2
+*UIConstraints: *OptionB False			*ARTrimming Trimming3
+*UIConstraints: *OptionB False			*ARTrimming Trimming4
+*UIConstraints: *OptionB False			*ARTrimming Trimming5
+*UIConstraints: *OptionB False			*ARTrimming Trimming6
+*UIConstraints: *OptionB False			*ARTrimming Trimming7
+*UIConstraints: *OptionB False			*ARTrimming Trimming8
+*UIConstraints: *OptionB False			*ARTrimming Trimming9
+*UIConstraints: *OptionB False			*ARTrimming Trimming10
+*UIConstraints: *OptionB False			*ARTrimming Trimming11
+*UIConstraints: *OptionB False			*ARTrimming Trimming12
+*UIConstraints: *OptionB False			*ARTrimming Trimming13
+*UIConstraints: *OptionB False			*ARTrimming Trimming14
+*UIConstraints: *OptionB False			*ARTrimming Trimming15
+*UIConstraints: *OptionB False			*ARTrimming Trimming16
+*UIConstraints: *OptionB False			*ARTrimming Trimming17
+*UIConstraints: *OptionB False			*ARTrimming Trimming18
+*UIConstraints: *OptionB False			*ARTrimming Trimming19
+*UIConstraints: *OptionB False			*ARTrimming Trimming20
+
+*% ---- Folding Unit <---> Folding (Z-Fold) ------------------------------------
+*UIConstraints: *Option7 False			*FoldingA3 True
+*UIConstraints: *Option7 False			*FoldingB4 True
+*UIConstraints: *Option7 False			*FoldingA4R True
+*UIConstraints: *Option7 False			*Folding16K True
+*UIConstraints: *Option7 False			*FoldingLedger True
+*UIConstraints: *Option7 False			*FoldingLegal True
+*UIConstraints: *Option7 False			*FoldingLetterR True
+
+*% ---- Data Security Kit <---> Document Control -------------------------------
+*UIConstraints: *Option4 False			*ARDocControl True
+
+*% **** Option <---> Option ****************************************************
+*% ---- PageSize <---> Paper Tray ----------------------------------------------
+*% ---- Auto -> All
+*% ---- Bypass Tray -> All
+*% ---- Tray 1
+*UIConstraints: *InputSlot Tray1			*PageSize Legal
+*UIConstraints: *InputSlot Tray1			*PageSize Ledger
+*UIConstraints: *InputSlot Tray1			*PageSize Executive
+*UIConstraints: *InputSlot Tray1			*PageSize Statement
+*UIConstraints: *InputSlot Tray1			*PageSize 13x19
+*UIConstraints: *InputSlot Tray1			*PageSize ARCHB
+*UIConstraints: *InputSlot Tray1			*PageSize A3W
+*UIConstraints: *InputSlot Tray1			*PageSize A3
+*UIConstraints: *InputSlot Tray1			*PageSize ARCHA
+*UIConstraints: *InputSlot Tray1			*PageSize A4W
+*UIConstraints: *InputSlot Tray1			*PageSize A5
+*UIConstraints: *InputSlot Tray1			*PageSize A6
+*UIConstraints: *InputSlot Tray1			*PageSize B4
+*UIConstraints: *InputSlot Tray1			*PageSize Foolscap
+*UIConstraints: *InputSlot Tray1			*PageSize 8K
+*UIConstraints: *InputSlot Tray1			*PageSize 16K
+*UIConstraints: *InputSlot Tray1			*PageSize EnvDL
+*UIConstraints: *InputSlot Tray1			*PageSize EnvC4
+*UIConstraints: *InputSlot Tray1			*PageSize EnvC5
+*UIConstraints: *InputSlot Tray1			*PageSize EnvC6
+*UIConstraints: *InputSlot Tray1			*PageSize Env9
+*UIConstraints: *InputSlot Tray1			*PageSize Env10
+*UIConstraints: *InputSlot Tray1			*PageSize EnvMonarch
+*UIConstraints: *InputSlot Tray1			*PageSize AsLegal
+*UIConstraints: *InputSlot Tray1			*PageSize MxLegal
+*UIConstraints: *InputSlot Tray1			*PageSize SRA3
+*UIConstraints: *InputSlot Tray1			*PageSize SRA4
+*%*UIConstraints: *InputSlot Tray1			*PageSize EnvChou3
+*%*UIConstraints: *InputSlot Tray1			*PageSize EnvChou4
+*%*UIConstraints: *InputSlot Tray1			*PageSize EnvChou40
+*%*UIConstraints: *InputSlot Tray1			*PageSize EnvYou2
+*%*UIConstraints: *InputSlot Tray1			*PageSize EnvYou4
+*%*UIConstraints: *InputSlot Tray1			*PageSize EnvYouChou3
+*%*UIConstraints: *InputSlot Tray1			*PageSize EnvKaku2
+*%*UIConstraints: *InputSlot Tray1			*PageSize EnvKaku3
+*%*UIConstraints: *InputSlot Tray1			*PageSize EnvKaku6
+*%*UIConstraints: *InputSlot Tray1			*PageSize Postcard
+*%*UIConstraints: *InputSlot Tray1			*PageSize PostcardD
+*%*UIConstraints: *InputSlot Tray1			*PageSize PostcardF
+
+*% ---- Tray 2
+*UIConstraints: *InputSlot Tray2			*PageSize Legal
+*UIConstraints: *InputSlot Tray2			*PageSize Ledger
+*UIConstraints: *InputSlot Tray2			*PageSize Executive
+*UIConstraints: *InputSlot Tray2			*PageSize Statement
+*UIConstraints: *InputSlot Tray2			*PageSize 13x19
+*UIConstraints: *InputSlot Tray2			*PageSize ARCHB
+*UIConstraints: *InputSlot Tray2			*PageSize A3W
+*UIConstraints: *InputSlot Tray2			*PageSize A3
+*UIConstraints: *InputSlot Tray2			*PageSize ARCHA
+*UIConstraints: *InputSlot Tray2			*PageSize A4W
+*UIConstraints: *InputSlot Tray2			*PageSize A5
+*UIConstraints: *InputSlot Tray2			*PageSize A6
+*UIConstraints: *InputSlot Tray2			*PageSize B4
+*UIConstraints: *InputSlot Tray2			*PageSize B5
+*UIConstraints: *InputSlot Tray2			*PageSize Foolscap
+*UIConstraints: *InputSlot Tray2			*PageSize 8K
+*UIConstraints: *InputSlot Tray2			*PageSize 16K
+*UIConstraints: *InputSlot Tray2			*PageSize EnvDL
+*UIConstraints: *InputSlot Tray2			*PageSize EnvC4
+*UIConstraints: *InputSlot Tray2			*PageSize EnvC5
+*UIConstraints: *InputSlot Tray2			*PageSize EnvC6
+*UIConstraints: *InputSlot Tray2			*PageSize Env9
+*UIConstraints: *InputSlot Tray2			*PageSize Env10
+*UIConstraints: *InputSlot Tray2			*PageSize EnvMonarch
+*UIConstraints: *InputSlot Tray2			*PageSize AsLegal
+*UIConstraints: *InputSlot Tray2			*PageSize MxLegal
+*UIConstraints: *InputSlot Tray2			*PageSize SRA3
+*UIConstraints: *InputSlot Tray2			*PageSize SRA4
+*%*UIConstraints: *InputSlot Tray2			*PageSize EnvChou3
+*%*UIConstraints: *InputSlot Tray2			*PageSize EnvChou4
+*%*UIConstraints: *InputSlot Tray2			*PageSize EnvChou40
+*%*UIConstraints: *InputSlot Tray2			*PageSize EnvYou2
+*%*UIConstraints: *InputSlot Tray2			*PageSize EnvYou4
+*%*UIConstraints: *InputSlot Tray2			*PageSize EnvYouChou3
+*%*UIConstraints: *InputSlot Tray2			*PageSize EnvKaku2
+*%*UIConstraints: *InputSlot Tray2			*PageSize EnvKaku3
+*%*UIConstraints: *InputSlot Tray2			*PageSize EnvKaku6
+*%*UIConstraints: *InputSlot Tray2			*PageSize Postcard
+*%*UIConstraints: *InputSlot Tray2			*PageSize PostcardD
+*%*UIConstraints: *InputSlot Tray2			*PageSize PostcardF
+
+*% ---- Tray 3
+*UIConstraints: *InputSlot Tray3			*PageSize Statement
+*UIConstraints: *InputSlot Tray3			*PageSize 13x19
+*UIConstraints: *InputSlot Tray3			*PageSize A5
+*UIConstraints: *InputSlot Tray3			*PageSize A6
+*UIConstraints: *InputSlot Tray3			*PageSize EnvDL
+*UIConstraints: *InputSlot Tray3			*PageSize EnvC4
+*UIConstraints: *InputSlot Tray3			*PageSize EnvC5
+*UIConstraints: *InputSlot Tray3			*PageSize EnvC6
+*UIConstraints: *InputSlot Tray3			*PageSize Env9
+*UIConstraints: *InputSlot Tray3			*PageSize Env10
+*UIConstraints: *InputSlot Tray3			*PageSize EnvMonarch
+*UIConstraints: *InputSlot Tray3			*PageSize SRA3
+*UIConstraints: *InputSlot Tray3			*PageSize SRA4
+*%*UIConstraints: *InputSlot Tray3			*PageSize EnvChou3
+*%*UIConstraints: *InputSlot Tray3			*PageSize EnvChou4
+*%*UIConstraints: *InputSlot Tray3			*PageSize EnvChou40
+*%*UIConstraints: *InputSlot Tray3			*PageSize EnvYou2
+*%*UIConstraints: *InputSlot Tray3			*PageSize EnvYou4
+*%*UIConstraints: *InputSlot Tray3			*PageSize EnvYouChou3
+*%*UIConstraints: *InputSlot Tray3			*PageSize EnvKaku2
+*%*UIConstraints: *InputSlot Tray3			*PageSize EnvKaku3
+*%*UIConstraints: *InputSlot Tray3			*PageSize EnvKaku6
+*%*UIConstraints: *InputSlot Tray3			*PageSize Postcard
+*%*UIConstraints: *InputSlot Tray3			*PageSize PostcardD
+*%*UIConstraints: *InputSlot Tray3			*PageSize PostcardF
+
+*% ---- Tray 4
+*UIConstraints: *InputSlot Tray4			*PageSize 13x19
+*UIConstraints: *InputSlot Tray4			*PageSize A6
+*UIConstraints: *InputSlot Tray4			*PageSize EnvDL
+*UIConstraints: *InputSlot Tray4			*PageSize EnvC4
+*UIConstraints: *InputSlot Tray4			*PageSize EnvC5
+*UIConstraints: *InputSlot Tray4			*PageSize EnvC6
+*UIConstraints: *InputSlot Tray4			*PageSize SRA3
+*UIConstraints: *InputSlot Tray4			*PageSize SRA4
+*%*UIConstraints: *InputSlot Tray4			*PageSize EnvChou4
+*%*UIConstraints: *InputSlot Tray4			*PageSize EnvChou40
+*%*UIConstraints: *InputSlot Tray4			*PageSize EnvYou2
+*%*UIConstraints: *InputSlot Tray4			*PageSize EnvYou4
+*%*UIConstraints: *InputSlot Tray4			*PageSize Postcard
+*%*UIConstraints: *InputSlot Tray4			*PageSize PostcardD
+*%*UIConstraints: *InputSlot Tray4			*PageSize PostcardF
+
+*% ---- Tray 5
+*UIConstraints: *InputSlot Tray5			*PageSize Statement
+*UIConstraints: *InputSlot Tray5			*PageSize A5
+*UIConstraints: *InputSlot Tray5			*PageSize A6
+*UIConstraints: *InputSlot Tray5			*PageSize EnvDL
+*UIConstraints: *InputSlot Tray5			*PageSize EnvC4
+*UIConstraints: *InputSlot Tray5			*PageSize EnvC5
+*UIConstraints: *InputSlot Tray5			*PageSize EnvC6
+*UIConstraints: *InputSlot Tray5			*PageSize Env9
+*UIConstraints: *InputSlot Tray5			*PageSize Env10
+*UIConstraints: *InputSlot Tray5			*PageSize EnvMonarch
+*%*UIConstraints: *InputSlot Tray5			*PageSize EnvChou3
+*%*UIConstraints: *InputSlot Tray5			*PageSize EnvChou4
+*%*UIConstraints: *InputSlot Tray5			*PageSize EnvChou40
+*%*UIConstraints: *InputSlot Tray5			*PageSize EnvYou2
+*%*UIConstraints: *InputSlot Tray5			*PageSize EnvYou4
+*%*UIConstraints: *InputSlot Tray5			*PageSize EnvYouChou3
+*%*UIConstraints: *InputSlot Tray5			*PageSize EnvKaku2
+*%*UIConstraints: *InputSlot Tray5			*PageSize EnvKaku3
+*%*UIConstraints: *InputSlot Tray5			*PageSize EnvKaku6
+*%*UIConstraints: *InputSlot Tray5			*PageSize PostcardD
+
+*% ---- Tray 6
+*UIConstraints: *InputSlot Tray6			*PageSize Statement
+*UIConstraints: *InputSlot Tray6			*PageSize A5
+*UIConstraints: *InputSlot Tray6			*PageSize A6
+*UIConstraints: *InputSlot Tray6			*PageSize EnvDL
+*UIConstraints: *InputSlot Tray6			*PageSize EnvC4
+*UIConstraints: *InputSlot Tray6			*PageSize EnvC5
+*UIConstraints: *InputSlot Tray6			*PageSize EnvC6
+*UIConstraints: *InputSlot Tray6			*PageSize Env9
+*UIConstraints: *InputSlot Tray6			*PageSize Env10
+*UIConstraints: *InputSlot Tray6			*PageSize EnvMonarch
+*%*UIConstraints: *InputSlot Tray6			*PageSize EnvChou3
+*%*UIConstraints: *InputSlot Tray6			*PageSize EnvChou4
+*%*UIConstraints: *InputSlot Tray6			*PageSize EnvChou40
+*%*UIConstraints: *InputSlot Tray6			*PageSize EnvYou2
+*%*UIConstraints: *InputSlot Tray6			*PageSize EnvYou4
+*%*UIConstraints: *InputSlot Tray6			*PageSize EnvYouChou3
+*%*UIConstraints: *InputSlot Tray6			*PageSize EnvKaku2
+*%*UIConstraints: *InputSlot Tray6			*PageSize EnvKaku3
+*%*UIConstraints: *InputSlot Tray6			*PageSize EnvKaku6
+*%*UIConstraints: *InputSlot Tray6			*PageSize Postcard
+*%*UIConstraints: *InputSlot Tray6			*PageSize PostcardD
+
+*% ---- PageSize <---> MediaType -----------------------------------------------
+*% ---- Auto -> All
+*% ---- Plain-1 -> All
+*% ---- Plain-2 -> All
+*% ---- Letter Head -> All
+*% ---- Pre-Printed -> All
+*% ---- Pre-Punched -> All
+*% ---- Recycled -> All
+*% ---- Color -> All
+*% ---- Labels -> All
+*% ---- Heavy Paper-1 -> All
+*% ---- Heavy Paper-2 -> All
+*% ---- Heavy Paper-3 -> All
+*% ---- Heavy Paper-4 -> All
+*% ---- Thin Paper
+*UIConstraints: *MediaType Thin			*PageSize A6
+
+*% ---- Transparency -> All
+*% ---- Envelope
+*UIConstraints: *MediaType Envelope		*PageSize Letter
+*UIConstraints: *MediaType Envelope		*PageSize Legal
+*UIConstraints: *MediaType Envelope		*PageSize Ledger
+*UIConstraints: *MediaType Envelope		*PageSize Executive
+*UIConstraints: *MediaType Envelope		*PageSize Statement
+*UIConstraints: *MediaType Envelope		*PageSize 13x19
+*UIConstraints: *MediaType Envelope		*PageSize ARCHB
+*UIConstraints: *MediaType Envelope		*PageSize A3W
+*UIConstraints: *MediaType Envelope		*PageSize A3
+*UIConstraints: *MediaType Envelope		*PageSize ARCHA
+*UIConstraints: *MediaType Envelope		*PageSize A4W
+*UIConstraints: *MediaType Envelope		*PageSize A4
+*UIConstraints: *MediaType Envelope		*PageSize A5
+*UIConstraints: *MediaType Envelope		*PageSize A6
+*UIConstraints: *MediaType Envelope		*PageSize B4
+*UIConstraints: *MediaType Envelope		*PageSize B5
+*UIConstraints: *MediaType Envelope		*PageSize Foolscap
+*UIConstraints: *MediaType Envelope		*PageSize 8K
+*UIConstraints: *MediaType Envelope		*PageSize 16K
+*UIConstraints: *MediaType Envelope		*PageSize AsLegal
+*UIConstraints: *MediaType Envelope		*PageSize MxLegal
+*UIConstraints: *MediaType Envelope		*PageSize SRA3
+*UIConstraints: *MediaType Envelope		*PageSize SRA4
+*%*UIConstraints: *MediaType Envelope		*PageSize Postcard
+*%*UIConstraints: *MediaType Envelope		*PageSize PostcardD
+*%*UIConstraints: *MediaType Envelope		*PageSize PostcardF
+
+*% ---- Postcard
+*%*UIConstraints: *MediaType Postcard		*PageSize Letter
+*%*UIConstraints: *MediaType Postcard		*PageSize Legal
+*%*UIConstraints: *MediaType Postcard		*PageSize Ledger
+*%*UIConstraints: *MediaType Postcard		*PageSize Executive
+*%*UIConstraints: *MediaType Postcard		*PageSize Statement
+*%*UIConstraints: *MediaType Postcard		*PageSize 13x19
+*%*UIConstraints: *MediaType Postcard		*PageSize ARCHB
+*%*UIConstraints: *MediaType Postcard		*PageSize A3W
+*%*UIConstraints: *MediaType Postcard		*PageSize A3
+*%*UIConstraints: *MediaType Postcard		*PageSize ARCHA
+*%*UIConstraints: *MediaType Postcard		*PageSize A4W
+*%*UIConstraints: *MediaType Postcard		*PageSize A4
+*%*UIConstraints: *MediaType Postcard		*PageSize A5
+*%*UIConstraints: *MediaType Postcard		*PageSize A6
+*%*UIConstraints: *MediaType Postcard		*PageSize B4
+*%*UIConstraints: *MediaType Postcard		*PageSize B5
+*%*UIConstraints: *MediaType Postcard		*PageSize Foolscap
+*%*UIConstraints: *MediaType Postcard		*PageSize 8K
+*%*UIConstraints: *MediaType Postcard		*PageSize 16K
+*%*UIConstraints: *MediaType Postcard		*PageSize EnvDL
+*%*UIConstraints: *MediaType Postcard		*PageSize EnvC4
+*%*UIConstraints: *MediaType Postcard		*PageSize EnvC5
+*%*UIConstraints: *MediaType Postcard		*PageSize EnvC6
+*%*UIConstraints: *MediaType Postcard		*PageSize Env9
+*%*UIConstraints: *MediaType Postcard		*PageSize Env10
+*%*UIConstraints: *MediaType Postcard		*PageSize EnvMonarch
+*%*UIConstraints: *MediaType Postcard		*PageSize AsLegal
+*%*UIConstraints: *MediaType Postcard		*PageSize MxLegal
+*%*UIConstraints: *MediaType Postcard		*PageSize SRA3
+*%*UIConstraints: *MediaType Postcard		*PageSize SRA4
+*%*UIConstraints: *MediaType Postcard		*PageSize EnvChou3
+*%*UIConstraints: *MediaType Postcard		*PageSize EnvChou4
+*%*UIConstraints: *MediaType Postcard		*PageSize EnvChou40
+*%*UIConstraints: *MediaType Postcard		*PageSize EnvYou2
+*%*UIConstraints: *MediaType Postcard		*PageSize EnvYou4
+*%*UIConstraints: *MediaType Postcard		*PageSize EnvYouChou3
+*%*UIConstraints: *MediaType Postcard		*PageSize EnvKaku2
+*%*UIConstraints: *MediaType Postcard		*PageSize EnvKaku3
+*%*UIConstraints: *MediaType Postcard		*PageSize EnvKaku6
+
+*% ---- Tab Paper
+*UIConstraints: *MediaType Tab			*PageSize Legal
+*UIConstraints: *MediaType Tab			*PageSize Ledger
+*UIConstraints: *MediaType Tab			*PageSize Executive
+*UIConstraints: *MediaType Tab			*PageSize Statement
+*UIConstraints: *MediaType Tab			*PageSize 13x19
+*UIConstraints: *MediaType Tab			*PageSize ARCHB
+*UIConstraints: *MediaType Tab			*PageSize A3W
+*UIConstraints: *MediaType Tab			*PageSize A3
+*UIConstraints: *MediaType Tab			*PageSize ARCHA
+*UIConstraints: *MediaType Tab			*PageSize A4W
+*UIConstraints: *MediaType Tab			*PageSize A5
+*UIConstraints: *MediaType Tab			*PageSize A6
+*UIConstraints: *MediaType Tab			*PageSize B4
+*UIConstraints: *MediaType Tab			*PageSize B5
+*UIConstraints: *MediaType Tab			*PageSize Foolscap
+*UIConstraints: *MediaType Tab			*PageSize 8K
+*UIConstraints: *MediaType Tab			*PageSize 16K
+*UIConstraints: *MediaType Tab			*PageSize EnvDL
+*UIConstraints: *MediaType Tab			*PageSize EnvC4
+*UIConstraints: *MediaType Tab			*PageSize EnvC5
+*UIConstraints: *MediaType Tab			*PageSize EnvC6
+*UIConstraints: *MediaType Tab			*PageSize Env9
+*UIConstraints: *MediaType Tab			*PageSize Env10
+*UIConstraints: *MediaType Tab			*PageSize EnvMonarch
+*UIConstraints: *MediaType Tab			*PageSize AsLegal
+*UIConstraints: *MediaType Tab			*PageSize MxLegal
+*UIConstraints: *MediaType Tab			*PageSize SRA3
+*UIConstraints: *MediaType Tab			*PageSize SRA4
+*%*UIConstraints: *MediaType Tab			*PageSize EnvChou3
+*%*UIConstraints: *MediaType Tab			*PageSize EnvChou4
+*%*UIConstraints: *MediaType Tab			*PageSize EnvChou40
+*%*UIConstraints: *MediaType Tab			*PageSize EnvYou2
+*%*UIConstraints: *MediaType Tab			*PageSize EnvYou4
+*%*UIConstraints: *MediaType Tab			*PageSize EnvYouChou3
+*%*UIConstraints: *MediaType Tab			*PageSize EnvKaku2
+*%*UIConstraints: *MediaType Tab			*PageSize EnvKaku3
+*%*UIConstraints: *MediaType Tab			*PageSize EnvKaku6
+*%*UIConstraints: *MediaType Tab			*PageSize Postcard
+*%*UIConstraints: *MediaType Tab			*PageSize PostcardD
+*%*UIConstraints: *MediaType Tab			*PageSize PostcardF
+
+*% ---- PageSize  <--->  OutputBin----------------------------------------------
+*% ---- Center Tray -> All
+*% ---- Finisher Top Tray -> All
+*% ---- Finisher Tray
+*UIConstraints: *OutputBin Output3		*PageSize EnvDL
+*UIConstraints: *OutputBin Output3		*PageSize EnvC4
+*UIConstraints: *OutputBin Output3		*PageSize EnvC5
+*UIConstraints: *OutputBin Output3		*PageSize EnvC6
+*UIConstraints: *OutputBin Output3		*PageSize Env9
+*UIConstraints: *OutputBin Output3		*PageSize Env10
+*UIConstraints: *OutputBin Output3		*PageSize EnvMonarch
+*%*UIConstraints: *OutputBin Output3		*PageSize EnvChou3
+*%*UIConstraints: *OutputBin Output3		*PageSize EnvChou4
+*%*UIConstraints: *OutputBin Output3		*PageSize EnvChou40
+*%*UIConstraints: *OutputBin Output3		*PageSize EnvYou2
+*%*UIConstraints: *OutputBin Output3		*PageSize EnvYou4
+*%*UIConstraints: *OutputBin Output3		*PageSize EnvYouChou3
+*%*UIConstraints: *OutputBin Output3		*PageSize EnvKaku2
+*%*UIConstraints: *OutputBin Output3		*PageSize EnvKaku3
+*%*UIConstraints: *OutputBin Output3		*PageSize EnvKaku6
+*% ---- Saddle Stitch Tray -> All
+*% ---- Folding Unit Tray -> All
+*% ---- Right Tray
+*UIConstraints: *OutputBin Output8		*PageSize EnvDL
+*UIConstraints: *OutputBin Output8		*PageSize EnvC4
+*UIConstraints: *OutputBin Output8		*PageSize EnvC5
+*UIConstraints: *OutputBin Output8		*PageSize EnvC6
+*UIConstraints: *OutputBin Output8		*PageSize Env9
+*UIConstraints: *OutputBin Output8		*PageSize Env10
+*UIConstraints: *OutputBin Output8		*PageSize EnvMonarch
+*%*UIConstraints: *OutputBin Output8		*PageSize EnvChou3
+*%*UIConstraints: *OutputBin Output8		*PageSize EnvChou4
+*%*UIConstraints: *OutputBin Output8		*PageSize EnvChou40
+*%*UIConstraints: *OutputBin Output8		*PageSize EnvYou2
+*%*UIConstraints: *OutputBin Output8		*PageSize EnvYou4
+*%*UIConstraints: *OutputBin Output8		*PageSize EnvYouChou3
+*%*UIConstraints: *OutputBin Output8		*PageSize EnvKaku2
+*%*UIConstraints: *OutputBin Output8		*PageSize EnvKaku3
+*%*UIConstraints: *OutputBin Output8		*PageSize EnvKaku6
+
+*% ---- PageSize <--->   2-Sided Printing --------------------------------------
+*UIConstraints: *Duplex DuplexTumble		*PageSize A6
+*UIConstraints: *Duplex DuplexTumble		*PageSize EnvDL
+*UIConstraints: *Duplex DuplexTumble		*PageSize EnvC4
+*UIConstraints: *Duplex DuplexTumble		*PageSize EnvC5
+*UIConstraints: *Duplex DuplexTumble		*PageSize EnvC6
+*UIConstraints: *Duplex DuplexTumble		*PageSize Env9
+*UIConstraints: *Duplex DuplexTumble		*PageSize Env10
+*UIConstraints: *Duplex DuplexTumble		*PageSize EnvMonarch
+*%*UIConstraints: *Duplex DuplexTumble		*PageSize EnvChou3
+*%*UIConstraints: *Duplex DuplexTumble		*PageSize EnvChou4
+*%*UIConstraints: *Duplex DuplexTumble		*PageSize EnvChou40
+*%*UIConstraints: *Duplex DuplexTumble		*PageSize EnvYou2
+*%*UIConstraints: *Duplex DuplexTumble		*PageSize EnvYou4
+*%*UIConstraints: *Duplex DuplexTumble		*PageSize EnvYouChou3
+*%*UIConstraints: *Duplex DuplexTumble		*PageSize EnvKaku2
+*%*UIConstraints: *Duplex DuplexTumble		*PageSize EnvKaku3
+*%*UIConstraints: *Duplex DuplexTumble		*PageSize EnvKaku6
+*%*UIConstraints: *Duplex DuplexTumble		*PageSize Postcard
+*%*UIConstraints: *Duplex DuplexTumble		*PageSize PostcardD
+
+*UIConstraints: *Duplex DuplexNoTumble		*PageSize A6
+*UIConstraints: *Duplex DuplexNoTumble		*PageSize EnvDL
+*UIConstraints: *Duplex DuplexNoTumble		*PageSize EnvC4
+*UIConstraints: *Duplex DuplexNoTumble		*PageSize EnvC5
+*UIConstraints: *Duplex DuplexNoTumble		*PageSize EnvC6
+*UIConstraints: *Duplex DuplexNoTumble		*PageSize Env9
+*UIConstraints: *Duplex DuplexNoTumble		*PageSize Env10
+*UIConstraints: *Duplex DuplexNoTumble		*PageSize EnvMonarch
+*%*UIConstraints: *Duplex DuplexNoTumble		*PageSize EnvChou3
+*%*UIConstraints: *Duplex DuplexNoTumble		*PageSize EnvChou4
+*%*UIConstraints: *Duplex DuplexNoTumble		*PageSize EnvChou40
+*%*UIConstraints: *Duplex DuplexNoTumble		*PageSize EnvYou2
+*%*UIConstraints: *Duplex DuplexNoTumble		*PageSize EnvYou4
+*%*UIConstraints: *Duplex DuplexNoTumble		*PageSize EnvYouChou3
+*%*UIConstraints: *Duplex DuplexNoTumble		*PageSize EnvKaku2
+*%*UIConstraints: *Duplex DuplexNoTumble		*PageSize EnvKaku3
+*%*UIConstraints: *Duplex DuplexNoTumble		*PageSize EnvKaku6
+*%*UIConstraints: *Duplex DuplexNoTumble		*PageSize Postcard
+*%*UIConstraints: *Duplex DuplexNoTumble		*PageSize PostcardD
+
+*% ---- PageSize  <--->  Booklet------------------------------------------------
+*UIConstraints: *ARBooklet True		*PageSize Legal
+*UIConstraints: *ARBooklet True		*PageSize Ledger
+*UIConstraints: *ARBooklet True		*PageSize Executive
+*UIConstraints: *ARBooklet True		*PageSize 13x19
+*UIConstraints: *ARBooklet True		*PageSize ARCHB
+*UIConstraints: *ARBooklet True		*PageSize A3W
+*UIConstraints: *ARBooklet True		*PageSize A3
+*UIConstraints: *ARBooklet True		*PageSize A6
+*UIConstraints: *ARBooklet True		*PageSize B4
+*UIConstraints: *ARBooklet True		*PageSize Foolscap
+*UIConstraints: *ARBooklet True		*PageSize 8K
+*UIConstraints: *ARBooklet True		*PageSize EnvDL
+*UIConstraints: *ARBooklet True		*PageSize EnvC4
+*UIConstraints: *ARBooklet True		*PageSize EnvC5
+*UIConstraints: *ARBooklet True		*PageSize EnvC6
+*UIConstraints: *ARBooklet True		*PageSize Env9
+*UIConstraints: *ARBooklet True		*PageSize Env10
+*UIConstraints: *ARBooklet True		*PageSize EnvMonarch
+*UIConstraints: *ARBooklet True		*PageSize AsLegal
+*UIConstraints: *ARBooklet True		*PageSize MxLegal
+*UIConstraints: *ARBooklet True		*PageSize SRA3
+*%*UIConstraints: *ARBooklet True		*PageSize EnvChou3
+*%*UIConstraints: *ARBooklet True		*PageSize EnvChou4
+*%*UIConstraints: *ARBooklet True		*PageSize EnvChou40
+*%*UIConstraints: *ARBooklet True		*PageSize EnvYou2
+*%*UIConstraints: *ARBooklet True		*PageSize EnvYou4
+*%*UIConstraints: *ARBooklet True		*PageSize EnvYouChou3
+*%*UIConstraints: *ARBooklet True		*PageSize EnvKaku2
+*%*UIConstraints: *ARBooklet True		*PageSize EnvKaku3
+*%*UIConstraints: *ARBooklet True		*PageSize EnvKaku6
+*%*UIConstraints: *ARBooklet True		*PageSize Postcard
+*%*UIConstraints: *ARBooklet True		*PageSize PostcardD
+*%*UIConstraints: *ARBooklet True		*PageSize PostcardF
+
+*% ---- PageSize <---> Staple --------------------------------------------------
+*% ---- 1 Staple
+*UIConstraints: *ARStaple Staple1		*PageSize Executive
+*UIConstraints: *ARStaple Staple1		*PageSize Statement
+*UIConstraints: *ARStaple Staple1		*PageSize 13x19
+*UIConstraints: *ARStaple Staple1		*PageSize ARCHB
+*UIConstraints: *ARStaple Staple1		*PageSize A3W
+*UIConstraints: *ARStaple Staple1		*PageSize ARCHA
+*UIConstraints: *ARStaple Staple1		*PageSize A4W
+*UIConstraints: *ARStaple Staple1		*PageSize A5
+*UIConstraints: *ARStaple Staple1		*PageSize A6
+*UIConstraints: *ARStaple Staple1		*PageSize EnvDL
+*UIConstraints: *ARStaple Staple1		*PageSize EnvC4
+*UIConstraints: *ARStaple Staple1		*PageSize EnvC5
+*UIConstraints: *ARStaple Staple1		*PageSize EnvC6
+*UIConstraints: *ARStaple Staple1		*PageSize Env9
+*UIConstraints: *ARStaple Staple1		*PageSize Env10
+*UIConstraints: *ARStaple Staple1		*PageSize EnvMonarch
+*UIConstraints: *ARStaple Staple1		*PageSize SRA3
+*UIConstraints: *ARStaple Staple1		*PageSize SRA4
+*%*UIConstraints: *ARStaple Staple1		*PageSize EnvChou3
+*%*UIConstraints: *ARStaple Staple1		*PageSize EnvChou4
+*%*UIConstraints: *ARStaple Staple1		*PageSize EnvChou40
+*%*UIConstraints: *ARStaple Staple1		*PageSize EnvYou2
+*%*UIConstraints: *ARStaple Staple1		*PageSize EnvYou4
+*%*UIConstraints: *ARStaple Staple1		*PageSize EnvYouChou3
+*%*UIConstraints: *ARStaple Staple1		*PageSize EnvKaku2
+*%*UIConstraints: *ARStaple Staple1		*PageSize EnvKaku3
+*%*UIConstraints: *ARStaple Staple1		*PageSize EnvKaku6
+*%*UIConstraints: *ARStaple Staple1		*PageSize Postcard
+*%*UIConstraints: *ARStaple Staple1		*PageSize PostcardD
+*%*UIConstraints: *ARStaple Staple1		*PageSize PostcardF
+*% ---- 2 Staples
+*UIConstraints: *ARStaple Staple2		*PageSize Executive
+*UIConstraints: *ARStaple Staple2		*PageSize Statement
+*UIConstraints: *ARStaple Staple2		*PageSize 13x19
+*UIConstraints: *ARStaple Staple2		*PageSize ARCHB
+*UIConstraints: *ARStaple Staple2		*PageSize A3W
+*UIConstraints: *ARStaple Staple2		*PageSize ARCHA
+*UIConstraints: *ARStaple Staple2		*PageSize A4W
+*UIConstraints: *ARStaple Staple2		*PageSize A5
+*UIConstraints: *ARStaple Staple2		*PageSize A6
+*UIConstraints: *ARStaple Staple2		*PageSize EnvDL
+*UIConstraints: *ARStaple Staple2		*PageSize EnvC4
+*UIConstraints: *ARStaple Staple2		*PageSize EnvC5
+*UIConstraints: *ARStaple Staple2		*PageSize EnvC6
+*UIConstraints: *ARStaple Staple2		*PageSize Env9
+*UIConstraints: *ARStaple Staple2		*PageSize Env10
+*UIConstraints: *ARStaple Staple2		*PageSize EnvMonarch
+*UIConstraints: *ARStaple Staple2		*PageSize SRA3
+*UIConstraints: *ARStaple Staple2		*PageSize SRA4
+*%*UIConstraints: *ARStaple Staple2		*PageSize EnvChou3
+*%*UIConstraints: *ARStaple Staple2		*PageSize EnvChou4
+*%*UIConstraints: *ARStaple Staple2		*PageSize EnvChou40
+*%*UIConstraints: *ARStaple Staple2		*PageSize EnvYou2
+*%*UIConstraints: *ARStaple Staple2		*PageSize EnvYou4
+*%*UIConstraints: *ARStaple Staple2		*PageSize EnvYouChou3
+*%*UIConstraints: *ARStaple Staple2		*PageSize EnvKaku2
+*%*UIConstraints: *ARStaple Staple2		*PageSize EnvKaku3
+*%*UIConstraints: *ARStaple Staple2		*PageSize EnvKaku6
+*%*UIConstraints: *ARStaple Staple2		*PageSize Postcard
+*%*UIConstraints: *ARStaple Staple2		*PageSize PostcardD
+*%*UIConstraints: *ARStaple Staple2		*PageSize PostcardF
+*% ---- Stapleless
+*UIConstraints: *ARStaple Staple3		*PageSize Legal
+*UIConstraints: *ARStaple Staple3		*PageSize Executive
+*UIConstraints: *ARStaple Staple3		*PageSize Statement
+*UIConstraints: *ARStaple Staple3		*PageSize 13x19
+*UIConstraints: *ARStaple Staple3		*PageSize ARCHB
+*UIConstraints: *ARStaple Staple3		*PageSize A3W
+*UIConstraints: *ARStaple Staple3		*PageSize ARCHA
+*UIConstraints: *ARStaple Staple3		*PageSize A4W
+*UIConstraints: *ARStaple Staple3		*PageSize A5
+*UIConstraints: *ARStaple Staple3		*PageSize A6
+*UIConstraints: *ARStaple Staple3		*PageSize B4
+*UIConstraints: *ARStaple Staple3		*PageSize B5
+*UIConstraints: *ARStaple Staple3		*PageSize Foolscap
+*UIConstraints: *ARStaple Staple3		*PageSize EnvDL
+*UIConstraints: *ARStaple Staple3		*PageSize EnvC4
+*UIConstraints: *ARStaple Staple3		*PageSize EnvC5
+*UIConstraints: *ARStaple Staple3		*PageSize EnvC6
+*UIConstraints: *ARStaple Staple3		*PageSize Env9
+*UIConstraints: *ARStaple Staple3		*PageSize Env10
+*UIConstraints: *ARStaple Staple3		*PageSize EnvMonarch
+*UIConstraints: *ARStaple Staple3		*PageSize AsLegal
+*UIConstraints: *ARStaple Staple3		*PageSize MxLegal
+*UIConstraints: *ARStaple Staple3		*PageSize SRA3
+*UIConstraints: *ARStaple Staple3		*PageSize SRA4
+*%*UIConstraints: *ARStaple Staple3		*PageSize EnvChou3
+*%*UIConstraints: *ARStaple Staple3		*PageSize EnvChou4
+*%*UIConstraints: *ARStaple Staple3		*PageSize EnvChou40
+*%*UIConstraints: *ARStaple Staple3		*PageSize EnvYou2
+*%*UIConstraints: *ARStaple Staple3		*PageSize EnvYou4
+*%*UIConstraints: *ARStaple Staple3		*PageSize EnvYouChou3
+*%*UIConstraints: *ARStaple Staple3		*PageSize EnvKaku2
+*%*UIConstraints: *ARStaple Staple3		*PageSize EnvKaku3
+*%*UIConstraints: *ARStaple Staple3		*PageSize EnvKaku6
+*%*UIConstraints: *ARStaple Staple3		*PageSize Postcard
+*%*UIConstraints: *ARStaple Staple3		*PageSize PostcardD
+*%*UIConstraints: *ARStaple Staple3		*PageSize PostcardF
+*% ---- Saddle Stitch -> All
+
+*% ---- PageSize <---> Punch ---------------------------------------------------
+*% ---- None -> All
+*% ---- 2 Holes
+*UIConstraints: *ARPunch Punch2			*PageSize Statement
+*UIConstraints: *ARPunch Punch2			*PageSize 13x19
+*UIConstraints: *ARPunch Punch2			*PageSize ARCHB
+*UIConstraints: *ARPunch Punch2			*PageSize A3W
+*UIConstraints: *ARPunch Punch2			*PageSize ARCHA
+*UIConstraints: *ARPunch Punch2			*PageSize A4W
+*UIConstraints: *ARPunch Punch2			*PageSize A5
+*UIConstraints: *ARPunch Punch2			*PageSize A6
+*UIConstraints: *ARPunch Punch2			*PageSize EnvDL
+*UIConstraints: *ARPunch Punch2			*PageSize EnvC4
+*UIConstraints: *ARPunch Punch2			*PageSize EnvC5
+*UIConstraints: *ARPunch Punch2			*PageSize EnvC6
+*UIConstraints: *ARPunch Punch2			*PageSize Env9
+*UIConstraints: *ARPunch Punch2			*PageSize Env10
+*UIConstraints: *ARPunch Punch2			*PageSize EnvMonarch
+*UIConstraints: *ARPunch Punch2			*PageSize SRA3
+*UIConstraints: *ARPunch Punch2			*PageSize SRA4
+*%*UIConstraints: *ARPunch Punch2			*PageSize EnvChou3
+*%*UIConstraints: *ARPunch Punch2			*PageSize EnvChou4
+*%*UIConstraints: *ARPunch Punch2			*PageSize EnvChou40
+*%*UIConstraints: *ARPunch Punch2			*PageSize EnvYou2
+*%*UIConstraints: *ARPunch Punch2			*PageSize EnvYou4
+*%*UIConstraints: *ARPunch Punch2			*PageSize EnvYouChou3
+*%*UIConstraints: *ARPunch Punch2			*PageSize EnvKaku2
+*%*UIConstraints: *ARPunch Punch2			*PageSize EnvKaku3
+*%*UIConstraints: *ARPunch Punch2			*PageSize EnvKaku6
+*%*UIConstraints: *ARPunch Punch2			*PageSize Postcard
+*%*UIConstraints: *ARPunch Punch2			*PageSize PostcardD
+*%*UIConstraints: *ARPunch Punch2			*PageSize PostcardF
+*% ---- 3 Holes
+*UIConstraints: *ARPunch Punch3			*PageSize Statement
+*UIConstraints: *ARPunch Punch3			*PageSize 13x19
+*UIConstraints: *ARPunch Punch3			*PageSize ARCHB
+*UIConstraints: *ARPunch Punch3			*PageSize A3W
+*UIConstraints: *ARPunch Punch3			*PageSize ARCHA
+*UIConstraints: *ARPunch Punch3			*PageSize A4W
+*UIConstraints: *ARPunch Punch3			*PageSize A5
+*UIConstraints: *ARPunch Punch3			*PageSize A6
+*UIConstraints: *ARPunch Punch3			*PageSize B4
+*UIConstraints: *ARPunch Punch3			*PageSize B5
+*UIConstraints: *ARPunch Punch3			*PageSize 8K
+*UIConstraints: *ARPunch Punch3			*PageSize 16K
+*UIConstraints: *ARPunch Punch3			*PageSize EnvDL
+*UIConstraints: *ARPunch Punch3			*PageSize EnvC4
+*UIConstraints: *ARPunch Punch3			*PageSize EnvC5
+*UIConstraints: *ARPunch Punch3			*PageSize EnvC6
+*UIConstraints: *ARPunch Punch3			*PageSize Env9
+*UIConstraints: *ARPunch Punch3			*PageSize Env10
+*UIConstraints: *ARPunch Punch3			*PageSize EnvMonarch
+*UIConstraints: *ARPunch Punch3			*PageSize SRA3
+*UIConstraints: *ARPunch Punch3			*PageSize SRA4
+*%*UIConstraints: *ARPunch Punch3			*PageSize EnvChou3
+*%*UIConstraints: *ARPunch Punch3			*PageSize EnvChou4
+*%*UIConstraints: *ARPunch Punch3			*PageSize EnvChou40
+*%*UIConstraints: *ARPunch Punch3			*PageSize EnvYou2
+*%*UIConstraints: *ARPunch Punch3			*PageSize EnvYou4
+*%*UIConstraints: *ARPunch Punch3			*PageSize EnvYouChou3
+*%*UIConstraints: *ARPunch Punch3			*PageSize EnvKaku2
+*%*UIConstraints: *ARPunch Punch3			*PageSize EnvKaku3
+*%*UIConstraints: *ARPunch Punch3			*PageSize EnvKaku6
+*%*UIConstraints: *ARPunch Punch3			*PageSize Postcard
+*%*UIConstraints: *ARPunch Punch3			*PageSize PostcardD
+*%*UIConstraints: *ARPunch Punch3			*PageSize PostcardF
+*% ---- 4 Holes
+*UIConstraints: *ARPunch Punch4			*PageSize Legal
+*UIConstraints: *ARPunch Punch4			*PageSize Executive
+*UIConstraints: *ARPunch Punch4			*PageSize Statement
+*UIConstraints: *ARPunch Punch4			*PageSize 13x19
+*UIConstraints: *ARPunch Punch4			*PageSize ARCHB
+*UIConstraints: *ARPunch Punch4			*PageSize A3W
+*UIConstraints: *ARPunch Punch4			*PageSize ARCHA
+*UIConstraints: *ARPunch Punch4			*PageSize A4W
+*UIConstraints: *ARPunch Punch4			*PageSize A5
+*UIConstraints: *ARPunch Punch4			*PageSize A6
+*UIConstraints: *ARPunch Punch4			*PageSize B4
+*UIConstraints: *ARPunch Punch4			*PageSize B5
+*UIConstraints: *ARPunch Punch4			*PageSize Foolscap
+*UIConstraints: *ARPunch Punch4			*PageSize 8K
+*UIConstraints: *ARPunch Punch4			*PageSize 16K
+*UIConstraints: *ARPunch Punch4			*PageSize EnvDL
+*UIConstraints: *ARPunch Punch4			*PageSize EnvC4
+*UIConstraints: *ARPunch Punch4			*PageSize EnvC5
+*UIConstraints: *ARPunch Punch4			*PageSize EnvC6
+*UIConstraints: *ARPunch Punch4			*PageSize Env9
+*UIConstraints: *ARPunch Punch4			*PageSize Env10
+*UIConstraints: *ARPunch Punch4			*PageSize EnvMonarch
+*UIConstraints: *ARPunch Punch4			*PageSize AsLegal
+*UIConstraints: *ARPunch Punch4			*PageSize MxLegal
+*UIConstraints: *ARPunch Punch4			*PageSize SRA3
+*UIConstraints: *ARPunch Punch4			*PageSize SRA4
+*%*UIConstraints: *ARPunch Punch4			*PageSize EnvChou3
+*%*UIConstraints: *ARPunch Punch4			*PageSize EnvChou4
+*%*UIConstraints: *ARPunch Punch4			*PageSize EnvChou40
+*%*UIConstraints: *ARPunch Punch4			*PageSize EnvYou2
+*%*UIConstraints: *ARPunch Punch4			*PageSize EnvYou4
+*%*UIConstraints: *ARPunch Punch4			*PageSize EnvYouChou3
+*%*UIConstraints: *ARPunch Punch4			*PageSize EnvKaku2
+*%*UIConstraints: *ARPunch Punch4			*PageSize EnvKaku3
+*%*UIConstraints: *ARPunch Punch4			*PageSize EnvKaku6
+*%*UIConstraints: *ARPunch Punch4			*PageSize Postcard
+*%*UIConstraints: *ARPunch Punch4			*PageSize PostcardD
+*%*UIConstraints: *ARPunch Punch4			*PageSize PostcardF
+*% ---- 4 Holes (Wide)
+*UIConstraints: *ARPunch PunchW			*PageSize Statement
+*UIConstraints: *ARPunch PunchW			*PageSize 13x19
+*UIConstraints: *ARPunch PunchW			*PageSize ARCHB
+*UIConstraints: *ARPunch PunchW			*PageSize A3W
+*UIConstraints: *ARPunch PunchW			*PageSize ARCHA
+*UIConstraints: *ARPunch PunchW			*PageSize A4W
+*UIConstraints: *ARPunch PunchW			*PageSize A5
+*UIConstraints: *ARPunch PunchW			*PageSize A6
+*UIConstraints: *ARPunch PunchW			*PageSize EnvDL
+*UIConstraints: *ARPunch PunchW			*PageSize EnvC4
+*UIConstraints: *ARPunch PunchW			*PageSize EnvC5
+*UIConstraints: *ARPunch PunchW			*PageSize EnvC6
+*UIConstraints: *ARPunch PunchW			*PageSize Env9
+*UIConstraints: *ARPunch PunchW			*PageSize Env10
+*UIConstraints: *ARPunch PunchW			*PageSize EnvMonarch
+*UIConstraints: *ARPunch PunchW			*PageSize SRA3
+*UIConstraints: *ARPunch PunchW			*PageSize SRA4
+*%*UIConstraints: *ARPunch PunchW			*PageSize EnvChou3
+*%*UIConstraints: *ARPunch PunchW			*PageSize EnvChou4
+*%*UIConstraints: *ARPunch PunchW			*PageSize EnvChou40
+*%*UIConstraints: *ARPunch PunchW			*PageSize EnvYou2
+*%*UIConstraints: *ARPunch PunchW			*PageSize EnvYou4
+*%*UIConstraints: *ARPunch PunchW			*PageSize EnvYouChou3
+*%*UIConstraints: *ARPunch PunchW			*PageSize EnvKaku2
+*%*UIConstraints: *ARPunch PunchW			*PageSize EnvKaku3
+*%*UIConstraints: *ARPunch PunchW			*PageSize EnvKaku6
+*%*UIConstraints: *ARPunch PunchW			*PageSize Postcard
+*%*UIConstraints: *ARPunch PunchW			*PageSize PostcardD
+*%*UIConstraints: *ARPunch PunchW			*PageSize PostcardF
+*% ---- GBC Punch
+*UIConstraints: *ARPunch PunchGBC			*PageSize Executive
+*UIConstraints: *ARPunch PunchGBC			*PageSize Statement
+*UIConstraints: *ARPunch PunchGBC			*PageSize A5
+*UIConstraints: *ARPunch PunchGBC			*PageSize A6
+*UIConstraints: *ARPunch PunchGBC			*PageSize B4
+*UIConstraints: *ARPunch PunchGBC			*PageSize B5
+*UIConstraints: *ARPunch PunchGBC			*PageSize Foolscap
+*UIConstraints: *ARPunch PunchGBC			*PageSize 8K
+*UIConstraints: *ARPunch PunchGBC			*PageSize 16K
+*UIConstraints: *ARPunch PunchGBC			*PageSize EnvDL
+*UIConstraints: *ARPunch PunchGBC			*PageSize EnvC4
+*UIConstraints: *ARPunch PunchGBC			*PageSize EnvC5
+*UIConstraints: *ARPunch PunchGBC			*PageSize EnvC6
+*UIConstraints: *ARPunch PunchGBC			*PageSize Env9
+*UIConstraints: *ARPunch PunchGBC			*PageSize Env10
+*UIConstraints: *ARPunch PunchGBC			*PageSize EnvMonarch
+*UIConstraints: *ARPunch PunchGBC			*PageSize AsLegal
+*UIConstraints: *ARPunch PunchGBC			*PageSize MxLegal
+*%*UIConstraints: *ARPunch PunchGBC			*PageSize EnvChou3
+*%*UIConstraints: *ARPunch PunchGBC			*PageSize EnvChou4
+*%*UIConstraints: *ARPunch PunchGBC			*PageSize EnvChou40
+*%*UIConstraints: *ARPunch PunchGBC			*PageSize EnvYou2
+*%*UIConstraints: *ARPunch PunchGBC			*PageSize EnvYou4
+*%*UIConstraints: *ARPunch PunchGBC			*PageSize EnvYouChou3
+*%*UIConstraints: *ARPunch PunchGBC			*PageSize EnvKaku2
+*%*UIConstraints: *ARPunch PunchGBC			*PageSize EnvKaku3
+*%*UIConstraints: *ARPunch PunchGBC			*PageSize EnvKaku6
+*%*UIConstraints: *ARPunch PunchGBC			*PageSize Postcard
+*%*UIConstraints: *ARPunch PunchGBC			*PageSize PostcardD
+*%*UIConstraints: *ARPunch PunchGBC			*PageSize PostcardF
+*% ---- GBC Double Punch
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize Executive
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize Statement
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize 13x19
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize ARCHA
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize A4W
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize A5
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize A6
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize B4
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize B5
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize Foolscap
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize 8K
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize 16K
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize EnvDL
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize EnvC4
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize EnvC5
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize EnvC6
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize Env9
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize Env10
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize EnvMonarch
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize AsLegal
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize MxLegal
+*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize SRA4
+*%*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize EnvChou3
+*%*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize EnvChou4
+*%*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize EnvChou40
+*%*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize EnvYou2
+*%*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize EnvYou4
+*%*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize EnvYouChou3
+*%*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize EnvKaku2
+*%*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize EnvKaku3
+*%*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize EnvKaku6
+*%*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize Postcard
+*%*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize PostcardD
+*%*UIConstraints: *ARPunch PunchDoubleGBC			*PageSize PostcardF
+
+*% ---- Paper Tray <---> Staple ------------------------------------------------
+*UIConstraints: *InputSlot Auto				*ARStaple Staple3
+*UIConstraints: *InputSlot Tray1			*ARStaple Staple4
+*UIConstraints: *InputSlot Tray2			*ARStaple Staple4
+
+*% ---- Paper Tray <---> Paper Type --------------------------------------------
+*% ---- Bypass Tray
+*UIConstraints: *InputSlot Bypass		*MediaType Auto
+*% ---- Tray 1
+*UIConstraints: *InputSlot Tray1		*MediaType Plain1
+*UIConstraints: *InputSlot Tray1		*MediaType Plain2
+*UIConstraints: *InputSlot Tray1		*MediaType Letterhead
+*UIConstraints: *InputSlot Tray1		*MediaType Preprinted
+*UIConstraints: *InputSlot Tray1		*MediaType Prepunched
+*UIConstraints: *InputSlot Tray1		*MediaType Recycled
+*UIConstraints: *InputSlot Tray1		*MediaType Color
+*UIConstraints: *InputSlot Tray1		*MediaType Labels
+*UIConstraints: *InputSlot Tray1		*MediaType Bond1
+*UIConstraints: *InputSlot Tray1		*MediaType Bond2
+*UIConstraints: *InputSlot Tray1		*MediaType Bond3
+*UIConstraints: *InputSlot Tray1		*MediaType Bond4
+*UIConstraints: *InputSlot Tray1		*MediaType Thin
+*UIConstraints: *InputSlot Tray1		*MediaType Transparency
+*UIConstraints: *InputSlot Tray1		*MediaType Envelope
+*%*UIConstraints: *InputSlot Tray1		*MediaType Postcard
+*UIConstraints: *InputSlot Tray1		*MediaType Tab
+*UIConstraints: *InputSlot Tray1		*MediaType Glossy
+*UIConstraints: *InputSlot Tray1		*MediaType Emboss
+*UIConstraints: *InputSlot Tray1		*MediaType UserSet1
+*UIConstraints: *InputSlot Tray1		*MediaType UserSet2
+*UIConstraints: *InputSlot Tray1		*MediaType UserSet3
+*UIConstraints: *InputSlot Tray1		*MediaType UserSet4
+*UIConstraints: *InputSlot Tray1		*MediaType UserSet5
+*UIConstraints: *InputSlot Tray1		*MediaType UserSet6
+*UIConstraints: *InputSlot Tray1		*MediaType UserSet7
+*UIConstraints: *InputSlot Tray1		*MediaType UserSet8
+*UIConstraints: *InputSlot Tray1		*MediaType UserSet9
+
+*% ---- Tray 2
+*UIConstraints: *InputSlot Tray2		*MediaType Plain1
+*UIConstraints: *InputSlot Tray2		*MediaType Plain2
+*UIConstraints: *InputSlot Tray2		*MediaType Letterhead
+*UIConstraints: *InputSlot Tray2		*MediaType Preprinted
+*UIConstraints: *InputSlot Tray2		*MediaType Prepunched
+*UIConstraints: *InputSlot Tray2		*MediaType Recycled
+*UIConstraints: *InputSlot Tray2		*MediaType Color
+*UIConstraints: *InputSlot Tray2		*MediaType Labels
+*UIConstraints: *InputSlot Tray2		*MediaType Bond1
+*UIConstraints: *InputSlot Tray2		*MediaType Bond2
+*UIConstraints: *InputSlot Tray2		*MediaType Bond3
+*UIConstraints: *InputSlot Tray2		*MediaType Bond4
+*UIConstraints: *InputSlot Tray2		*MediaType Thin
+*UIConstraints: *InputSlot Tray2		*MediaType Transparency
+*UIConstraints: *InputSlot Tray2		*MediaType Envelope
+*%*UIConstraints: *InputSlot Tray2		*MediaType Postcard
+*UIConstraints: *InputSlot Tray2		*MediaType Tab
+*UIConstraints: *InputSlot Tray2		*MediaType Glossy
+*UIConstraints: *InputSlot Tray2		*MediaType Emboss
+*UIConstraints: *InputSlot Tray2		*MediaType UserSet1
+*UIConstraints: *InputSlot Tray2		*MediaType UserSet2
+*UIConstraints: *InputSlot Tray2		*MediaType UserSet3
+*UIConstraints: *InputSlot Tray2		*MediaType UserSet4
+*UIConstraints: *InputSlot Tray2		*MediaType UserSet5
+*UIConstraints: *InputSlot Tray2		*MediaType UserSet6
+*UIConstraints: *InputSlot Tray2		*MediaType UserSet7
+*UIConstraints: *InputSlot Tray2		*MediaType UserSet8
+*UIConstraints: *InputSlot Tray2		*MediaType UserSet9
+
+*% ---- Tray 3
+*UIConstraints: *InputSlot Tray3		*MediaType Plain1
+*UIConstraints: *InputSlot Tray3		*MediaType Plain2
+*UIConstraints: *InputSlot Tray3		*MediaType Letterhead
+*UIConstraints: *InputSlot Tray3		*MediaType Preprinted
+*UIConstraints: *InputSlot Tray3		*MediaType Prepunched
+*UIConstraints: *InputSlot Tray3		*MediaType Recycled
+*UIConstraints: *InputSlot Tray3		*MediaType Color
+*UIConstraints: *InputSlot Tray3		*MediaType Labels
+*UIConstraints: *InputSlot Tray3		*MediaType Bond1
+*UIConstraints: *InputSlot Tray3		*MediaType Bond2
+*UIConstraints: *InputSlot Tray3		*MediaType Bond3
+*UIConstraints: *InputSlot Tray3		*MediaType Bond4
+*UIConstraints: *InputSlot Tray3		*MediaType Thin
+*UIConstraints: *InputSlot Tray3		*MediaType Transparency
+*UIConstraints: *InputSlot Tray3		*MediaType Envelope
+*%*UIConstraints: *InputSlot Tray3		*MediaType Postcard
+*UIConstraints: *InputSlot Tray3		*MediaType Tab
+*UIConstraints: *InputSlot Tray3		*MediaType Glossy
+*UIConstraints: *InputSlot Tray3		*MediaType Emboss
+*UIConstraints: *InputSlot Tray3		*MediaType UserSet1
+*UIConstraints: *InputSlot Tray3		*MediaType UserSet2
+*UIConstraints: *InputSlot Tray3		*MediaType UserSet3
+*UIConstraints: *InputSlot Tray3		*MediaType UserSet4
+*UIConstraints: *InputSlot Tray3		*MediaType UserSet5
+*UIConstraints: *InputSlot Tray3		*MediaType UserSet6
+*UIConstraints: *InputSlot Tray3		*MediaType UserSet7
+*UIConstraints: *InputSlot Tray3		*MediaType UserSet8
+*UIConstraints: *InputSlot Tray3		*MediaType UserSet9
+
+*% ---- Tray 4
+*UIConstraints: *InputSlot Tray4		*MediaType Plain1
+*UIConstraints: *InputSlot Tray4		*MediaType Plain2
+*UIConstraints: *InputSlot Tray4		*MediaType Letterhead
+*UIConstraints: *InputSlot Tray4		*MediaType Preprinted
+*UIConstraints: *InputSlot Tray4		*MediaType Prepunched
+*UIConstraints: *InputSlot Tray4		*MediaType Recycled
+*UIConstraints: *InputSlot Tray4		*MediaType Color
+*UIConstraints: *InputSlot Tray4		*MediaType Labels
+*UIConstraints: *InputSlot Tray4		*MediaType Bond1
+*UIConstraints: *InputSlot Tray4		*MediaType Bond2
+*UIConstraints: *InputSlot Tray4		*MediaType Bond3
+*UIConstraints: *InputSlot Tray4		*MediaType Bond4
+*UIConstraints: *InputSlot Tray4		*MediaType Thin
+*UIConstraints: *InputSlot Tray4		*MediaType Transparency
+*UIConstraints: *InputSlot Tray4		*MediaType Envelope
+*%*UIConstraints: *InputSlot Tray4		*MediaType Postcard
+*UIConstraints: *InputSlot Tray4		*MediaType Tab
+*UIConstraints: *InputSlot Tray4		*MediaType Glossy
+*UIConstraints: *InputSlot Tray4		*MediaType Emboss
+*UIConstraints: *InputSlot Tray4		*MediaType UserSet1
+*UIConstraints: *InputSlot Tray4		*MediaType UserSet2
+*UIConstraints: *InputSlot Tray4		*MediaType UserSet3
+*UIConstraints: *InputSlot Tray4		*MediaType UserSet4
+*UIConstraints: *InputSlot Tray4		*MediaType UserSet5
+*UIConstraints: *InputSlot Tray4		*MediaType UserSet6
+*UIConstraints: *InputSlot Tray4		*MediaType UserSet7
+*UIConstraints: *InputSlot Tray4		*MediaType UserSet8
+*UIConstraints: *InputSlot Tray4		*MediaType UserSet9
+
+*% ---- Tray 5
+*UIConstraints: *InputSlot Tray5		*MediaType Plain1
+*UIConstraints: *InputSlot Tray5		*MediaType Plain2
+*UIConstraints: *InputSlot Tray5		*MediaType Letterhead
+*UIConstraints: *InputSlot Tray5		*MediaType Preprinted
+*UIConstraints: *InputSlot Tray5		*MediaType Prepunched
+*UIConstraints: *InputSlot Tray5		*MediaType Recycled
+*UIConstraints: *InputSlot Tray5		*MediaType Color
+*UIConstraints: *InputSlot Tray5		*MediaType Labels
+*UIConstraints: *InputSlot Tray5		*MediaType Bond1
+*UIConstraints: *InputSlot Tray5		*MediaType Bond2
+*UIConstraints: *InputSlot Tray5		*MediaType Bond3
+*UIConstraints: *InputSlot Tray5		*MediaType Bond4
+*UIConstraints: *InputSlot Tray5		*MediaType Thin
+*UIConstraints: *InputSlot Tray5		*MediaType Transparency
+*UIConstraints: *InputSlot Tray5		*MediaType Envelope
+*%*UIConstraints: *InputSlot Tray5		*MediaType Postcard
+*UIConstraints: *InputSlot Tray5		*MediaType Tab
+*UIConstraints: *InputSlot Tray5		*MediaType Glossy
+*UIConstraints: *InputSlot Tray5		*MediaType Emboss
+*UIConstraints: *InputSlot Tray5		*MediaType UserSet1
+*UIConstraints: *InputSlot Tray5		*MediaType UserSet2
+*UIConstraints: *InputSlot Tray5		*MediaType UserSet3
+*UIConstraints: *InputSlot Tray5		*MediaType UserSet4
+*UIConstraints: *InputSlot Tray5		*MediaType UserSet5
+*UIConstraints: *InputSlot Tray5		*MediaType UserSet6
+*UIConstraints: *InputSlot Tray5		*MediaType UserSet7
+*UIConstraints: *InputSlot Tray5		*MediaType UserSet8
+*UIConstraints: *InputSlot Tray5		*MediaType UserSet9
+
+*% ---- Tray 6
+*UIConstraints: *InputSlot Tray6		*MediaType Plain1
+*UIConstraints: *InputSlot Tray6		*MediaType Plain2
+*UIConstraints: *InputSlot Tray6		*MediaType Letterhead
+*UIConstraints: *InputSlot Tray6		*MediaType Preprinted
+*UIConstraints: *InputSlot Tray6		*MediaType Prepunched
+*UIConstraints: *InputSlot Tray6		*MediaType Recycled
+*UIConstraints: *InputSlot Tray6		*MediaType Color
+*UIConstraints: *InputSlot Tray6		*MediaType Labels
+*UIConstraints: *InputSlot Tray6		*MediaType Bond1
+*UIConstraints: *InputSlot Tray6		*MediaType Bond2
+*UIConstraints: *InputSlot Tray6		*MediaType Bond3
+*UIConstraints: *InputSlot Tray6		*MediaType Bond4
+*UIConstraints: *InputSlot Tray6		*MediaType Thin
+*UIConstraints: *InputSlot Tray6		*MediaType Transparency
+*UIConstraints: *InputSlot Tray6		*MediaType Envelope
+*%*UIConstraints: *InputSlot Tray6		*MediaType Postcard
+*UIConstraints: *InputSlot Tray6		*MediaType Tab
+*UIConstraints: *InputSlot Tray6		*MediaType Glossy
+*UIConstraints: *InputSlot Tray6		*MediaType Emboss
+*UIConstraints: *InputSlot Tray6		*MediaType UserSet1
+*UIConstraints: *InputSlot Tray6		*MediaType UserSet2
+*UIConstraints: *InputSlot Tray6		*MediaType UserSet3
+*UIConstraints: *InputSlot Tray6		*MediaType UserSet4
+*UIConstraints: *InputSlot Tray6		*MediaType UserSet5
+*UIConstraints: *InputSlot Tray6		*MediaType UserSet6
+*UIConstraints: *InputSlot Tray6		*MediaType UserSet7
+*UIConstraints: *InputSlot Tray6		*MediaType UserSet8
+*UIConstraints: *InputSlot Tray6		*MediaType UserSet9
+
+*% ---- PaperType <---> OutputBin ----------------------------------------------
+*% ---- Center Tray -> All
+*% ---- Finisher Top Tray -> All
+*% ---- Finisher Tray -> All
+*% ---- Saddle Stitch Tray -> All
+*% ---- Folding Unit Tray -> All
+*% ---- Right Tray
+*UIConstraints: *OutputBin Output8		*MediaType Bond4
+*UIConstraints: *OutputBin Output8		*MediaType Envelope
+*UIConstraints: *OutputBin Output8		*MediaType Tab
+
+*% ---- PaperType  <--->  2-sided Printing -------------------------------------
+*UIConstraints: *Duplex DuplexTumble		*MediaType Labels
+*UIConstraints: *Duplex DuplexTumble		*MediaType Thin
+*UIConstraints: *Duplex DuplexTumble		*MediaType Transparency
+*UIConstraints: *Duplex DuplexTumble		*MediaType Envelope
+*UIConstraints: *Duplex DuplexTumble		*MediaType Tab
+
+*UIConstraints: *Duplex DuplexNoTumble		*MediaType Labels
+*UIConstraints: *Duplex DuplexNoTumble		*MediaType Thin
+*UIConstraints: *Duplex DuplexNoTumble		*MediaType Transparency
+*UIConstraints: *Duplex DuplexNoTumble		*MediaType Envelope
+*UIConstraints: *Duplex DuplexNoTumble		*MediaType Tab
+
+*% ---- PaperType  <--->  Booklet ----------------------------------------------
+*UIConstraints: *ARBooklet True		*MediaType Labels
+*UIConstraints: *ARBooklet True		*MediaType Thin
+*UIConstraints: *ARBooklet True		*MediaType Transparency
+*UIConstraints: *ARBooklet True		*MediaType Envelope
+*%*UIConstraints: *ARBooklet True		*MediaType Postcard
+*UIConstraints: *ARBooklet True		*MediaType Tab
+
+*% ---- PaperType <---> Staple -------------------------------------------------
+*% ---- 1 Staple
+*UIConstraints: *ARStaple Staple1		*MediaType Labels
+*UIConstraints: *ARStaple Staple1		*MediaType Bond1
+*UIConstraints: *ARStaple Staple1		*MediaType Bond2
+*UIConstraints: *ARStaple Staple1		*MediaType Bond3
+*UIConstraints: *ARStaple Staple1		*MediaType Bond4
+*UIConstraints: *ARStaple Staple1		*MediaType Transparency
+*UIConstraints: *ARStaple Staple1		*MediaType Envelope
+*%*UIConstraints: *ARStaple Staple1		*MediaType Postcard
+*UIConstraints: *ARStaple Staple1		*MediaType Tab
+*UIConstraints: *ARStaple Staple1		*MediaType Glossy
+*% ---- 2 Staples
+*UIConstraints: *ARStaple Staple2		*MediaType Labels
+*UIConstraints: *ARStaple Staple2		*MediaType Bond1
+*UIConstraints: *ARStaple Staple2		*MediaType Bond2
+*UIConstraints: *ARStaple Staple2		*MediaType Bond3
+*UIConstraints: *ARStaple Staple2		*MediaType Bond4
+*UIConstraints: *ARStaple Staple2		*MediaType Transparency
+*UIConstraints: *ARStaple Staple2		*MediaType Envelope
+*%*UIConstraints: *ARStaple Staple2		*MediaType Postcard
+*UIConstraints: *ARStaple Staple2		*MediaType Tab
+*UIConstraints: *ARStaple Staple2		*MediaType Glossy
+*% ---- Stapleless
+*UIConstraints: *ARStaple Staple3		*MediaType Labels
+*UIConstraints: *ARStaple Staple3		*MediaType Bond1
+*UIConstraints: *ARStaple Staple3		*MediaType Bond2
+*UIConstraints: *ARStaple Staple3		*MediaType Bond3
+*UIConstraints: *ARStaple Staple3		*MediaType Bond4
+*UIConstraints: *ARStaple Staple3		*MediaType Transparency
+*UIConstraints: *ARStaple Staple3		*MediaType Envelope
+*%*UIConstraints: *ARStaple Staple3		*MediaType Postcard
+*UIConstraints: *ARStaple Staple3		*MediaType Tab
+*UIConstraints: *ARStaple Staple3		*MediaType Glossy
+*UIConstraints: *ARStaple Staple3		*MediaType Emboss
+*% ---- Saddle Stitch -> All
+
+*% ---- PaperType <---> Punch  -------------------------------------------------
+*% ---- 2 Holes
+*UIConstraints: *ARPunch Punch2			*MediaType Prepunched
+*UIConstraints: *ARPunch Punch2			*MediaType Labels
+*UIConstraints: *ARPunch Punch2			*MediaType Transparency
+*UIConstraints: *ARPunch Punch2			*MediaType Envelope
+*%*UIConstraints: *ARPunch Punch2			*MediaType Postcard
+*UIConstraints: *ARPunch Punch2			*MediaType Tab
+*% ---- 3 Holes
+*UIConstraints: *ARPunch Punch3			*MediaType Prepunched
+*UIConstraints: *ARPunch Punch3			*MediaType Labels
+*UIConstraints: *ARPunch Punch3			*MediaType Transparency
+*UIConstraints: *ARPunch Punch3			*MediaType Envelope
+*%*UIConstraints: *ARPunch Punch3			*MediaType Postcard
+*UIConstraints: *ARPunch Punch3			*MediaType Tab
+*% ---- 4 Holes
+*UIConstraints: *ARPunch Punch4			*MediaType Prepunched
+*UIConstraints: *ARPunch Punch4			*MediaType Labels
+*UIConstraints: *ARPunch Punch4			*MediaType Transparency
+*UIConstraints: *ARPunch Punch4			*MediaType Envelope
+*%*UIConstraints: *ARPunch Punch4			*MediaType Postcard
+*UIConstraints: *ARPunch Punch4			*MediaType Tab
+*% ---- 4 Holes (Wide)
+*UIConstraints: *ARPunch PunchW			*MediaType Prepunched
+*UIConstraints: *ARPunch PunchW			*MediaType Labels
+*UIConstraints: *ARPunch PunchW			*MediaType Transparency
+*UIConstraints: *ARPunch PunchW			*MediaType Envelope
+*%*UIConstraints: *ARPunch PunchW			*MediaType Postcard
+*UIConstraints: *ARPunch PunchW			*MediaType Tab
+*% ---- GBC Punch
+*UIConstraints: *ARPunch PunchGBC		*MediaType Prepunched
+*UIConstraints: *ARPunch PunchGBC		*MediaType Labels
+*UIConstraints: *ARPunch PunchGBC		*MediaType Thin
+*UIConstraints: *ARPunch PunchGBC		*MediaType Transparency
+*UIConstraints: *ARPunch PunchGBC		*MediaType Envelope
+*%*UIConstraints: *ARPunch PunchGBC		*MediaType Postcard
+*% ---- GBC Double Punch
+*UIConstraints: *ARPunch PunchDoubleGBC		*MediaType Prepunched
+*UIConstraints: *ARPunch PunchDoubleGBC		*MediaType Labels
+*UIConstraints: *ARPunch PunchDoubleGBC		*MediaType Thin
+*UIConstraints: *ARPunch PunchDoubleGBC		*MediaType Transparency
+*UIConstraints: *ARPunch PunchDoubleGBC		*MediaType Envelope
+*%*UIConstraints: *ARPunch PunchDoubleGBC		*MediaType Postcard
+*UIConstraints: *ARPunch PunchDoubleGBC		*MediaType Tab
+
+*% ---- PaperType  <---> Offset  -----------------------------------------------
+*%*UIConstraints: *ARJobOffset OffsetOn		*MediaType Postcard
+
+*% ---- OutputBin <---> Staple -------------------------------------------------
+*% ---- Center Tray
+*UIConstraints: *OutputBin Output0		*ARStaple Staple1
+*UIConstraints: *OutputBin Output0		*ARStaple Staple2
+*UIConstraints: *OutputBin Output0		*ARStaple Staple3
+*UIConstraints: *OutputBin Output0		*ARStaple Staple4
+*% ---- Finisher Top Tray
+*UIConstraints: *OutputBin Output2		*ARStaple Staple1
+*UIConstraints: *OutputBin Output2		*ARStaple Staple2
+*UIConstraints: *OutputBin Output2		*ARStaple Staple3
+*UIConstraints: *OutputBin Output2		*ARStaple Staple4
+*% ---- Finisher Tray
+*UIConstraints: *OutputBin Output3		*ARStaple Staple4
+*% ---- Saddle Stitch Tray
+*UIConstraints: *OutputBin OutputSS		*ARStaple Staple1
+*UIConstraints: *OutputBin OutputSS		*ARStaple Staple2
+*UIConstraints: *OutputBin OutputSS		*ARStaple Staple3
+*% ---- Folding Unit Tray
+*UIConstraints: *OutputBin OutputFU		*ARStaple Staple1
+*UIConstraints: *OutputBin OutputFU		*ARStaple Staple2
+*UIConstraints: *OutputBin OutputFU		*ARStaple Staple3
+*UIConstraints: *OutputBin OutputFU		*ARStaple Staple4
+*% ---- Right Tray
+*UIConstraints: *OutputBin Output8		*ARStaple Staple1
+*UIConstraints: *OutputBin Output8		*ARStaple Staple2
+*UIConstraints: *OutputBin Output8		*ARStaple Staple3
+*UIConstraints: *OutputBin Output8		*ARStaple Staple4
+
+*% ---- OutputBin <---> Punch --------------------------------------------------
+*% ---- Center Tray
+*UIConstraints: *OutputBin Output0		*ARPunch Punch2
+*UIConstraints: *OutputBin Output0		*ARPunch Punch3
+*UIConstraints: *OutputBin Output0		*ARPunch Punch4
+*UIConstraints: *OutputBin Output0		*ARPunch PunchW
+*UIConstraints: *OutputBin Output0		*ARPunch PunchGBC
+*UIConstraints: *OutputBin Output0		*ARPunch PunchDoubleGBC
+*% ---- Finisher Top Tray -> All
+*% ---- Saddle Stitch Tray -> All
+*% ---- Folding Unit Tray
+*UIConstraints: *OutputBin OutputFU		*ARPunch Punch2
+*UIConstraints: *OutputBin OutputFU		*ARPunch Punch3
+*UIConstraints: *OutputBin OutputFU		*ARPunch Punch4
+*UIConstraints: *OutputBin OutputFU		*ARPunch PunchW
+*UIConstraints: *OutputBin OutputFU		*ARPunch PunchGBC
+*UIConstraints: *OutputBin OutputFU		*ARPunch PunchDoubleGBC
+*% ---- Right Tray
+*UIConstraints: *OutputBin Output8		*ARPunch Punch2
+*UIConstraints: *OutputBin Output8		*ARPunch Punch3
+*UIConstraints: *OutputBin Output8		*ARPunch Punch4
+*UIConstraints: *OutputBin Output8		*ARPunch PunchW
+*UIConstraints: *OutputBin Output8		*ARPunch PunchGBC
+*UIConstraints: *OutputBin Output8		*ARPunch PunchDoubleGBC
+
+*% ---- OutputBin <---> Offset -------------------------------------------------
+*% ---- Center Tray -> All
+*% ---- Finisher Top Tray
+*UIConstraints: *OutputBin Output2      *ARJobOffset OffsetOn
+*% ---- Finisher Tray -> All
+*% ---- Saddle Stitch Tray
+*UIConstraints: *OutputBin OutputSS     *ARJobOffset OffsetOn
+*% ---- Folding Unit Tray
+*UIConstraints: *OutputBin OutputFU     *ARJobOffset OffsetOn
+*% ---- Right Tray
+*UIConstraints: *OutputBin Output8      *ARJobOffset OffsetOn
+
+*% ---- OutputBin <---> Fold ---------------------------------------------------
+*% ---- Center Tray
+*UIConstraints: *OutputBin Output0      *ARFold FoldHalf
+*UIConstraints: *OutputBin Output0      *ARFold FoldC
+*UIConstraints: *OutputBin Output0      *ARFold FoldAccordion
+*UIConstraints: *OutputBin Output0      *ARFold FoldDouble
+*UIConstraints: *OutputBin Output0      *ARFold FoldSaddleSingle
+*UIConstraints: *OutputBin Output0      *ARFold FoldSaddleMultiple
+*UIConstraints: *OutputBin Output0      *ARFold FoldCSingle
+*UIConstraints: *OutputBin Output0      *ARFold FoldCMultiple
+*% ---- Finisher Top Tray
+*UIConstraints: *OutputBin Output2      *ARFold FoldC
+*UIConstraints: *OutputBin Output2      *ARFold FoldAccordion
+*UIConstraints: *OutputBin Output2      *ARFold FoldDouble
+*UIConstraints: *OutputBin Output2      *ARFold FoldSaddleSingle
+*UIConstraints: *OutputBin Output2      *ARFold FoldSaddleMultiple
+*UIConstraints: *OutputBin Output2      *ARFold FoldCSingle
+*UIConstraints: *OutputBin Output2      *ARFold FoldCMultiple
+*% ---- Finisher Tray
+*UIConstraints: *OutputBin Output3      *ARFold FoldC
+*UIConstraints: *OutputBin Output3      *ARFold FoldAccordion
+*UIConstraints: *OutputBin Output3      *ARFold FoldDouble
+*UIConstraints: *OutputBin Output3      *ARFold FoldSaddleSingle
+*UIConstraints: *OutputBin Output3      *ARFold FoldSaddleMultiple
+*UIConstraints: *OutputBin Output3      *ARFold FoldCSingle
+*UIConstraints: *OutputBin Output3      *ARFold FoldCMultiple
+*% ---- Saddle Stitch Tray
+*UIConstraints: *OutputBin OutputSS     *ARFold FoldHalf
+*UIConstraints: *OutputBin OutputSS     *ARFold FoldC
+*UIConstraints: *OutputBin OutputSS     *ARFold FoldAccordion
+*UIConstraints: *OutputBin OutputSS     *ARFold FoldDouble
+*% ---- Folding Unit Tray
+*UIConstraints: *OutputBin OutputFU     *ARFold FoldHalf
+*UIConstraints: *OutputBin OutputFU     *ARFold FoldSaddleSingle
+*UIConstraints: *OutputBin OutputFU     *ARFold FoldSaddleMultiple
+*UIConstraints: *OutputBin OutputFU     *ARFold FoldCSingle
+*UIConstraints: *OutputBin OutputFU     *ARFold FoldCMultiple
+*% ---- Right Tray
+*UIConstraints: *OutputBin Output8      *ARFold FoldHalf
+*UIConstraints: *OutputBin Output8      *ARFold FoldC
+*UIConstraints: *OutputBin Output8      *ARFold FoldAccordion
+*UIConstraints: *OutputBin Output8      *ARFold FoldDouble
+*UIConstraints: *OutputBin Output8      *ARFold FoldSaddleSingle
+*UIConstraints: *OutputBin Output8      *ARFold FoldSaddleMultiple
+*UIConstraints: *OutputBin Output8      *ARFold FoldCSingle
+*UIConstraints: *OutputBin Output8      *ARFold FoldCMultiple
+
+*% ---- OutputBin <---> Folding (Z-Fold) ---------------------------------------
+*% ---- Center Tray
+*UIConstraints: *OutputBin Output0      *FoldingA3		True
+*UIConstraints: *OutputBin Output0      *FoldingB4		True
+*UIConstraints: *OutputBin Output0      *FoldingA4R		True
+*UIConstraints: *OutputBin Output0      *Folding16K		True
+*UIConstraints: *OutputBin Output0      *FoldingLedger	True
+*UIConstraints: *OutputBin Output0      *FoldingLegal	True
+*UIConstraints: *OutputBin Output0	  	*FoldingLetterR	True
+*% ---- Finisher Top Tray -> All
+*% ---- Finisher Tray -> All
+*% ---- Saddle Stitch Tray
+*UIConstraints: *OutputBin OutputSS     *FoldingA3		True
+*UIConstraints: *OutputBin OutputSS     *FoldingB4		True
+*UIConstraints: *OutputBin OutputSS     *FoldingA4R		True
+*UIConstraints: *OutputBin OutputSS     *Folding16K		True
+*UIConstraints: *OutputBin OutputSS     *FoldingLedger	True
+*UIConstraints: *OutputBin OutputSS     *FoldingLegal	True
+*UIConstraints: *OutputBin OutputSS     *FoldingLetterR	True
+*% ---- Folding Unit Tray
+*UIConstraints: *OutputBin OutputFU     *FoldingA3		True
+*UIConstraints: *OutputBin OutputFU     *FoldingB4		True
+*UIConstraints: *OutputBin OutputFU     *FoldingA4R		True
+*UIConstraints: *OutputBin OutputFU     *Folding16K		True
+*UIConstraints: *OutputBin OutputFU     *FoldingLedger	True
+*UIConstraints: *OutputBin OutputFU     *FoldingLegal	True
+*UIConstraints: *OutputBin OutputFU     *FoldingLetterR	True
+*% ---- Right Tray
+*UIConstraints: *OutputBin Output8      *FoldingA3		True
+*UIConstraints: *OutputBin Output8      *FoldingB4		True
+*UIConstraints: *OutputBin Output8      *FoldingA4R		True
+*UIConstraints: *OutputBin Output8      *Folding16K		True
+*UIConstraints: *OutputBin Output8      *FoldingLedger	True
+*UIConstraints: *OutputBin Output8      *FoldingLegal	True
+*UIConstraints: *OutputBin Output8	  	*FoldingLetterR	True
+
+*% ---- Folding <---> Folding (Z-Fold) -----------------------------------------
+*UIConstraints: *ARFold FoldHalf			*FoldingA3 True
+*UIConstraints: *ARFold FoldHalf			*FoldingB4 True
+*UIConstraints: *ARFold FoldHalf			*FoldingA4R True
+*UIConstraints: *ARFold FoldHalf			*Folding16K True
+*UIConstraints: *ARFold FoldHalf			*FoldingLedger True
+*UIConstraints: *ARFold FoldHalf			*FoldingLegal True
+*UIConstraints: *ARFold FoldHalf			*FoldingLetterR True
+
+*UIConstraints: *ARFold FoldC				*FoldingA3 True
+*UIConstraints: *ARFold FoldC				*FoldingB4 True
+*UIConstraints: *ARFold FoldC				*FoldingA4R True
+*UIConstraints: *ARFold FoldC				*Folding16K True
+*UIConstraints: *ARFold FoldC				*FoldingLedger True
+*UIConstraints: *ARFold FoldC				*FoldingLegal True
+*UIConstraints: *ARFold FoldC				*FoldingLetterR True
+
+*UIConstraints: *ARFold FoldAccordion		*FoldingA3 True
+*UIConstraints: *ARFold FoldAccordion		*FoldingB4 True
+*UIConstraints: *ARFold FoldAccordion		*FoldingA4R True
+*UIConstraints: *ARFold FoldAccordion		*Folding16K True
+*UIConstraints: *ARFold FoldAccordion		*FoldingLedger True
+*UIConstraints: *ARFold FoldAccordion		*FoldingLegal True
+*UIConstraints: *ARFold FoldAccordion		*FoldingLetterR True
+
+*UIConstraints: *ARFold FoldDouble			*FoldingA3 True
+*UIConstraints: *ARFold FoldDouble			*FoldingB4 True
+*UIConstraints: *ARFold FoldDouble			*FoldingA4R True
+*UIConstraints: *ARFold FoldDouble			*Folding16K True
+*UIConstraints: *ARFold FoldDouble			*FoldingLedger True
+*UIConstraints: *ARFold FoldDouble			*FoldingLegal True
+*UIConstraints: *ARFold FoldDouble			*FoldingLetterR True
+
+*UIConstraints: *ARFold FoldSaddleSingle		*FoldingA3 True
+*UIConstraints: *ARFold FoldSaddleSingle		*FoldingB4 True
+*UIConstraints: *ARFold FoldSaddleSingle		*FoldingA4R True
+*UIConstraints: *ARFold FoldSaddleSingle		*Folding16K True
+*UIConstraints: *ARFold FoldSaddleSingle		*FoldingLedger True
+*UIConstraints: *ARFold FoldSaddleSingle		*FoldingLegal True
+*UIConstraints: *ARFold FoldSaddleSingle		*FoldingLetterR True
+
+*UIConstraints: *ARFold FoldSaddleMultiple		*FoldingA3 True
+*UIConstraints: *ARFold FoldSaddleMultiple		*FoldingB4 True
+*UIConstraints: *ARFold FoldSaddleMultiple		*FoldingA4R True
+*UIConstraints: *ARFold FoldSaddleMultiple		*Folding16K True
+*UIConstraints: *ARFold FoldSaddleMultiple		*FoldingLedger True
+*UIConstraints: *ARFold FoldSaddleMultiple		*FoldingLegal True
+*UIConstraints: *ARFold FoldSaddleMultiple		*FoldingLetterR True
+
+*UIConstraints: *ARFold FoldCSingle			*FoldingA3 True
+*UIConstraints: *ARFold FoldCSingle			*FoldingB4 True
+*UIConstraints: *ARFold FoldCSingle			*FoldingA4R True
+*UIConstraints: *ARFold FoldCSingle			*Folding16K True
+*UIConstraints: *ARFold FoldCSingle			*FoldingLedger True
+*UIConstraints: *ARFold FoldCSingle			*FoldingLegal True
+*UIConstraints: *ARFold FoldCSingle			*FoldingLetterR True
+
+*UIConstraints: *ARFold FoldCMultiple		*FoldingA3 True
+*UIConstraints: *ARFold FoldCMultiple		*FoldingB4 True
+*UIConstraints: *ARFold FoldCMultiple		*FoldingA4R True
+*UIConstraints: *ARFold FoldCMultiple		*Folding16K True
+*UIConstraints: *ARFold FoldCMultiple		*FoldingLedger True
+*UIConstraints: *ARFold FoldCMultiple		*FoldingLegal True
+*UIConstraints: *ARFold FoldCMultiple		*FoldingLetterR True
+
+*% ---- Document Filing <---> PIN Code(Retention) ------------------------------
+*UIConstraints: *JCLRetentionSetting None	*CustomJCLRetentionPassword True
+
+*% ---- Document Filing <---> Stored  ------------------------------------------
+*UIConstraints: *JCLRetentionSetting None	*JCLDocumentFilingSetting Quick
+*UIConstraints: *JCLRetentionSetting None	*JCLDocumentFilingSetting Main
+*UIConstraints: *JCLRetentionSetting None	*CustomJCLDocumentFilingSetting True
+*UIConstraints: *JCLRetentionSetting Before	*JCLDocumentFilingSetting None
+*UIConstraints: *JCLRetentionSetting Before	*JCLDocumentFilingSetting Quick
+*UIConstraints: *JCLRetentionSetting After	*JCLDocumentFilingSetting None
+*UIConstraints: *JCLRetentionSetting Proof	*JCLDocumentFilingSetting None
+*UIConstraints: *JCLRetentionSetting Proof	*JCLDocumentFilingSetting Quick
+
+*% ---- Stored  to <---> PIN Code(Stored  to) ------------------------------------
+*UIConstraints: *JCLDocumentFilingSetting None	*CustomJCLARCustomFolderPIN True
+*UIConstraints: *JCLDocumentFilingSetting Quick	*CustomJCLARCustomFolderPIN True
+*UIConstraints: *JCLDocumentFilingSetting Main	*CustomJCLARCustomFolderPIN True
+
+*% ---- Login Name / Password <---> User Number --------------------------------
+*UIConstraints: *CustomJCLLoginName True	*CustomJCLUserNumber True
+*UIConstraints: *CustomJCLLoginPassword True	*CustomJCLUserNumber True
+
+*% ---- Login Name <---> Password ----------------------------------------------
+*UIConstraints: *JCLLoginName None		*CustomJCLLoginPassword True
+
+*% ---- OutlineText <--->  Transparent -----------------------------------------
+*UIConstraints: *ARwmOutline True				*ARwmTransparent Trans25
+*UIConstraints: *ARwmOutline True				*ARwmTransparent Trans50
+*UIConstraints: *ARwmOutline True				*ARwmTransparent Trans75
+
+*% ---- Staple <---> Offset ----------------------------------------------------
+*UIConstraints: *ARStaple Staple3		*ARJobOffset OffsetOn
+*UIConstraints: *ARStaple Staple4		*ARJobOffset OffsetOn
+
+*% ---- Staple <---> Fold ------------------------------------------------------
+*UIConstraints: *ARStaple Staple1       *ARFold FoldHalf
+*UIConstraints: *ARStaple Staple1       *ARFold FoldC
+*UIConstraints: *ARStaple Staple1       *ARFold FoldAccordion
+*UIConstraints: *ARStaple Staple1       *ARFold FoldDouble
+*UIConstraints: *ARStaple Staple1       *ARFold FoldSaddleSingle
+*UIConstraints: *ARStaple Staple1       *ARFold FoldSaddleMultiple
+*UIConstraints: *ARStaple Staple1       *ARFold FoldCSingle
+*UIConstraints: *ARStaple Staple1       *ARFold FoldCMultiple
+
+*UIConstraints: *ARStaple Staple2       *ARFold FoldHalf
+*UIConstraints: *ARStaple Staple2       *ARFold FoldC
+*UIConstraints: *ARStaple Staple2       *ARFold FoldAccordion
+*UIConstraints: *ARStaple Staple2       *ARFold FoldDouble
+*UIConstraints: *ARStaple Staple2       *ARFold FoldSaddleSingle
+*UIConstraints: *ARStaple Staple2       *ARFold FoldSaddleMultiple
+*UIConstraints: *ARStaple Staple2       *ARFold FoldCSingle
+*UIConstraints: *ARStaple Staple2       *ARFold FoldCMultiple
+
+*UIConstraints: *ARStaple Staple3       *ARFold FoldHalf
+*UIConstraints: *ARStaple Staple3       *ARFold FoldC
+*UIConstraints: *ARStaple Staple3       *ARFold FoldAccordion
+*UIConstraints: *ARStaple Staple3       *ARFold FoldDouble
+*UIConstraints: *ARStaple Staple3       *ARFold FoldSaddleSingle
+*UIConstraints: *ARStaple Staple3       *ARFold FoldSaddleMultiple
+*UIConstraints: *ARStaple Staple3       *ARFold FoldCSingle
+*UIConstraints: *ARStaple Staple3       *ARFold FoldCMultiple
+
+*UIConstraints: *ARStaple Staple4       *ARFold FoldHalf
+*UIConstraints: *ARStaple Staple4       *ARFold FoldC
+*UIConstraints: *ARStaple Staple4       *ARFold FoldAccordion
+*UIConstraints: *ARStaple Staple4       *ARFold FoldDouble
+*UIConstraints: *ARStaple Staple4       *ARFold FoldSaddleSingle
+*UIConstraints: *ARStaple Staple4       *ARFold FoldSaddleMultiple
+*UIConstraints: *ARStaple Staple4       *ARFold FoldCSingle
+*UIConstraints: *ARStaple Staple4       *ARFold FoldCMultiple
+
+*% ---- Staple <---> Folding (Z-Fold) ------------------------------------------
+*UIConstraints: *ARStaple Staple3       *FoldingA3 True
+*UIConstraints: *ARStaple Staple3       *FoldingB4 True
+*UIConstraints: *ARStaple Staple3       *FoldingA4R True
+*UIConstraints: *ARStaple Staple3       *Folding16K True
+*UIConstraints: *ARStaple Staple3       *FoldingLedger True
+*UIConstraints: *ARStaple Staple3       *FoldingLegal True
+*UIConstraints: *ARStaple Staple3       *FoldingLetterR True
+
+*UIConstraints: *ARStaple Staple4       *FoldingA3 True
+*UIConstraints: *ARStaple Staple4       *FoldingB4 True
+*UIConstraints: *ARStaple Staple4       *FoldingA4R True
+*UIConstraints: *ARStaple Staple4       *Folding16K True
+*UIConstraints: *ARStaple Staple4       *FoldingLedger True
+*UIConstraints: *ARStaple Staple4       *FoldingLegal True
+*UIConstraints: *ARStaple Staple4       *FoldingLetterR True
+
+*% ---- Booklet <---> 2-Sided Printing -----------------------------------------
+*UIConstraints: *Duplex DuplexTumble		*ARBooklet True
+*UIConstraints: *Duplex DuplexNoTumble		*ARBooklet True
+
+*% ----  Booklet <---> Staple --------------------------------------------
+*UIConstraints: *ARStaple Staple1       *ARBooklet True
+*UIConstraints: *ARStaple Staple2       *ARBooklet True
+*UIConstraints: *ARStaple Staple3       *ARBooklet True
+*UIConstraints: *ARStaple Staple4		*ARBooklet False
+
+*% ---- Booklet <---> Punch ---------------------------------------------------
+*UIConstraints: *ARPunch Punch2			*ARBooklet True
+*UIConstraints: *ARPunch Punch3			*ARBooklet True
+*UIConstraints: *ARPunch Punch4			*ARBooklet True
+*UIConstraints: *ARPunch PunchW			*ARBooklet True
+*UIConstraints: *ARPunch PunchGBC			*ARBooklet True
+*UIConstraints: *ARPunch PunchDoubleGBC		*ARBooklet True
+
+*% ---- Booklet <---> Margin Shift --------------------------------------------
+*UIConstraints: *ARBooklet True     *MarginShift Small
+*UIConstraints: *ARBooklet True     *MarginShift Medium
+*UIConstraints: *ARBooklet True     *MarginShift Large
+
+*% ---- Booklet <---> Fold ----------------------------------------------------
+*UIConstraints: *ARBooklet True     *ARFold FoldHalf
+*UIConstraints: *ARBooklet True     *ARFold FoldC
+*UIConstraints: *ARBooklet True     *ARFold FoldAccordion
+*UIConstraints: *ARBooklet True     *ARFold FoldDouble
+*UIConstraints: *ARBooklet True     *ARFold FoldSaddleSingle
+*UIConstraints: *ARBooklet True     *ARFold FoldSaddleMultiple
+*UIConstraints: *ARBooklet True     *ARFold FoldCSingle
+*UIConstraints: *ARBooklet True     *ARFold FoldCMultiple
+
+*% ---- Booklet <---> Folding (Z-Fold) -----------------------------------------
+*UIConstraints: *ARBooklet True     *FoldingA3 True
+*UIConstraints: *ARBooklet True     *FoldingB4 True
+*UIConstraints: *ARBooklet True     *FoldingA4R True
+*UIConstraints: *ARBooklet True     *Folding16K True
+*UIConstraints: *ARBooklet True     *FoldingLedger True
+*UIConstraints: *ARBooklet True     *FoldingLegal True
+*UIConstraints: *ARBooklet True     *FoldingLetterR True
+
+*% ---- Print Mode <---> Sharpness ---------------------------------------------
+*UIConstraints: *ARCPPriority Normal		*ARCSharpness SVerySoft
+*UIConstraints: *ARCPPriority Normal		*ARCSharpness SSoft
+*UIConstraints: *ARCPPriority Normal		*ARCSharpness SCenter
+*UIConstraints: *ARCPPriority Normal		*ARCSharpness SSharp
+*UIConstraints: *ARCPPriority Normal		*ARCSharpness SVerySharp
+
+*% ---- Print Mode <---> Toner Save --------------------------------------------
+*UIConstraints: *ARCPPriority Normal		*ARSaveToner True
+*UIConstraints: *ARCPPriority Fine			*ARSaveToner True
+
+*% ---- Print Mode <---> Text/Line control -------------------------------------
+*UIConstraints: *ARCPPriority Normal		*ARTextLineControl ThickText
+*UIConstraints: *ARCPPriority Normal		*ARTextLineControl ThickGraphics
+*UIConstraints: *ARCPPriority Normal		*ARTextLineControl ThickTGraphics
+*UIConstraints: *ARCPPriority Normal		*ARTextLineControl ThickPhoto
+
+*% ---- Print Mode <---> Text/Line Knockout control ----------------------------
+*UIConstraints: *ARCPPriority Normal		*ARTextLineKnockout ThickText
+*UIConstraints: *ARCPPriority Normal		*ARTextLineKnockout ThickTGraphics
+
+*% ---- Print Mode <---> Fine Text ---------------------------------------------
+*UIConstraints: *ARCPPriority Normal		*ARFineText True
+
+*% ---- Print Mode <---> Photo Image -------------------------------------------
+*UIConstraints: *ARCPPriority Normal		*ARPhotoImage True
+
+*% ---- Print Mode <---> Image Enhancement -------------------------------------
+*UIConstraints: *ARCPPriority Normal		*AREdgeEnhancement Off
+*UIConstraints: *ARCPPriority Normal		*AREdgeEnhancement SharpText
+*UIConstraints: *ARCPPriority Normal		*AREdgeEnhancement SharpTGraphics
+*UIConstraints: *ARCPPriority Normal		*AREdgeEnhancement SharpTKText
+*UIConstraints: *ARCPPriority Normal		*AREdgeEnhancement SharpTGKText
+*UIConstraints: *ARCPPriority Normal		*AREdgeEnhancement SharpTGKnockout
+*UIConstraints: *ARCPPriority Normal		*AREdgeEnhancement SoftText
+*UIConstraints: *ARCPPriority Normal		*AREdgeEnhancement SoftTGraphics
+*UIConstraints: *ARCPPriority Normal		*AREdgeEnhancement SoftTKText
+*UIConstraints: *ARCPPriority Normal		*AREdgeEnhancement SoftTGKText
+*UIConstraints: *ARCPPriority Normal		*AREdgeEnhancement SoftTGKnockout
+
+*% ---- Print Mode <---> Trapping ----------------------------------------------
+*UIConstraints: *ARCPPriority Normal		*ARCTrapping TM2
+*UIConstraints: *ARCPPriority Normal		*ARCTrapping TM1
+*UIConstraints: *ARCPPriority Normal		*ARCTrapping TP1
+*UIConstraints: *ARCPPriority Normal		*ARCTrapping TP2
+
+*% ---- Toner Save <---> Image Type --------------------------------------------
+*UIConstraints: *ARSaveToner True		*ARCOType COTGraphics
+*UIConstraints: *ARSaveToner True		*ARCOType COTPhoto
+*UIConstraints: *ARSaveToner True		*ARCOType COTCAD
+*UIConstraints: *ARSaveToner True		*ARCOType COTScan
+*UIConstraints: *ARSaveToner True		*ARCOType COTColorimetric
+*UIConstraints: *ARSaveToner True		*ARCOType COTCustom
+
+*% ---- Toner Save <---> Source Profile -----------------------------------------
+*UIConstraints: *ARSaveToner True		*ARCSProfile SPNone
+*UIConstraints: *ARSaveToner True		*ARCSProfile SPGamma30
+*UIConstraints: *ARSaveToner True		*ARCSProfile SPGamma26
+*UIConstraints: *ARSaveToner True		*ARCSProfile SPGamma20
+*UIConstraints: *ARSaveToner True		*ARCSProfile SPGamma18
+*UIConstraints: *ARSaveToner True		*ARCSProfile SPGamma16
+*UIConstraints: *ARSaveToner True		*ARCSProfile SPCustom
+
+*% ---- Toner Save <---> Output Profile ----------------------------------------
+*UIConstraints: *ARSaveToner True		*ARCOProfile OPPhoto
+*UIConstraints: *ARSaveToner True		*ARCOProfile OPGraphics
+*UIConstraints: *ARSaveToner True		*ARCOProfile OPCustom
+
+*% ---- Color Mode <---> Image Type --------------------------------------------
+*UIConstraints: *ARCMode CMBW			*ARCOType COTGraphics
+*UIConstraints: *ARCMode CMBW			*ARCOType COTPhoto
+*UIConstraints: *ARCMode CMBW			*ARCOType COTCAD
+*UIConstraints: *ARCMode CMBW			*ARCOType COTScan
+*UIConstraints: *ARCMode CMBW			*ARCOType COTColorimetric
+*UIConstraints: *ARCMode CMBW			*ARCOType COTCustom
+
+*% ---- Color Mode <---> Output Profile ----------------------------------------
+*UIConstraints: *ARCMode CMBW			*ARCOProfile OPPhoto
+*UIConstraints: *ARCMode CMBW			*ARCOProfile OPGraphics
+*UIConstraints: *ARCMode CMBW			*ARCOProfile OPCustom
+
+*% ---- Color Mode <---> Document Control Print Color --------------------------
+*UIConstraints: *ARCMode CMAuto			*ARDocColor DCCyan
+*UIConstraints: *ARCMode CMAuto			*ARDocColor DCYellow
+*UIConstraints: *ARCMode CMBW			*ARDocColor DCCyan
+*UIConstraints: *ARCMode CMBW			*ARDocColor DCYellow
+
+*% ---- Neutral Gray <---> Pure Black Print ------------------------------------
+*UIConstraints: *ARCNGray NGray1		*ARCPureB PureB4
+
+*% ---- Image Type <---> Source Profile ----------------------------------------
+*% ---- Text
+*UIConstraints: *ARCOType COTStandard		*ARCSProfile SPNone
+*% ---- Presentation
+*UIConstraints: *ARCOType COTGraphics		*ARCSProfile SPNone
+*% ---- Photo
+*UIConstraints: *ARCOType COTPhoto		*ARCSProfile SPNone
+*% ---- CAD
+*UIConstraints: *ARCOType COTCAD		*ARCSProfile SPNone
+*UIConstraints: *ARCOType COTCAD		*ARCSProfile SPGamma30
+*UIConstraints: *ARCOType COTCAD		*ARCSProfile SPGamma26
+*UIConstraints: *ARCOType COTCAD		*ARCSProfile SPGamma20
+*UIConstraints: *ARCOType COTCAD		*ARCSProfile SPGamma18
+*UIConstraints: *ARCOType COTCAD		*ARCSProfile SPGamma16
+*UIConstraints: *ARCOType COTCAD		*ARCSProfile SPCustom
+*% ---- Scan
+*UIConstraints: *ARCOType COTScan		*ARCSProfile SPNone
+*UIConstraints: *ARCOType COTScan		*ARCSProfile SPGamma30
+*UIConstraints: *ARCOType COTScan		*ARCSProfile SPGamma26
+*UIConstraints: *ARCOType COTScan		*ARCSProfile SPGamma20
+*UIConstraints: *ARCOType COTScan		*ARCSProfile SPGamma18
+*UIConstraints: *ARCOType COTScan		*ARCSProfile SPGamma16
+*UIConstraints: *ARCOType COTScan		*ARCSProfile SPCustom
+*% ---- Colorimetric
+*UIConstraints: *ARCOType COTColorimetric	*ARCSProfile SPNone
+
+*% ---- Image Type <---> CMYK Simulation ---------------------------------------
+*% ---- Text
+*UIConstraints: *ARCOType COTStandard		*ARCCMYKS True
+*% ---- Presentation
+*UIConstraints: *ARCOType COTGraphics		*ARCCMYKS True
+*% ---- Photo
+*UIConstraints: *ARCOType COTPhoto			*ARCCMYKS True
+*% ---- CAD
+*UIConstraints: *ARCOType COTCAD			*ARCCMYKS True
+*% ---- Scan
+*UIConstraints: *ARCOType COTScan			*ARCCMYKS True
+*% ---- Colorimetric
+*UIConstraints: *ARCOType COTColorimetric	*ARCCMYKS True
+
+*% ---- Image Type <---> Black Overprint ---------------------------------------
+*% ---- Text
+*UIConstraints: *ARCOType COTStandard		*ARCOverp False
+*% ---- Presentation
+*UIConstraints: *ARCOType COTGraphics		*ARCOverp False
+*% ---- Photo
+*UIConstraints: *ARCOType COTPhoto			*ARCOverp False
+*% ---- CAD
+*UIConstraints: *ARCOType COTCAD			*ARCOverp False
+*% ---- Scan
+*UIConstraints: *ARCOType COTScan			*ARCOverp False
+*% ---- Colorimetric
+*UIConstraints: *ARCOType COTColorimetric	*ARCOverp False
+
+*% ---- Image Type <---> Rendering Intent --------------------------------------
+*% ---- Text
+*UIConstraints: *ARCOType COTStandard		*ARCIntent IRelative
+*UIConstraints: *ARCOType COTStandard		*ARCIntent ISaturation
+*UIConstraints: *ARCOType COTStandard		*ARCIntent IAbsolute
+*% ---- Presentation
+*UIConstraints: *ARCOType COTGraphics		*ARCIntent IRelative
+*UIConstraints: *ARCOType COTGraphics		*ARCIntent ISaturation
+*UIConstraints: *ARCOType COTGraphics		*ARCIntent IAbsolute
+*% ---- Photo
+*UIConstraints: *ARCOType COTPhoto			*ARCIntent IRelative
+*UIConstraints: *ARCOType COTPhoto			*ARCIntent ISaturation
+*UIConstraints: *ARCOType COTPhoto			*ARCIntent IAbsolute
+*% ---- CAD
+*UIConstraints: *ARCOType COTCAD			*ARCIntent IRelative
+*UIConstraints: *ARCOType COTCAD			*ARCIntent ISaturation
+*UIConstraints: *ARCOType COTCAD			*ARCIntent IAbsolute
+*% ---- Scan
+*UIConstraints: *ARCOType COTScan			*ARCIntent IPerceptual
+*UIConstraints: *ARCOType COTScan			*ARCIntent ISaturation
+*UIConstraints: *ARCOType COTScan			*ARCIntent IAbsolute
+*% ---- Colorimetric
+*UIConstraints: *ARCOType COTColorimetric	*ARCIntent IPerceptual
+*UIConstraints: *ARCOType COTColorimetric	*ARCIntent ISaturation
+*UIConstraints: *ARCOType COTColorimetric	*ARCIntent IAbsolute
+
+*% ---- Image Type <---> Output Profile ----------------------------------------
+*% ---- Text
+*UIConstraints: *ARCOType COTStandard		*ARCOProfile OPPhoto
+*UIConstraints: *ARCOType COTStandard		*ARCOProfile OPGraphics
+*% ---- Presentation
+*UIConstraints: *ARCOType COTGraphics		*ARCOProfile OPDefault
+*UIConstraints: *ARCOType COTGraphics		*ARCOProfile OPPhoto
+*% ---- Photo
+*UIConstraints: *ARCOType COTPhoto			*ARCOProfile OPDefault
+*UIConstraints: *ARCOType COTPhoto			*ARCOProfile OPGraphics
+*% ---- CAD
+*UIConstraints: *ARCOType COTCAD			*ARCOProfile OPPhoto
+*UIConstraints: *ARCOType COTCAD			*ARCOProfile OPGraphics
+*% ---- Scan
+*UIConstraints: *ARCOType COTScan			*ARCOProfile OPDefault
+*UIConstraints: *ARCOType COTScan			*ARCOProfile OPGraphics
+*% ---- Colorimetric
+*UIConstraints: *ARCOType COTColorimetric	*ARCOProfile OPPhoto
+*UIConstraints: *ARCOType COTColorimetric	*ARCOProfile OPGraphics
+
+*% ---- CMYK Simulation <---> Preserve Pure CMYK Colors ------------------------
+*UIConstraints: *ARCCMYKS False				*ARCRetainCMYK True
+
+*% ---- CMYK Simulation <---> Simulation Profile -------------------------------
+*UIConstraints: *ARCCMYKS False				*ARCSimProfile ISJColor
+*UIConstraints: *ARCCMYKS False				*ARCSimProfile ISSWOP
+*UIConstraints: *ARCCMYKS False				*ARCSimProfile ISEScale
+*UIConstraints: *ARCCMYKS False				*ARCSimProfile ISCustom
+
+*% ---- Preserve Pure CMYK Colors <---> Simulation Profile ----------------------
+*UIConstraints: *ARCRetainCMYK True			*ARCSimProfile ISCustom
+
+*% ---- Source Profile <---> Rendering Intent ----------------------------------
+*UIConstraints: *ARCSProfile SPNone		*ARCIntent IRelative
+*UIConstraints: *ARCSProfile SPNone		*ARCIntent ISaturation
+*UIConstraints: *ARCSProfile SPNone		*ARCIntent IAbsolute
+
+*% =============================================================================
+
+*% **** Paper Size *************************************************************
+*OpenUI *PageSize: PickOne
+*OrderDependency: 70 AnySetup *PageSize
+*DefaultPageSize: Letter
+*PageSize Letter/Letter:			"<</PageSize [612 792] /ImagingBBox null>> setpagedevice"
+*PageSize Legal/Legal:				"<</PageSize [612 1008] /ImagingBBox null>> setpagedevice"
+*PageSize Ledger/Ledger:			"<</PageSize [792 1224] /ImagingBBox null>> setpagedevice"
+*PageSize Executive/Executive:			"<</PageSize [522 756] /ImagingBBox null>> setpagedevice"
+*PageSize Statement/Invoice:			"<</PageSize [396 612] /ImagingBBox null>> setpagedevice"
+*PageSize 13x19/13 x 19:			"<</PageSize [936 1368] /ImagingBBox null>> setpagedevice"
+*PageSize ARCHB/12 x 18: 			"<</PageSize [864 1297] /ImagingBBox null>> setpagedevice"
+*PageSize A3W/A3 Wide:				"<</PageSize [864 1296] /ImagingBBox null>> setpagedevice"
+*PageSize A3/A3:				"<</PageSize [842 1191] /ImagingBBox null>> setpagedevice"
+*PageSize ARCHA/9 x 12:			"<</PageSize [648 864] /ImagingBBox null>> setpagedevice"
+*PageSize A4W/A4 Wide:			"<</PageSize [648 864] /ImagingBBox null>> setpagedevice"
+*PageSize A4/A4:				"<</PageSize [595 842] /ImagingBBox null>> setpagedevice"
+*PageSize A5/A5:				"<</PageSize [420 595] /ImagingBBox null>> setpagedevice"
+*PageSize A6/A6: 				"<</PageSize [298 420] /ImagingBBox null>> setpagedevice"
+*PageSize B4/B4:				"<</PageSize [729 1032] /ImagingBBox null>> setpagedevice"
+*PageSize B5/B5:				"<</PageSize [516 729] /ImagingBBox null>> setpagedevice"
+*PageSize Foolscap/Foolscap:			"<</PageSize [612 936] /ImagingBBox null>> setpagedevice"
+*PageSize 8K/8K:				"<</PageSize [765 1105] /ImagingBBox null>> setpagedevice"
+*PageSize 16K/16K:				"<</PageSize [552 765] /ImagingBBox null>> setpagedevice"
+*PageSize EnvDL/DL:				"<</PageSize [312 624] /ImagingBBox null>> setpagedevice"
+*PageSize EnvC4/C4:				"<</PageSize [649 919] /ImagingBBox null>> setpagedevice"
+*PageSize EnvC5/C5:				"<</PageSize [459 649] /ImagingBBox null>> setpagedevice"
+*PageSize EnvC6/C6:				"<</PageSize [323 459] /ImagingBBox null>> setpagedevice"
+*PageSize Env9/COM9:				"<</PageSize [279 639] /ImagingBBox null>> setpagedevice"
+*PageSize Env10/COM10:				"<</PageSize [297 684] /ImagingBBox null>> setpagedevice"
+*PageSize EnvMonarch/Monarch:			"<</PageSize [279 540] /ImagingBBox null>> setpagedevice"
+*PageSize AsLegal/216 x 343:			"<</PageSize [612 970] /ImagingBBox null>> setpagedevice"
+*PageSize MxLegal/8.5 x 13.4:			"<</PageSize [612 963] /ImagingBBox null>> setpagedevice"
+*PageSize SRA3/320 x 450:			"<</PageSize [907 1275] /ImagingBBox null>> setpagedevice"
+*PageSize SRA4/225 x 320:			"<</PageSize [637 907] /ImagingBBox null>> setpagedevice"
+*%*PageSize EnvChou3/Envelope Choukei 3:		"<</PageSize [340 666] /ImagingBBox null>> setpagedevice"
+*%*PageSize EnvChou4/Envelope Choukei 4:		"<</PageSize [255 581] /ImagingBBox null>> setpagedevice"
+*%*PageSize EnvChou40/Envelope Choukei 40:	"<</PageSize [255 638] /ImagingBBox null>> setpagedevice"
+*%*PageSize EnvYou2/Envelope You2:		"<</PageSize [323 459] /ImagingBBox null>> setpagedevice"
+*%*PageSize EnvYou4/Envelope You4:		"<</PageSize [298 666] /ImagingBBox null>> setpagedevice"
+*%*PageSize EnvYouChou3/Envelope YouChou3:	"<</PageSize [340 667] /ImagingBBox null>> setpagedevice"
+*%*PageSize EnvKaku2/Envelope Kaku2:		"<</PageSize [680 941] /ImagingBBox null>> setpagedevice"
+*%*PageSize EnvKaku3/Envelope Kaku3:		"<</PageSize [612 785] /ImagingBBox null>> setpagedevice"
+*%*PageSize EnvKaku6/Envelope Kaku6:		"<</PageSize [459 650] /ImagingBBox null>> setpagedevice"
+*%*PageSize Postcard/Postcard:			"<</PageSize [284 420] /ImagingBBox null>> setpagedevice"
+*%*PageSize PostcardD/Double Postcard:		"<</PageSize [420 568] /ImagingBBox null>> setpagedevice"
+*%*PageSize PostcardF/4-Postcard Printed Sheet:	"<</PageSize [567 839] /ImagingBBox null>> setpagedevice"
+*?PageSize: "
+	save
+	currentpagedevice /PageSize get aload pop
+	2 copy gt {exch} if (Unknown)
+	30 dict
+		dup [612 792] (Letter) put
+		dup [612 1008] (Legal) put
+		dup [792 1224] (Ledger) put
+		dup [522 756] (Executive) put
+		dup [396 612] (Invoice) put
+		dup [936 1368] (13x19) put
+		dup [864 1297] (ARCHB) put
+		dup [864 1296] (A3W) put
+		dup [842 1191] (A3) put
+		dup [648 864] (ARCHA) put
+		dup [648 864] (A4W) put
+		dup [595 842] (A4) put
+		dup [420 595] (A5) put
+		dup [298 420] (A6) put
+		dup [729 1032] (B4) put
+		dup [516 729] (B5) put
+		dup [612 936] (Foolscap) put
+		dup [765 1105] (8K) put
+		dup [552 765] (16K) put
+		dup [312 624] (EnvDL) put
+		dup [649 919] (EnvC4) put
+		dup [459 649] (EnvC5) put
+		dup [323 459] (EnvC6) put
+		dup [279 639] (Env9) put
+		dup [297 684] (Env10) put
+		dup [279 540] (EnvMonarch) put
+		dup [612 970] (AsLegal) put
+		dup [612 963] (MxLegal) put
+		dup [907 1275] (SRA3) put
+		dup [637 907] (SRA4) put
+*%		dup [340 666] (EnvChou3) put
+*%		dup [255 581] (EnvChou4) put
+*%		dup [255 638] (EnvChou40) put
+*%		dup [323 459] (EnvYou2) put
+*%		dup [298 666] (EnvYou4) put
+*%		dup [340 667] (EnvYouChou3) put
+*%		dup [680 941] (EnvKaku2) put
+*%		dup [612 785] (EnvKaku3) put
+*%		dup [459 650] (EnvKaku6) put
+*%		dup [284 420] (Postcard) put
+*%		dup [420 568] (PostcardD) put
+*%		dup [567 839] (PostcardF) put
+	{exch aload pop 4 index sub abs 5 le exch
+	5 index sub abs 5 le and
+	{exch pop exit} {pop} ifelse
+	} bind forall = flush pop pop
+	restore"
+*End
+*CloseUI: *PageSize
+
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 70 AnySetup *PageRegion
+*DefaultPageRegion: Letter
+*PageRegion Letter/Letter:				"<</PageSize [612 792] /ImagingBBox null>> setpagedevice"
+*PageRegion Legal/Legal:				"<</PageSize [612 1008] /ImagingBBox null>> setpagedevice"
+*PageRegion Ledger/Ledger:				"<</PageSize [792 1224] /ImagingBBox null>> setpagedevice"
+*PageRegion Executive/Executive:			"<</PageSize [522 756] /ImagingBBox null>> setpagedevice"
+*PageRegion Statement/Invoice:				"<</PageSize [396 612] /ImagingBBox null>> setpagedevice"
+*PageRegion 13x19/13 x 19:				"<</PageSize [936 1368] /ImagingBBox null>> setpagedevice"
+*PageRegion ARCHB/12 x 18:				"<</PageSize [864 1297] /ImagingBBox null>> setpagedevice"
+*PageRegion A3W/A3 Wide:				"<</PageSize [864 1296] /ImagingBBox null>> setpagedevice"
+*PageRegion A3/A3:					"<</PageSize [842 1191] /ImagingBBox null>> setpagedevice"
+*PageRegion ARCHA/9 x 12:			"<</PageSize [648 864] /ImagingBBox null>> setpagedevice"
+*PageRegion A4W/A4 Wide:			"<</PageSize [648 864] /ImagingBBox null>> setpagedevice"
+*PageRegion A4/A4:					"<</PageSize [595 842] /ImagingBBox null>> setpagedevice"
+*PageRegion A5/A5:					"<</PageSize [420 595] /ImagingBBox null>> setpagedevice"
+*PageRegion A6/A6:					"<</PageSize [298 420] /ImagingBBox null>> setpagedevice"
+*PageRegion B4/B4:					"<</PageSize [729 1032] /ImagingBBox null>> setpagedevice"
+*PageRegion B5/B5:					"<</PageSize [516 729] /ImagingBBox null>> setpagedevice"
+*PageRegion Foolscap/Foolscap:				"<</PageSize [612 936] /ImagingBBox null>> setpagedevice"
+*PageRegion 8K/8K:					"<</PageSize [765 1105] /ImagingBBox null>> setpagedevice"
+*PageRegion 16K/16K:					"<</PageSize [552 765] /ImagingBBox null>> setpagedevice"
+*PageRegion EnvDL/DL:					"<</PageSize [312 624] /ImagingBBox null>> setpagedevice"
+*PageRegion EnvC4/C4:					"<</PageSize [649 919] /ImagingBBox null>> setpagedevice"
+*PageRegion EnvC5/C5:					"<</PageSize [459 649] /ImagingBBox null>> setpagedevice"
+*PageRegion EnvC6/C6:					"<</PageSize [323 459] /ImagingBBox null>> setpagedevice"
+*PageRegion Env9/COM9:					"<</PageSize [279 639] /ImagingBBox null>> setpagedevice"
+*PageRegion Env10/COM10:				"<</PageSize [297 684] /ImagingBBox null>> setpagedevice"
+*PageRegion EnvMonarch/Monarch:				"<</PageSize [279 540] /ImagingBBox null>> setpagedevice"
+*PageRegion AsLegal/216 x 343:				"<</PageSize [612 970] /ImagingBBox null>> setpagedevice"
+*PageRegion MxLegal/8.5 x 13.4:				"<</PageSize [612 963] /ImagingBBox null>> setpagedevice"
+*PageRegion SRA3/320 x 450:				"<</PageSize [907 1275] /ImagingBBox null>> setpagedevice"
+*PageRegion SRA4/225 x 320:				"<</PageSize [637 907] /ImagingBBox null>> setpagedevice"
+*%*PageRegion EnvChou3/Envelope Choukei 3:		"<</PageSize [340 666] /ImagingBBox null>> setpagedevice"
+*%*PageRegion EnvChou4/Envelope Choukei 4:		"<</PageSize [255 581] /ImagingBBox null>> setpagedevice"
+*%*PageRegion EnvChou40/Envelope Choukei 40:		"<</PageSize [255 638] /ImagingBBox null>> setpagedevice"
+*%*PageRegion EnvYou2/Envelope You2:			"<</PageSize [323 459] /ImagingBBox null>> setpagedevice"
+*%*PageRegion EnvYou4/Envelope You4:			"<</PageSize [298 666] /ImagingBBox null>> setpagedevice"
+*%*PageRegion EnvYouChou3/Envelope YouChou3:		"<</PageSize [340 667] /ImagingBBox null>> setpagedevice"
+*%*PageRegion EnvKaku2/Envelope Kaku2:			"<</PageSize [680 941] /ImagingBBox null>> setpagedevice"
+*%*PageRegion EnvKaku3/Envelope Kaku3:			"<</PageSize [612 785] /ImagingBBox null>> setpagedevice"
+*%*PageRegion EnvKaku6/Envelope Kaku6:			"<</PageSize [459 650] /ImagingBBox null>> setpagedevice"
+*%*PageRegion Postcard/Postcard:			"<</PageSize [284 420] /ImagingBBox null>> setpagedevice"
+*%*PageRegion PostcardD/Double Postcard:		"<</PageSize [420 568] /ImagingBBox null>> setpagedevice"
+*%*PageRegion PostcardF/4-Postcard Printed Sheet:	"<</PageSize [567 839] /ImagingBBox null>> setpagedevice"
+*CloseUI: *PageRegion
+
+*DefaultImageableArea: Letter
+*ImageableArea Letter/Letter:				"12.00 12.00 600.00 780.00"
+*ImageableArea Legal/Legal:				"12.00 12.00 600.00 996.00"
+*ImageableArea Ledger/Ledger:				"12.00 12.00 780.00 1212.00"
+*ImageableArea Executive/Executive:			"12.00 12.00 510.00 744.00"
+*ImageableArea Statement/Invoice:			"12.00 12.00 384.00 600.00"
+*ImageableArea 13x19/13 x 19:				"12.0 12.0 924.0 1356.0"
+*ImageableArea ARCHB/12 x 18:				"12.0 12.0 852.0 1285.0"
+*ImageableArea A3W/A3 Wide:				"9.00 12.00 855.00 1284.00"
+*ImageableArea A3/A3:					"12.00 12.00 830.00 1179.00"
+*ImageableArea ARCHA/9 x 12:			"12.0 8.6 636.0 855.4"
+*ImageableArea A4W/A4 Wide:				"12.0 8.6 636.0 855.4"
+*ImageableArea A4/A4:					"12.00 12.00 583.00 830.00"
+*ImageableArea A5/A5:					"12.00 12.00 408.00 583.00"
+*ImageableArea A6/A6:					"12.0 12.0 286.0 408.0"
+*ImageableArea B4/B4:					"12.00 12.00 717.00 1020.00"
+*ImageableArea B5/B5:					"12.00 12.00 504.00 717.00"
+*ImageableArea Foolscap/Foolscap:			"12.00 12.00 600.00 924.00"
+*ImageableArea 8K/8K:					"12.00 12.00 753.00 1093.00"
+*ImageableArea 16K/16K:					"12.00 12.00 540.00 753.00"
+*ImageableArea EnvDL/DL:				"12.00 12.00 300.00 612.00"
+*ImageableArea EnvC4/C4:				"12.0 12.0 637.0 907.0"
+*ImageableArea EnvC5/C5:				"12.0 12.0 447.0 637.0"
+*ImageableArea EnvC6/C6:				"12.0 12.0 311.0 447.0"
+*ImageableArea Env9/COM9:				"12.0 12.0 267.0 627.0"
+*ImageableArea Env10/COM10:				"12.00 12.00 285.00 672.00"
+*ImageableArea EnvMonarch/Monarch:			"12.00 12.00 267.00 528.00"
+*ImageableArea AsLegal/216 x 343:			"12.00 12.00 600.00 958.00"
+*ImageableArea MxLegal/8.5 x 13.4:			"12.00 12.00 600.00 951.00"
+*ImageableArea SRA3/320 x 450:				"14.40 13.50 892.60 1261.50"
+*ImageableArea SRA4/225 x 320:				"13.50 14.40 623.50 892.60"
+*%*ImageableArea EnvChou3/Envelope Choukei 3:		"12.0 12.0 328.0 654.0"
+*%*ImageableArea EnvChou4/Envelope Choukei 4:		"12.0 12.0 243.0 569.0"
+*%*ImageableArea EnvChou40/Envelope Choukei 40:		"12.0 12.0 243.0 626.0"
+*%*ImageableArea EnvYou2/Envelope You2:			"12.0 12.0 311.0 447.0"
+*%*ImageableArea EnvYou4/Envelope You4:			"12.0 12.0 286.0 654.0"
+*%*ImageableArea EnvYouChou3/Envelope YouChou3:		"12.0 12.0 328.0 655.0"
+*%*ImageableArea EnvKaku2/Envelope Kaku2:			"12.0 12.0 668.0 929.0"
+*%*ImageableArea EnvKaku3/Envelope Kaku3:			"12.0 12.0 600.0 773.0"
+*%*ImageableArea EnvKaku6/Envelope Kaku6:			"12.0 12.0 447.0 638.0"
+*%*ImageableArea Postcard/Postcard:			"12.0 12.0 272.0 408.0"
+*%*ImageableArea PostcardD/Double Postcard:		"12.0 12.0 408.0 556.0"
+*%*ImageableArea PostcardF/4-Postcard Printed Sheet:	"12.0 12.0 555.0 827.0"
+*?ImageableArea: "
+	save
+	/cvp { (                ) cvs print ( ) print } bind def
+	/upperright {10000 mul floor 10000 div} bind def
+	/lowerleft {10000 mul ceiling 10000 div} bind def
+	newpath clippath pathbbox
+	4 -2 roll exch 2 {lowerleft cvp} repeat
+	exch 2 {upperright cvp} repeat flush
+	restore"
+*End
+
+*DefaultPaperDimension: Letter
+*PaperDimension Letter/Letter:				"612.00 792.00"
+*PaperDimension Legal/Legal:				"612.00 1008.00"
+*PaperDimension Ledger/Ledger:				"792.00 1224.00"
+*PaperDimension Executive/Executive:			"522.00 756.00"
+*PaperDimension Statement/Invoice:			"396.00 612.00"
+*PaperDimension 13x19/13 x 19:				"936 1368"
+*PaperDimension ARCHB/12 x 18:				"864.00 1297.00"
+*PaperDimension A3W/A3 Wide:				"864.00 1296.00"
+*PaperDimension A3/A3:					"842.00 1191.00"
+*PaperDimension ARCHA/9 x 12:			"648 864"
+*PaperDimension A4W/A4 Wide:			"648 864"
+*PaperDimension A4/A4:					"595.00 842.00"
+*PaperDimension A5/A5:					"420.00 595.00"
+*PaperDimension A6/A6:					"298.00 420.00"
+*PaperDimension B4/B4:					"729.00 1032.00"
+*PaperDimension B5/B5:					"516.00 729.00"
+*PaperDimension Foolscap/Foolscap:			"612.00 936.00"
+*PaperDimension 8K/8K:					"765.00 1105.00"
+*PaperDimension 16K/16K:				"552.00 765.00"
+*PaperDimension EnvDL/DL:				"312.00 624.00"
+*PaperDimension EnvC4/C4:				"649.00 919.00"
+*PaperDimension EnvC5/C5:				"459.00 649.00"
+*PaperDimension EnvC6/C6:				"323.00 459.00"
+*PaperDimension Env9/COM9:				"279.00 639.00"
+*PaperDimension Env10/COM10:				"297.00 684.00"
+*PaperDimension EnvMonarch/Monarch:			"279.00 540.00"
+*PaperDimension AsLegal/216 x 343:			"612.00 970.00"
+*PaperDimension MxLegal/8.5 x 13.4:			"612.00 963.00"
+*PaperDimension SRA3/320 x 450:				"907.00 1275.00"
+*PaperDimension SRA4/225 x 320:				"637.00 907.00"
+*%*PaperDimension EnvChou3/Envelope Choukei 3:		"340.00 666.00"
+*%*PaperDimension EnvChou4/Envelope Choukei 4:		"255.00 581.00"
+*%*PaperDimension EnvChou40/Envelope Choukei 40:	"255.00 638.00"
+*%*PaperDimension EnvYou2/Envelope You2:		"323.00 459.00"
+*%*PaperDimension EnvYou4/Envelope You4:		"298.00 666.00"
+*%*PaperDimension EnvYouChou3/Envelope YouChou3:	"340.00 667.00"
+*%*PaperDimension EnvKaku2/Envelope Kaku2:		"680.00 941.00"
+*%*PaperDimension EnvKaku3/Envelope Kaku3:		"612.00 785.00"
+*%*PaperDimension EnvKaku6/Envelope Kaku6:		"459.00 650.00"
+*%*PaperDimension Postcard/Postcard:			"284.00 420.00"
+*%*PaperDimension PostcardD/Double Postcard:		"420.00 568.00"
+*%*PaperDimension PostcardF/4-Postcard Printed Sheet:	"567.00 839.00"
+*% *****************************************************************************
+
+*% **** Input Slot *************************************************************
+*OpenUI *InputSlot: PickOne
+*OrderDependency: 70.0 AnySetup *InputSlot
+*DefaultInputSlot: Auto
+*InputSlot Auto/Auto Select: 			"<</DeferredMediaSelection true /MediaPosition 9 /ManualFeed false>> setpagedevice"
+*InputSlot Bypass/Bypass Tray:			"currentpagedevice /InputAttributes get 6 known
+						 {<</DeferredMediaSelection true /MediaPosition 6 /ManualFeed false>> setpagedevice}
+						 {<</DeferredMediaSelection true /MediaPosition 3 /ManualFeed false>> setpagedevice} ifelse"
+*End
+*InputSlot Tray1/Tray 1:			"<</DeferredMediaSelection true /MediaPosition 0 /ManualFeed false>> setpagedevice"
+*InputSlot Tray2/Tray 2:			"<</DeferredMediaSelection true /MediaPosition 1 /ManualFeed false>> setpagedevice"
+*InputSlot Tray3/Tray 3:			"<</DeferredMediaSelection true /MediaPosition 4 /ManualFeed false>> setpagedevice"
+*InputSlot Tray4/Tray 4:			"<</DeferredMediaSelection true /MediaPosition 5 /ManualFeed false>> setpagedevice"
+*InputSlot Tray5/Tray 5:			"currentpagedevice /InputAttributes get 7 known
+						 {<</DeferredMediaSelection true /MediaPosition 7 /ManualFeed false>> setpagedevice} if
+						 currentpagedevice /InputAttributes get 8 known
+						 {<</DeferredMediaSelection true /MediaPosition 8 /ManualFeed false>> setpagedevice} if
+						 currentpagedevice /InputAttributes get 10 known
+						 {<</DeferredMediaSelection true /MediaPosition 10 /ManualFeed false>> setpagedevice} if"
+*End
+*InputSlot Tray6/Tray 6:			"<</DeferredMediaSelection true /MediaPosition 11 /ManualFeed false>> setpagedevice"
+*CloseUI: *InputSlot
+*% *****************************************************************************
+
+*% **** Media Type *************************************************************
+*OpenUI *MediaType: PickOne
+*OrderDependency: 70.0 AnySetup *MediaType
+*DefaultMediaType: Auto
+*MediaType Auto/Auto Select: "<</MediaType (None)>> setpagedevice"
+*MediaType Plain1/Plain-1: "<</MediaType (Plain1)>> setpagedevice"
+*MediaType Plain2/Plain-2: "<</MediaType (Plain2)>> setpagedevice"
+*MediaType Letterhead/Letter Head: "<</MediaType (Letterhead)>> setpagedevice"
+*MediaType Preprinted/Pre-Printed: "<</MediaType (Preprinted)>> setpagedevice"
+*MediaType Prepunched/Pre-Punched: "<</MediaType (Prepunched)>> setpagedevice"
+*MediaType Recycled/Recycled: "<</MediaType (Recycled)>> setpagedevice"
+*MediaType Color/Color: "<</MediaType (Color)>> setpagedevice"
+*MediaType Labels/Labels: "<</MediaType (Labels)>> setpagedevice"
+*MediaType Bond1/Heavy Paper-1: "<</MediaType (Bond)>> setpagedevice"
+*MediaType Bond2/Heavy Paper-2: "<</MediaType (Bond2)>> setpagedevice"
+*MediaType Bond3/Heavy Paper-3: "<</MediaType (Bond3)>> setpagedevice"
+*MediaType Bond4/Heavy Paper-4: "<</MediaType (Bond4)>> setpagedevice"
+*MediaType Thin/Thin Paper: "<</MediaType (Thin)>> setpagedevice"
+*MediaType Transparency/Transparency: "<</MediaType (Transparency)>> setpagedevice"
+*MediaType Envelope/Envelope: "<</MediaType (Envelope)>> setpagedevice"
+*%*MediaType Postcard/Postcard: "<</MediaType (Postcard)>> setpagedevice"
+*MediaType Tab/Tab Paper: "<</MediaType (Tab)>> setpagedevice"
+*MediaType Glossy/Glossy Paper: "<</MediaType (Glossy)>> setpagedevice"
+*MediaType Emboss/Embossed Paper: "<</MediaType (Emboss)>> setpagedevice"
+*MediaType UserSet1/USER TYPE1: "<</MediaType (UserSet1)>> setpagedevice"
+*MediaType UserSet2/USER TYPE2: "<</MediaType (UserSet2)>> setpagedevice"
+*MediaType UserSet3/USER TYPE3: "<</MediaType (UserSet3)>> setpagedevice"
+*MediaType UserSet4/USER TYPE4: "<</MediaType (UserSet4)>> setpagedevice"
+*MediaType UserSet5/USER TYPE5: "<</MediaType (UserSet5)>> setpagedevice"
+*MediaType UserSet6/USER TYPE6: "<</MediaType (UserSet6)>> setpagedevice"
+*MediaType UserSet7/USER TYPE7: "<</MediaType (UserSet7)>> setpagedevice"
+*MediaType UserSet8/USER TYPE8: "<</MediaType (UserSet8)>> setpagedevice"
+*MediaType UserSet9/USER TYPE9: "<</MediaType (UserSet9)>> setpagedevice"
+*CloseUI: *MediaType
+*% *****************************************************************************
+
+*OpenGroup: InstallableOptions/Installable Options
+
+*% **** Input Tray Options *****************************************************
+*OpenUI *Option6/Input Tray Options: PickOne
+*OrderDependency: 0.0 AnySetup *Option6
+*DefaultOption6: NotInstalled
+*Option6 NotInstalled/Not Installed: ""
+*Option6 BPLC13/BP-LC13: ""
+*Option6 MXLCX3N/MX-LCX3 N: ""
+*Option6 BPLC12/BP-LC12: ""
+*?Option6: "
+	save
+	currentpagedevice
+	/InputAttributes get 10 known
+	{(BPLC13)}
+	{
+		currentpagedevice
+		/InputAttributes get 8 known
+		{(MXLCX3N)}
+		{
+			currentpagedevice
+			/InputAttributes get 7 known
+			{(BPLC12)}
+			{(NotInstalled)} ifelse
+		} ifelse
+	} ifelse = flush
+	restore"
+*End
+*CloseUI: *Option6
+*% *****************************************************************************
+
+*% **** Bypass Tray ************************************************************
+*OpenUI *Option8/Bypass Tray: Boolean
+*OrderDependency: 0.0 AnySetup *Option8
+*DefaultOption8: Installed
+*Option8 NotInstalled/Not Installed: ""
+*Option8 Installed/Installed: ""
+*?Option8: "
+	save
+	currentpagedevice /InputAttributes get dup 3 known
+	{pop (Installed)}
+	{
+		6 known
+		{(Installed)}
+		{(NotInstalled)} ifelse
+	} ifelse = flush
+	restore"
+*End
+*CloseUI: *Option8
+*% *****************************************************************************
+
+*% **** Output Tray Options ****************************************************
+*OpenUI *Option1/Output Tray Options: PickOne
+*OrderDependency: 0.0 AnySetup *Option1
+*DefaultOption1: NotInstalled
+*Option1 NotInstalled/Not Installed: ""
+*Option1 Finisher/Finisher: ""
+*Option1 LSFinisher/Finisher (Large Stacker): ""
+*Option1 SSFinisher/Saddle Stitch Finisher: ""
+*Option1 LSSFinisher/Saddle Stitch Finisher (Large Stacker): ""
+*?Option1: "
+	save
+	currentpagedevice
+	/OutputAttributes get 5 known
+	{
+		currentpagedevice
+		/OutputAttributes get 3 known
+		{
+			currentpagedevice
+			/OutputAttributes get 6 known
+			{(LSSFinisher)}
+			{(SSFinisher)} ifelse
+		}
+		{
+			currentpagedevice
+			/OutputAttributes get 6 known
+			{(LSFinisher)}
+			{(Finisher)} ifelse
+		} ifelse
+	}
+	{(NotInstalled)} ifelse = flush
+	restore"
+*End
+*CloseUI: *Option1
+*% *****************************************************************************
+
+*% **** Punch Module ***********************************************************
+*OpenUI *Option9/Punch Module: PickOne
+*OrderDependency: 0.0 AnySetup *Option9
+*DefaultOption9: NotInstalled
+*Option9 NotInstalled/Not Installed: ""
+*Option9 PModule33/3 Holes: ""
+*Option9 PModule24/2<2F>4 Holes: ""
+*Option9 PModule4W/4 Holes (Wide): ""
+*?Option9: "
+	save
+	currentpagedevice /PunchType get dup 4 eq
+	{pop (PModule4W)}
+	{
+		dup 3 eq
+		{pop (PModule24)}
+		{
+			dup 2 eq
+			{pop (PModule33)}
+			{
+				1 eq
+				{(PModule24)}
+				{(NotInstalled)} ifelse
+			} ifelse
+		} ifelse
+	} ifelse = flush
+	restore"
+*End
+*CloseUI: *Option9
+*% *****************************************************************************
+
+*% **** Trimming Module ********************************************************
+*OpenUI *OptionB/Trimming Module: Boolean
+*OrderDependency: 0.0 AnySetup *OptionB
+*DefaultOptionB: False
+*OptionB False/Not Installed: ""
+*OptionB True/Installed: ""
+*?OptionB: "
+	save
+	currentpagedevice
+	/Trimming known {(True)}{(False)} ifelse = flush
+	restore"
+*End
+*CloseUI: *OptionB
+*% *****************************************************************************
+
+*% **** Folding Unit ***********************************************************
+*OpenUI *Option7/Folding Unit: Boolean
+*DefaultOption7: False
+*Option7 False/Not Installed: ""
+*Option7 True/Installed: ""
+*?Option7: "
+	save
+	currentpagedevice
+	/OutputAttributes get 10 known {(True)}{(False)} ifelse = flush
+	restore"
+*End
+*CloseUI: *Option7
+*% *****************************************************************************
+
+*% **** GBC Punch Unit *********************************************************
+*OpenUI *OptionC/GBC Punch Unit: Boolean
+*DefaultOptionC: False
+*OptionC False/Not Installed: ""
+*OptionC True/Installed: ""
+*?OptionC: "
+	save
+	currentpagedevice
+	/PunchGBC known {(True)}{(False)} ifelse = flush
+	restore"
+*End
+*CloseUI: *OptionC
+*% *****************************************************************************
+
+*% **** Right Tray *************************************************************
+*OpenUI *Option2/Right Tray: Boolean
+*OrderDependency: 0.0 AnySetup *Option2
+*DefaultOption2: False
+*Option2 False/Not Installed: ""
+*Option2 True/Installed: ""
+*?Option2: "
+	save
+	currentpagedevice
+	/OutputAttributes get 1 known {(True)}{(False)} ifelse = flush
+	restore"
+*End
+*CloseUI: *Option2
+*% *****************************************************************************
+
+*% **** Data Security Kit ******************************************************
+*OpenUI *Option4/Data Security Kit: Boolean
+*OrderDependency: 0.0 AnySetup *Option4
+*DefaultOption4: False
+*Option4 False/Not Installed: ""
+*Option4 True/Installed: ""
+*?Option4: "
+	save
+	currentpagedevice
+	/DocumentControl known {(True)}{(False)} ifelse = flush
+	restore"
+*End
+*CloseUI: *Option4
+*% *****************************************************************************
+
+*CloseGroup: InstallableOptions
+
+*OpenGroup: Advanced/Advanced
+
+*% **** Resolution *************************************************************
+*%*OpenUI *Resolution/Resolution: PickOne
+*%*OrderDependency: 80.0 AnySetup *Resolution
+*DefaultResolution: 600dpi
+*%*Resolution 600dpi/600 dpi: ""
+*%*Resolution 1200dpi/1200 dpi: ""
+*%*CloseUI: *Resolution
+*% *****************************************************************************
+
+*% **** Job Offset *************************************************************
+*OpenUI *ARJobOffset/Offset: PickOne
+*OrderDependency: 80.0 AnySetup *ARJobOffset
+*DefaultARJobOffset: OffsetOn
+*ARJobOffset OffsetOff/Off:	"<</JobOffset 0>> setpagedevice"
+*ARJobOffset OffsetOn/Offset each set: "<</JobOffset 1>> setpagedevice"
+*CloseUI: *ARJobOffset
+*% *****************************************************************************
+
+*% **** Rotate 180 degrees *****************************************************
+*OpenUI *ARRotate/Rotate 180 degrees: Boolean
+*OrderDependency: 80.0 AnySetup *ARRotate
+*DefaultARRotate: False
+*ARRotate False/Off: "<</ReverseImage 0>> setpagedevice"
+*ARRotate True/On: "<</ReverseImage 1>> setpagedevice"
+*CloseUI: *ARRotate
+*% *****************************************************************************
+
+*% **** Margin Shift ***********************************************************
+*OpenUI *MarginShift/Margin Shift: PickOne
+*OrderDependency: 80.0 AnySetup *MarginShift
+*DefaultMarginShift: None
+*MarginShift None/None: "<</MarginShift 0>> setpagedevice"
+*MarginShift Small/0.4 in.: "<</MarginShift 240>> setpagedevice"
+*MarginShift Medium/0.8 in.: "<</MarginShift 472>> setpagedevice"
+*MarginShift Large/1.2 in.: "<</MarginShift 708>> setpagedevice"
+*CloseUI: *MarginShift
+*% *****************************************************************************
+
+*% **** Collate ****************************************************************
+*OpenUI *Collate/Collate: Boolean
+*OrderDependency: 80.0 AnySetup *Collate
+*DefaultCollate: True
+*Collate False/Off: "<</Collate false>> setpagedevice"
+*Collate True/On (turn off in application): "<</Collate true>> setpagedevice"
+*CloseUI: *Collate
+*% *****************************************************************************
+
+*% **** Text/Line control ******************************************************
+*OpenUI *ARTextLineControl/Text<2F>Line control: PickOne
+*OrderDependency: 80 AnySetup *ARTextLineControl
+*DefaultARTextLineControl: Off
+*ARTextLineControl Off/Off:					"userdict /ARTextLineControl 0 put"
+*ARTextLineControl ThickText/Thick (Text):			"userdict /ARTextLineControl 1 put"
+*ARTextLineControl ThickGraphics/Thick (Graphics):		"userdict /ARTextLineControl 2 put"
+*ARTextLineControl ThickTGraphics/Thick (Text+Graphics):	"userdict /ARTextLineControl 3 put"
+*ARTextLineControl ThickPhoto/Thick (Text+Graphics+Photo):	"userdict /ARTextLineControl 4 put"
+*CloseUI: *ARTextLineControl
+*% *****************************************************************************
+
+*% **** Text/Line Knockout control *********************************************
+*OpenUI *ARTextLineKnockout/Text<2F>Line Knockout control: PickOne
+*OrderDependency: 80 AnySetup *ARTextLineKnockout
+*DefaultARTextLineKnockout: Off
+*ARTextLineKnockout Off/Off:					"userdict /ARTextLineKnockout 0 put"
+*ARTextLineKnockout ThickText/Thick (Text):			"userdict /ARTextLineKnockout 1 put"
+*ARTextLineKnockout ThickTGraphics/Thick (Text+Graphics):	"userdict /ARTextLineKnockout 2 put"
+*CloseUI: *ARTextLineKnockout
+*% *****************************************************************************
+
+*% **** Fine Text **************************************************************
+*OpenUI *ARFineText/Fine Text: Boolean
+*OrderDependency: 80.0 AnySetup *ARFineText
+*DefaultARFineText: False
+*ARFineText False/Off: "userdict /ARFineText 0 put"
+*ARFineText True/On: "userdict /ARFineText 1 put"
+*CloseUI: *ARFineText
+
+*% **** Photo Image ************************************************************
+*OpenUI *ARPhotoImage/Photo Image: Boolean
+*OrderDependency: 80 AnySetup *ARPhotoImage
+*DefaultARPhotoImage: False
+*ARPhotoImage False/Off:	"userdict /ARPhotoImage 0 put"
+*ARPhotoImage True/On:		"userdict /ARPhotoImage 1 put"
+*CloseUI: *ARPhotoImage
+*% *****************************************************************************
+
+*% **** Image Enhancement ******************************************************
+*OpenUI *AREdgeEnhancement/Image Enhancement: PickOne
+*OrderDependency: 80 AnySetup *AREdgeEnhancement
+*DefaultAREdgeEnhancement: Auto
+*AREdgeEnhancement Auto/Auto:						"userdict /AREEnhancement 3 put"
+*AREdgeEnhancement Off/Off:						"userdict /AREEnhancement 0 put userdict /AREEnhanceValue 0 put"
+*AREdgeEnhancement SharpText/Sharp (Text):				"userdict /AREEnhancement 1 put userdict /AREEnhanceValue 1 put"
+*AREdgeEnhancement SharpTGraphics/Sharp (Text+Graphics):		"userdict /AREEnhancement 1 put userdict /AREEnhanceValue 2 put"
+*AREdgeEnhancement SharpTKText/Sharp (Text+knockout text):		"userdict /AREEnhancement 1 put userdict /AREEnhanceValue 3 put"
+*AREdgeEnhancement SharpTGKText/Sharp (Text+Graphics+knockout text):	"userdict /AREEnhancement 1 put userdict /AREEnhanceValue 4 put"
+*AREdgeEnhancement SharpTGKnockout/Sharp (Text+Graphics+knockout):	"userdict /AREEnhancement 1 put userdict /AREEnhanceValue 5 put"
+*AREdgeEnhancement SoftText/Soft (Text):				"userdict /AREEnhancement 2 put userdict /AREEnhanceValue 1 put"
+*AREdgeEnhancement SoftTGraphics/Soft (Text+Graphics):			"userdict /AREEnhancement 2 put userdict /AREEnhanceValue 2 put"
+*AREdgeEnhancement SoftTKText/Soft (Text+knockout text):		"userdict /AREEnhancement 2 put userdict /AREEnhanceValue 3 put"
+*AREdgeEnhancement SoftTGKText/Soft (Text+Graphics+knockout text):	"userdict /AREEnhancement 2 put userdict /AREEnhanceValue 4 put"
+*AREdgeEnhancement SoftTGKnockout/Soft (Text+Graphics+knockout):	"userdict /AREEnhancement 2 put userdict /AREEnhanceValue 5 put"
+*CloseUI: *AREdgeEnhancement
+*% *****************************************************************************
+
+*CloseGroup: Advanced
+
+*OpenGroup: OutputControl/Output
+
+*% **** Output *****************************************************************
+*OpenUI *OutputBin/Output: PickOne
+*OrderDependency: 80.0 AnySetup *OutputBin
+*DefaultOutputBin: Output0
+*OutputBin Output0/Center Tray: "<</OutputType (exit bin 1)>> setpagedevice"
+*OutputBin Output2/Finisher Top Tray: "
+  currentpagedevice /OutputAttributes get 8 known
+  {<</OutputType (finisher escape bin)>> setpagedevice}
+  {<</OutputType (finisher bin1)>> setpagedevice} ifelse"
+*End
+*OutputBin Output3/Finisher Tray: "
+  currentpagedevice /OutputAttributes get 4 known
+  {<</OutputType (saddle finisher bin2)>> setpagedevice}
+  {<</OutputType (finisher bin2)>> setpagedevice} ifelse"
+*End
+*OutputBin OutputSS/Saddle Stitch Tray: "<</OutputType (saddle finisher bin1)>> setpagedevice"
+*OutputBin OutputFU/Folding Unit Tray: "<</OutputType (multi binder bin1)>> setpagedevice"
+*OutputBin Output8/Right Tray: "<</OutputType (exit bin 2)>> setpagedevice"
+*CloseUI: *OutputBin
+*% *****************************************************************************
+
+*% **** 2-Sided Printing ********************************************************
+*OpenUI *Duplex/2-Sided Printing: PickOne
+*OrderDependency: 80.0 AnySetup *Duplex
+*DefaultDuplex: None
+*Duplex None/None: "<</Duplex false>> setpagedevice"
+*Duplex DuplexNoTumble/Long Edge: "<</Duplex true /Tumble false>> setpagedevice"
+*Duplex DuplexTumble/Short Edge: "<</Duplex true /Tumble true>> setpagedevice"
+*CloseUI: *Duplex
+*% *****************************************************************************
+
+*% **** Binding Edge ***********************************************************
+*OpenUI *ARBinding/Binding Edge: PickOne
+*OrderDependency: 30.0 AnySetup *ARBinding
+*DefaultARBinding: BindLeft
+*ARBinding BindLeft/Left: "<</StapleLocation 3>> setpagedevice"
+*ARBinding BindRight/Right: "<</StapleLocation 1>> setpagedevice"
+*ARBinding BindTop/Top: "<</StapleLocation 2>> setpagedevice"
+*CloseUI: *ARBinding
+*% *****************************************************************************
+
+*% **** Staple *****************************************************************
+*OpenUI *ARStaple/Staple: PickOne
+*OrderDependency: 80.0 AnySetup *ARStaple
+*DefaultARStaple: Staple0
+*ARStaple Staple0/Off: "<</Staple 0>> setpagedevice"
+*ARStaple Staple1/1 Staple:	"<</Staple 1>> setpagedevice"
+*ARStaple Staple2/2 Staples: "<</Staple 2>> setpagedevice"
+*ARStaple Staple3/Stapleless: "<</Staple 5>> setpagedevice"
+*ARStaple Staple4/Saddle Stitch: "<</Staple 3>> setpagedevice"
+*CloseUI: *ARStaple
+*% *****************************************************************************
+
+*% **** Punch ******************************************************************
+*OpenUI *ARPunch/Punch: PickOne
+*OrderDependency: 80.0 AnySetup *ARPunch
+*DefaultARPunch: PunchNone
+*ARPunch PunchNone/None:	"<</Punch 0>> setpagedevice"
+*ARPunch Punch2/2 Holes:	"<</Punch 1 /PunchNumber 2>> setpagedevice"
+*ARPunch Punch3/3 Holes:	"<</Punch 1 /PunchNumber 3>> setpagedevice"
+*ARPunch Punch4/4 Holes:	"<</Punch 1 /PunchNumber 4>> setpagedevice"
+*ARPunch PunchW/4 Holes (Wide):	"<</Punch 1 /PunchNumber 41>> setpagedevice"
+*ARPunch PunchGBC/GBC Punch:	"<</Punch 1 /PunchGBC 1>> setpagedevice"
+*ARPunch PunchDoubleGBC/GBC Double Punch:	"<</Punch 1 /PunchGBC 2>> setpagedevice"
+*CloseUI: *ARPunch
+*% *****************************************************************************
+
+*% **** Booklet ****************************************************************
+*OpenUI *ARBooklet/Booklet: Boolean
+*OrderDependency: 100.0 AnySetup *ARBooklet
+*DefaultARBooklet: False
+*ARBooklet False/Off: ""
+*ARBooklet True/On: "
+	currentpagedevice /StapleLocation get 3 eq
+	{<</Duplex true /Tumble false /BookletMode (left)>> setpagedevice}
+	{<</Duplex true /Tumble false /BookletMode (right)>> setpagedevice}
+	ifelse"
+*End
+*CloseUI: *ARBooklet
+*% *****************************************************************************
+
+*CloseGroup: OutputControl
+
+*OpenGroup: JCL/Job Handling 
+
+*% **** Document Filing ********************************************************
+*JCLOpenUI *JCLRetentionSetting/Document Filing: PickOne
+*OrderDependency: 12 JCLSetup *JCLRetentionSetting
+*DefaultJCLRetentionSetting: None
+*JCLRetentionSetting None/None		:	"@PJL SET HOLD = OFF<0A>"
+*JCLRetentionSetting Before/Hold Only:		"@PJL SET HOLD = STORE<0A>"
+*JCLRetentionSetting After/Hold After Print:	"@PJL SET HOLD = ON<0A>"
+*JCLRetentionSetting Proof/Sample Print:	"@PJL SET HOLD = PROOF<0A>"
+*JCLCloseUI: *JCLRetentionSetting
+*% *****************************************************************************
+
+*% **** PIN Code ***************************************************************
+*JCLOpenUI *JCLRetentionPassword/Password: PickOne
+*OrderDependency: 13 JCLSetup *JCLRetentionPassword
+*DefaultJCLRetentionPassword: None
+*JCLRetentionPassword None/None: ""
+*JCLCloseUI: *JCLRetentionPassword
+
+*% Custom JCL RetentionPassword option
+*CustomJCLRetentionPassword True: "@PJL SET HOLDTYPE = PRIVATE<0A>@PJL SET HOLDKEY = "\1"<0A>"
+*ParamCustomJCLRetentionPassword Password/ : 1 password 4 32
+*% *****************************************************************************
+
+*% **** Stored to **************************************************************
+*JCLOpenUI *JCLDocumentFilingSetting/Stored to: PickOne
+*OrderDependency: 10 JCLSetup *JCLDocumentFilingSetting
+*DefaultJCLDocumentFilingSetting: None
+*JCLDocumentFilingSetting None/None: ""
+*JCLDocumentFilingSetting Main/Main Folder:		"@PJL SET FILING = PERMANENCE<0A>@PJL SET FILINGFOLDERPATH = "*standard"<0A>"
+*JCLDocumentFilingSetting Quick/Quick File:		"@PJL SET FILING = TEMPORALITY<0A>"
+*JCLCloseUI: *JCLDocumentFilingSetting
+
+*% Custom JCL DocumentFiling Setting option
+*CustomJCLDocumentFilingSetting True: "@PJL SET FILING = PERMANENCE<0A>@PJL SET FILINGFOLDERPATHW = "\1"<0A>"
+*ParamCustomJCLDocumentFilingSetting CustomFolder/Folder: 1 string 1 255
+*% *****************************************************************************
+
+*% **** PIN Code ***************************************************************
+*JCLOpenUI *JCLARCustomFolderPIN/PIN Code: PickOne
+*OrderDependency: 13 JCLSetup *JCLARCustomFolderPIN
+*DefaultJCLARCustomFolderPIN: None
+*JCLARCustomFolderPIN None/None: ""
+*JCLCloseUI: *JCLARCustomFolderPIN
+
+*% Custom JCL ARCustomFolderPIN option
+*CustomJCLARCustomFolderPIN True: "@PJL SET FILINGFOLDERPASSWORD = "\1"<0A>"
+*ParamCustomJCLARCustomFolderPIN Password/ : 1 passcode 5 8
+*% *****************************************************************************
+
+*% **** Login Name *************************************************************
+*% Base JCL LoginName option
+*JCLOpenUI *JCLLoginName/Login Name: PickOne
+*OrderDependency: 15 JCLSetup *JCLLoginName
+*DefaultJCLLoginName: None
+*JCLLoginName None/None: ""
+*JCLCloseUI: *JCLLoginName
+
+*% Custom JCL LoginName option
+*CustomJCLLoginName True: "@PJL SET ASTYPE = PL<0A>@PJL SET ACCOUNTLOGINW = "\1"<0A>"
+*ParamCustomJCLLoginName Custom/ : 1 string 1 255
+*% *****************************************************************************
+
+*% **** Password ***************************************************************
+*% Base JCL LoginPassword option
+*JCLOpenUI *JCLLoginPassword/Password: PickOne
+*OrderDependency: 16 JCLSetup *JCLLoginPassword
+*DefaultJCLLoginPassword: None
+*JCLLoginPassword None/None: ""
+*JCLCloseUI: *JCLLoginPassword
+
+*% Custom JCL LoginPassword option
+*CustomJCLLoginPassword True: "@PJL SET ACCOUNTPASSWORDW = "\1"<0A>"
+*ParamCustomJCLLoginPassword Custom/ : 1 password 1 32
+*% *****************************************************************************
+
+*% **** User Number ************************************************************
+*% Base JCL UserNumber option
+*JCLOpenUI *JCLUserNumber/User Number: PickOne
+*OrderDependency: 17 JCLSetup *JCLUserNumber
+*DefaultJCLUserNumber: None
+*JCLUserNumber None/None: ""
+*JCLCloseUI: *JCLUserNumber
+
+*% Custom JCL UserNumber option
+*CustomJCLUserNumber True: "@PJL SET ACCOUNTNUMBER = "\1"<0A>"
+*ParamCustomJCLUserNumber Custom/ : 1 passcode 5 8
+*% *****************************************************************************
+
+*% **** User Name **************************************************************
+*% Base JCL UserName option
+*JCLOpenUI *JCLUserName/User Name: PickOne
+*OrderDependency: 18 JCLSetup *JCLUserName
+*DefaultJCLUserName: None
+*JCLUserName None/None: ""
+*JCLCloseUI: *JCLUserName
+
+*% Custom JCL UserName option
+*CustomJCLUserName True: "@PJL SET USERNAMEW = "\1"<0A>"
+*ParamCustomJCLUserName Custom/ : 1 string 1 32
+*% *****************************************************************************
+
+*% **** Job Name ***************************************************************
+*% Base JCL Job Name option
+*JCLOpenUI *JCLJobName/Job Name: PickOne
+*OrderDependency: 19 JCLSetup *JCLJobName
+*DefaultJCLJobName: None
+*JCLJobName None/None: ""
+*JCLCloseUI: *JCLJobName
+
+*% Custom JCL Job Name option
+*CustomJCLJobName True: "@PJL SET JOBNAMEW = "\1"<0A>"
+*ParamCustomJCLJobName Custom/ : 1 string 1 80
+*% *****************************************************************************
+
+*CloseGroup: JCL
+
+*OpenGroup: Watermark/Watermarks
+
+*% **** Watermark Text *********************************************************
+*OpenUI *ARwmText/Watermark: PickOne
+*OrderDependency: 500.0 AnySetup *ARwmText
+*DefaultARwmText: None
+*ARwmText None/None: ""
+*ARwmText WMText1/TOP SECRET: "userdict /ARwmText (TOP SECRET) put"
+*ARwmText WMText2/CONFIDENTIAL: "userdict /ARwmText (CONFIDENTIAL) put"
+*ARwmText WMText3/DRAFT: "userdict /ARwmText (DRAFT) put"
+*ARwmText WMText4/ORIGINAL: "userdict /ARwmText (ORIGINAL) put"
+*ARwmText WMText5/COPY: "userdict /ARwmText (COPY) put"
+*CloseUI: *ARwmText
+*% *****************************************************************************
+
+*% **** Watermark Size *********************************************************
+*OpenUI *ARwmSize/Watermark Size: PickOne
+*OrderDependency: 520.0 AnySetup *ARwmSize
+*DefaultARwmSize: pt48
+*ARwmSize pt24/24 Points: "userdict /ARwmSize 24 put"
+*ARwmSize pt30/30 Points: "userdict /ARwmSize 30 put"
+*ARwmSize pt36/36 Points: "userdict /ARwmSize 36 put"
+*ARwmSize pt42/42 Points: "userdict /ARwmSize 42 put"
+*ARwmSize pt48/48 Points: "userdict /ARwmSize 48 put"
+*ARwmSize pt54/54 Points: "userdict /ARwmSize 54 put"
+*ARwmSize pt60/60 Points: "userdict /ARwmSize 60 put"
+*ARwmSize pt66/66 Points: "userdict /ARwmSize 66 put"
+*ARwmSize pt72/72 Points: "userdict /ARwmSize 72 put"
+*ARwmSize pt78/78 Points: "userdict /ARwmSize 78 put"
+*ARwmSize pt84/84 Points: "userdict /ARwmSize 84 put"
+*ARwmSize pt90/90 Points: "userdict /ARwmSize 90 put"
+*CloseUI: *ARwmSize
+*% *****************************************************************************
+
+*% **** Watermark Angle ********************************************************
+*OpenUI *ARwmAngle/Watermark Angle: PickOne
+*OrderDependency: 530.0 AnySetup *ARwmAngle
+*DefaultARwmAngle: Deg45
+*ARwmAngle Deg180/180: "userdict /ARwmAngle 180 put"
+*ARwmAngle Deg165/165: "userdict /ARwmAngle 165 put"
+*ARwmAngle Deg150/150: "userdict /ARwmAngle 150 put"
+*ARwmAngle Deg135/135: "userdict /ARwmAngle 135 put"
+*ARwmAngle Deg120/120: "userdict /ARwmAngle 120 put"
+*ARwmAngle Deg105/105: "userdict /ARwmAngle 105 put"
+*ARwmAngle Deg90/90: "userdict /ARwmAngle 90 put"
+*ARwmAngle Deg75/75: "userdict /ARwmAngle 75 put"
+*ARwmAngle Deg60/60: "userdict /ARwmAngle 60 put"
+*ARwmAngle Deg45/45: "userdict /ARwmAngle 45 put"
+*ARwmAngle Deg30/30: "userdict /ARwmAngle 30 put"
+*ARwmAngle Deg15/15: "userdict /ARwmAngle 15 put"
+*ARwmAngle Deg0/0: "userdict /ARwmAngle 0 put"
+*ARwmAngle DegN15/-15: "userdict /ARwmAngle -15 put"
+*ARwmAngle DegN30/-30: "userdict /ARwmAngle -30 put"
+*ARwmAngle DegN45/-45: "userdict /ARwmAngle -45 put"
+*ARwmAngle DegN60/-60: "userdict /ARwmAngle -60 put"
+*ARwmAngle DegN75/-75: "userdict /ARwmAngle -75 put"
+*ARwmAngle DegN90/-90: "userdict /ARwmAngle -90 put"
+*ARwmAngle DegN105/-105: "userdict /ARwmAngle -105 put"
+*ARwmAngle DegN120/-120: "userdict /ARwmAngle -120 put"
+*ARwmAngle DegN135/-135: "userdict /ARwmAngle -135 put"
+*ARwmAngle DegN150/-150: "userdict /ARwmAngle -150 put"
+*ARwmAngle DegN165/-165: "userdict /ARwmAngle -165 put"
+*CloseUI: *ARwmAngle
+*% *****************************************************************************
+
+*% **** Watermark Font Color ***************************************************
+*OpenUI *ARwmColor/Font Color: PickOne
+*OrderDependency: 560.0 AnySetup *ARwmColor
+*DefaultARwmColor: WmRed
+*ARwmColor WmBlack/Black:	"userdict /ARwmColor [0 0 0] put"
+*ARwmColor WmRed/Red:		"userdict /ARwmColor [1 0 0] put"
+*ARwmColor WmGreen/Green:	"userdict /ARwmColor [0 1 0] put"
+*ARwmColor WmBlue/Blue:		"userdict /ARwmColor [0 0 1] put"
+*ARwmColor WmCyan/Cyan:		"userdict /ARwmColor [0 1 1] put"
+*ARwmColor WmMagenta/Magenta:	"userdict /ARwmColor [1 0 1] put"
+*ARwmColor WmYellow/Yellow:	"userdict /ARwmColor [1 1 0] put"
+*ARwmColor WmGray/Gray:		"userdict /ARwmColor [.5 .5 .5] put"
+*CloseUI: *ARwmColor
+*% *****************************************************************************
+
+*% **** Watermark Outline ******************************************************
+*OpenUI *ARwmOutline/Outline Text: Boolean
+*OrderDependency: 540.0 AnySetup *ARwmOutline
+*DefaultARwmOutline: False
+*ARwmOutline False/Off:	"userdict /ARwmOutline false put"
+*ARwmOutline True/On:	"userdict /ARwmOutline true put"
+*CloseUI: *ARwmOutline
+*% *****************************************************************************
+
+*% **** Watermark Pages ********************************************************
+*OpenUI *ARwmLocation/On First Page Only: Boolean
+*OrderDependency: 570 AnySetup *ARwmLocation
+*DefaultARwmLocation: False
+*ARwmLocation False/Off: "
+  userdict begin
+  true setglobal /ARwm 4 dict dup begin /ARwmOn true def /ARwmOdd true def end def false setglobal
+
+  userdict /ARwmAngle known not {/ARwmAngle 45 def} if
+  userdict /ARwmSize known not {/ARwmSize 48 def} if
+  userdict /ARwmLocation known not {/ARwmLocation true def} if
+  userdict /ARwmDuplex known not {/ARwmDuplex 0 def} if
+  /ARwmFont /Helvetica-Bold findfont dup length dict copy
+  dup /FID undef dup /Encoding ISOLatin1Encoding put
+  definefont pop
+  userdict /ARwmOutline known {ARwmOutline{userdict/ARwmPattern undef}if}if
+  userdict /ARwmColor known not {/ARwmColor [1 0 0] def} if
+
+  /ARwmEOP {ARwmDuplex 0 eq {true}{ARwmDuplex 1 eq ARwmOdd eq dup not {erasepage}if
+    true setglobal /ARwmOdd ARwmOdd not def false setglobal}ifelse} bind def
+  end
+
+  <<
+  /EndPage {
+  2 eq { pop false }{
+  userdict begin
+  userdict /ARwmText known ARwm /ARwmOn get and
+    {gsave
+     initmatrix
+     userdict /ARwmColor known{userdict /ARwmPattern known
+     {[/Pattern /DeviceRGB] setcolorspace ARwmColor aload pop ARwmPattern setcolor}
+     {ARwmColor aload pop setrgbcolor}ifelse}{0 setgray}ifelse
+     1 setlinewidth true setstrokeadjust 0 setlinejoin 0 setlinecap [] 0 setdash
+     currentpagedevice /PageSize get aload pop 2 div exch 2 div exch translate
+     ARwmAngle rotate /ARwmFont userdict /ARppScale known {ARwmSize ARppScale mul}{ARwmSize}ifelse selectfont
+     ARwmText stringwidth 2 div neg exch 2 div neg exch
+       userdict /ARppScale known {ARwmSize ARppScale mul}{ARwmSize}ifelse .25 mul sub moveto
+     ARwmText userdict /ARwmOutline known{ARwmOutline}{true}ifelse
+     {false charpath .48 setlinewidth stroke}{show}ifelse
+     ARwmLocation not {true setglobal ARwm /ARwmOn false put false setglobal} if
+     grestore
+    } if
+    pop ARwm begin ARwmEOP end
+    end } ifelse } bind
+  >> setpagedevice
+  userdict /ARwmLocation true put"
+*End
+*ARwmLocation True/On: "
+  userdict begin
+  true setglobal /ARwm 4 dict dup begin /ARwmOn true def /ARwmOdd true def end def false setglobal
+
+  userdict /ARwmAngle known not {/ARwmAngle 45 def} if
+  userdict /ARwmSize known not {/ARwmSize 48 def} if
+  userdict /ARwmLocation known not {/ARwmLocation true def} if
+  userdict /ARwmDuplex known not {/ARwmDuplex 0 def} if
+  /ARwmFont /Helvetica-Bold findfont dup length dict copy
+  dup /FID undef dup /Encoding ISOLatin1Encoding put
+  definefont pop
+  userdict /ARwmOutline known {ARwmOutline{userdict/ARwmPattern undef}if}if
+  userdict /ARwmColor known not {/ARwmColor [1 0 0] def} if
+
+  /ARwmEOP {ARwmDuplex 0 eq {true}{ARwmDuplex 1 eq ARwmOdd eq dup not {erasepage}if
+    true setglobal /ARwmOdd ARwmOdd not def false setglobal}ifelse} bind def
+  end
+
+  <<
+  /EndPage {
+  2 eq { pop false }{
+  userdict begin
+  userdict /ARwmText known ARwm /ARwmOn get and
+    {gsave
+     initmatrix
+     userdict /ARwmColor known{userdict /ARwmPattern known
+     {[/Pattern /DeviceRGB] setcolorspace ARwmColor aload pop ARwmPattern setcolor}
+     {ARwmColor aload pop setrgbcolor}ifelse}{0 setgray}ifelse
+     1 setlinewidth true setstrokeadjust 0 setlinejoin 0 setlinecap [] 0 setdash
+     currentpagedevice /PageSize get aload pop 2 div exch 2 div exch translate
+     ARwmAngle rotate /ARwmFont userdict /ARppScale known {ARwmSize ARppScale mul}{ARwmSize}ifelse selectfont
+     ARwmText stringwidth 2 div neg exch 2 div neg exch
+       userdict /ARppScale known {ARwmSize ARppScale mul}{ARwmSize}ifelse .25 mul sub moveto
+     ARwmText userdict /ARwmOutline known{ARwmOutline}{true}ifelse
+     {false charpath .48 setlinewidth stroke}{show}ifelse
+     ARwmLocation not {true setglobal ARwm /ARwmOn false put false setglobal} if
+     grestore
+    } if
+    pop ARwm begin ARwmEOP end
+    end } ifelse } bind
+  >> setpagedevice
+  userdict /ARwmLocation false put"
+*End
+*CloseUI: *ARwmLocation
+*% *****************************************************************************
+
+*% **** Watermark Transparent **************************************************
+*OpenUI *ARwmTransparent/Transparent Text: PickOne
+*OrderDependency: 550.0 AnySetup *ARwmTransparent
+*DefaultARwmTransparent: Trans50
+*ARwmTransparent TransNOT/Off:	""
+*ARwmTransparent Trans25/25%:	"
+  userdict /ARwmPattern <</PaintType 2/PatternType 1/TilingType 3/XStep 32/YStep 32
+  /BBox [0 0 32 32]/PaintProc{ pop 32 32 true [1 0 0 1 0 0] 128 string 0 16 112
+  {1 index exch <EEEEEEEEBBBBBBBB77777777DDDDDDDD> putinterval }for imagemask}>> matrix makepattern put"
+*End
+*ARwmTransparent Trans50/50%:	"
+  userdict /ARwmPattern <</PaintType 2/PatternType 1/TilingType 3/XStep 32/YStep 32
+  /BBox [0 0 32 32]/PaintProc{ pop 32 32 true [1 0 0 1 0 0] 128 string 0 16 112
+  {1 index exch <AAAAAAAA55555555AAAAAAAA55555555> putinterval }for imagemask}>> matrix makepattern put"
+*End
+*ARwmTransparent Trans75/75%:	"
+  userdict /ARwmPattern <</PaintType 2/PatternType 1/TilingType 3/XStep 32/YStep 32
+  /BBox [0 0 32 32]/PaintProc{ pop 32 32 true [1 0 0 1 0 0] 128 string 0 16 112
+  {1 index exch <88888888222222221111111144444444> putinterval }for imagemask}>> matrix makepattern put"
+*End
+*CloseUI: *ARwmTransparent
+*% *****************************************************************************
+
+*CloseGroup: Watermark
+
+*OpenGroup: ImageQuality1/Image Quality 1
+
+*% **** Print Mode *************************************************************
+*OpenUI *ARCPPriority/Print Mode: PickOne
+*OrderDependency: 200 AnySetup *ARCPPriority
+*DefaultARCPPriority: HQuality
+*ARCPPriority Normal/600 dpi: "
+	userdict /ARCPPriority known not {userdict /ARCPPriority 0 put} if"
+*End
+*ARCPPriority HQuality/600 dpi (High Quality): "
+	userdict /ARCPPriority known not {userdict /ARCPPriority 1 put} if"
+*End
+*ARCPPriority Fine/1200 dpi: "
+	userdict /ARCPPriority known not {userdict /ARCPPriority 2 put} if"
+*End
+*CloseUI: *ARCPPriority
+*% *****************************************************************************
+
+*% **** Screening **************************************************************
+*OpenUI *ARCScreen/Screening: PickOne
+*OrderDependency: 205 AnySetup *ARCScreen
+*DefaultARCScreen: SDefault
+*ARCScreen SDefault/Default: "
+	userdict /ARFineText known not {userdict /ARFineText 0 put} if
+	userdict /ARPhotoImage known not {userdict /ARPhotoImage 0 put} if
+	ARFineText 1 eq
+		{	ARPhotoImage 1 eq
+				{userdict /ARCScreen known not {userdict /ARCScreen 14 put} if}
+				{userdict /ARCScreen known not {userdict /ARCScreen 9 put} if} ifelse
+		}
+		{	ARPhotoImage 1 eq
+				{userdict /ARCScreen known not {userdict /ARCScreen 11 put} if}
+				{userdict /ARCScreen known not {userdict /ARCScreen 4 put} if} ifelse
+		} ifelse"
+*End
+*ARCScreen STPhoto/Text<2F>Photo: "
+	userdict /ARFineText known not {userdict /ARFineText 0 put} if
+	userdict /ARPhotoImage known not {userdict /ARPhotoImage 0 put} if
+	ARFineText 1 eq
+		{	ARPhotoImage 1 eq
+				{userdict /ARCScreen known not {userdict /ARCScreen 13 put} if}
+				{userdict /ARCScreen known not {userdict /ARCScreen 8 put} if} ifelse
+		}
+		{	ARPhotoImage 1 eq
+				{userdict /ARCScreen known not {userdict /ARCScreen 10 put} if}
+				{userdict /ARCScreen known not {userdict /ARCScreen 0 put} if} ifelse
+		} ifelse"
+*End
+*ARCScreen SText/Text: "
+	userdict /ARFineText known not {userdict /ARFineText 0 put} if
+	ARFineText 1 eq
+		{userdict /ARCScreen known not {userdict /ARCScreen 7 put} if}
+		{userdict /ARCScreen known not {userdict /ARCScreen 1 put} if} ifelse"
+*End
+*ARCScreen SPhoto/Photo: "
+	userdict /ARPhotoImage known not {userdict /ARPhotoImage 0 put} if
+	ARPhotoImage 1 eq
+		{userdict /ARCScreen known not {userdict /ARCScreen 12 put} if}
+		{userdict /ARCScreen known not {userdict /ARCScreen 3 put} if} ifelse"
+*End
+*ARCScreen SDotHight/Dot (High): "
+	userdict /ARCScreen known not {userdict /ARCScreen 5 put} if"
+*End
+*ARCScreen SDotLow/Dot (Low): "
+	userdict /ARCScreen known not {userdict /ARCScreen 6 put} if"
+*End
+*CloseUI: *ARCScreen
+*% *****************************************************************************
+
+*% **** Sharpness **************************************************************
+*OpenUI *ARCSharpness/Sharpness: PickOne
+*OrderDependency: 275 AnySetup *ARCSharpness
+*DefaultARCSharpness: SCenter
+*ARCSharpness SNone/None: "
+	userdict /ARCSharpness known not {userdict /ARCSharpness 0 put} if"
+*End
+*ARCSharpness SVerySoft/Very Soft: "
+	userdict /ARCSharpness known not {userdict /ARCSharpness 1 put} if"
+*End
+*ARCSharpness SSoft/Soft: "
+	userdict /ARCSharpness known not {userdict /ARCSharpness 2 put} if"
+*End
+*ARCSharpness SCenter/Center: "
+	userdict /ARCSharpness known not {userdict /ARCSharpness 3 put} if"
+*End
+*ARCSharpness SSharp/Sharp: "
+	userdict /ARCSharpness known not {userdict /ARCSharpness 4 put} if"
+*End
+*ARCSharpness SVerySharp/Very Sharp: "
+	userdict /ARCSharpness known not {userdict /ARCSharpness 5 put} if"
+*End
+*CloseUI: *ARCSharpness
+*% *****************************************************************************
+
+*% ***** Smoothing ************************************************************
+*OpenUI *ARSmoothing/Smoothing: Boolean
+*OrderDependency: 190 AnySetup *ARSmoothing
+*DefaultARSmoothing: False
+*ARSmoothing False/Off: "
+	userdict /ARSmoothing known not {userdict /ARSmoothing 0 put} if"
+*End
+*ARSmoothing True/On: "
+	userdict /ARSmoothing known not {userdict /ARSmoothing 1 put} if"
+*End
+*CloseUI: *ARSmoothing
+*% *****************************************************************************
+
+*% ***** Toner Save ************************************************************
+*OpenUI *ARSaveToner/Toner Save: Boolean
+*OrderDependency: 190 AnySetup *ARSaveToner
+*DefaultARSaveToner: False
+*ARSaveToner False/Off: "
+	userdict /ARSaveToner known not {userdict /ARSaveToner 0 put} if"
+*End
+*ARSaveToner True/On: "
+	userdict /ARSaveToner known not {userdict /ARSaveToner 1 put} if
+	userdict /ARCIntent known not {userdict /ARCIntent 0 put} if
+	userdict /ARCNGray known not {userdict /ARCNGray 2 put} if
+	userdict /ARCSConv known not {userdict /ARCSConv 1 put} if
+	userdict /ARCRGBSc known not {userdict /ARCRGBSc 8 put} if
+	userdict /ARCPureB known not {userdict /ARCPureB 2 put} if"
+*End
+*CloseUI: *ARSaveToner
+*% *****************************************************************************
+
+*% **** Color Mode *************************************************************
+*OpenUI *ARCMode/Color Mode: PickOne
+*OrderDependency: 180 AnySetup *ARCMode
+*DefaultARCMode: CMAuto
+*ARCMode CMAuto/Automatic: "
+	userdict /ARCMode known not {userdict /ARCMode 0 put} if
+	0 setcolormode"
+*End
+*ARCMode CMColor/Color: "
+	userdict /ARCMode known not {userdict /ARCMode 1 put} if
+	1 setcolormode"
+*End
+*ARCMode CMBW/Black and White: "
+	userdict /ARCMode known not {userdict /ARCMode 2 put} if
+	userdict /ARCIntent known not {userdict /ARCIntent 4 put} if
+	userdict /ARCNGray known not {userdict /ARCNGray 2 put} if
+	userdict /ARCSConv known not {userdict /ARCSConv 0 put} if
+	userdict /ARCPureB known not {userdict /ARCPureB 2 put} if
+	2 setcolormode"
+*End
+*CloseUI: *ARCMode
+*% *****************************************************************************
+
+*% **** Neutral Gray ***********************************************************
+*OpenUI *ARCNGray/Neutral Gray: PickOne
+*OrderDependency: 250 AnySetup *ARCNGray
+*DefaultARCNGray: NGray4
+*ARCNGray NGray1/Black Only: "
+	userdict /ARCNGray known not {userdict /ARCNGray 0 put} if"
+*End
+*ARCNGray NGray4/Color: "
+	userdict /ARCNGray known not {userdict /ARCNGray 3 put} if"
+*End
+*CloseUI: *ARCNGray
+*% *****************************************************************************
+
+*% **** Pure Black Print *******************************************************
+*OpenUI *ARCPureB/Pure Black Print: PickOne
+*OrderDependency: 230 AnySetup *ARCPureB
+*DefaultARCPureB: PureB1
+*ARCPureB PureB1/Black Only: "
+	userdict /ARCPureB known not {userdict /ARCPureB 0 put} if"
+*End
+*ARCPureB PureB4/Color: "
+	userdict /ARCPureB known not {userdict /ARCPureB 3 put} if"
+*End
+*CloseUI: *ARCPureB
+*% *****************************************************************************
+
+*% **** Trapping ***************************************************************
+*OpenUI *ARCTrapping/Trapping: PickOne
+*OrderDependency: 275 AnySetup *ARCTrapping
+*DefaultARCTrapping: TNone
+*ARCTrapping TM2/-2: "
+	userdict /ARCTrapping known not {userdict /ARCTrapping 4 put} if"
+*End
+*ARCTrapping TM1/-1: "
+	userdict /ARCTrapping known not {userdict /ARCTrapping 3 put} if"
+*End
+*ARCTrapping TNone/None: "
+	userdict /ARCTrapping known not {userdict /ARCTrapping 2 put} if"
+*End
+*ARCTrapping TP1/+1: "
+	userdict /ARCTrapping known not {userdict /ARCTrapping 1 put} if"
+*End
+*ARCTrapping TP2/+2: "
+	userdict /ARCTrapping known not {userdict /ARCTrapping 0 put} if"
+*End
+*CloseUI: *ARCTrapping
+*% *****************************************************************************
+
+*CloseGroup: ImageQuality1
+
+*OpenGroup: ImageQuality2/Image Quality 2
+
+*% **** Image Type *************************************************************
+*OpenUI *ARCOType/Image Type: PickOne
+*OrderDependency: 195 AnySetup *ARCOType
+*DefaultARCOType: COTStandard
+*ARCOType COTStandard/Text: "
+	userdict /ARCOType known not {userdict /ARCOType 0 put} if
+	userdict /ARCIntent known not {userdict /ARCIntent 4 put} if"
+*End
+*ARCOType COTGraphics/Presentation: "
+	userdict /ARCOType known not {userdict /ARCOType 1 put} if"
+*End
+*ARCOType COTPhoto/Photo: "
+	userdict /ARCOType known not {userdict /ARCOType 2 put} if"
+*End
+*ARCOType COTCAD/CAD: "
+	userdict /ARCOType known not {userdict /ARCOType 3 put} if
+	userdict /ARCIntent known not {userdict /ARCIntent 4 put} if"
+*End
+*ARCOType COTScan/Scan: "
+	userdict /ARCOType known not {userdict /ARCOType 4 put} if"
+*End
+*ARCOType COTColorimetric/Colorimetric: "
+	userdict /ARCOType known not {userdict /ARCOType 6 put} if"
+*End
+*ARCOType COTCustom/Custom: "
+	userdict /ARCOType known not {userdict /ARCOType 7 put} if"
+*End
+*CloseUI: *ARCOType
+*% *****************************************************************************
+
+*% **** CMYK Simulation ********************************************************
+*OpenUI *ARCCMYKS/CMYK Simulation: Boolean
+*OrderDependency: 280 AnySetup *ARCCMYKS
+*DefaultARCCMYKS: False
+*ARCCMYKS False/Off: "
+	userdict /ARCInkSm known not {userdict /ARCInkSm 0 put} if
+
+	userdict /ARRipStyle known not {userdict /ARRipStyle 0 put} if
+	userdict /ARCPPriority known not {userdict /ARCPPriority 0 put} if
+	userdict /ARCMode known not {userdict /ARCMode 0 put} if
+	[{
+	ARRipStyle 1 eq ARCPPriority 0 ne and
+		{<</ProcessColorModel /DeviceRGB>> setpagedevice}
+		{	ARCMode 2 eq
+				{<</ProcessColorModel /DeviceGray>> setpagedevice}
+				{<</ProcessColorModel /DeviceCMYK>> setpagedevice} ifelse
+		} ifelse
+	} stopped cleartomark
+
+	userdict /ARSaveToner known not {userdict /ARSaveToner 0 put} if
+	userdict /ARSmoothing known not {userdict /ARSmoothing 0 put} if
+	[{
+	<</PostRenderingEnhance true /REValue ARSmoothing /TonerSave ARSaveToner>> setpagedevice
+	} stopped cleartomark
+
+	[{
+	ARCPPriority 2 eq
+		{<</HWResolution [1200 1200]>> setpagedevice}
+		{<</HWResolution [600 600]>> setpagedevice} ifelse
+	ARCPPriority 1 eq
+		{<</PixelDepth 4>> setpagedevice}
+		{<</PixelDepth 1>> setpagedevice} ifelse
+	} stopped cleartomark
+
+	userdict /ARCTrapping known not {userdict /ARCTrapping 2 put} if
+	[{
+	ARCTrapping 2 ne {true}{false} ifelse settrapping
+	} stopped cleartomark
+	[{
+	ARCTrapping settrappingvalue
+	} stopped cleartomark
+
+	userdict /ARCSharpness known not {userdict /ARCSharpness 0 put} if
+	[{
+	ARCSharpness setsharpness
+	} stopped cleartomark
+
+	userdict /ARFineText known not {userdict /ARFineText 0 put} if
+	ARCPPriority 0 eq {userdict /ARFineText 0 put} if
+	ARFineText 0 eq
+		{userdict /ARCScreen known not {userdict /ARCScreen 0 put} if}
+		{userdict /ARCScreen known not {userdict /ARCScreen 8 put} if} ifelse
+	[{
+	ARCScreen setscreentype
+	} stopped cleartomark
+
+	userdict /ARCIntent known not {userdict /ARCIntent 0 put} if
+	[{
+	ARCIntent setrenderingintent
+	} stopped cleartomark
+
+	userdict /ARCOverp known not {userdict /ARCOverp 1 put} if
+	[{
+	ARCOverp 1 eq {true}{false} ifelse setblackoverprint
+	} stopped cleartomark
+
+	userdict /ARCNGray known not {userdict /ARCNGray 3 put} if
+	userdict /ARCPureB known not {userdict /ARCPureB 0 put} if
+	ARCPureB ARCNGray gt {userdict /ARCPureB ARCNGray put} if
+	[{
+	[1 0 4 2] ARCNGray get setobjectneutralgray
+	} stopped cleartomark
+
+	userdict /ARCSConv known not {userdict /ARCSConv 1 put} if
+	[{
+	ARCSConv 1 eq {true}{false} ifelse setsrccolorconv
+	} stopped cleartomark
+
+	userdict /ARCOProf known not {userdict /ARCOProf 1 put} if
+	[{
+	ARCOProf 1 ge {ARCOProf 4 le {
+		[(sharp.icm)(standard.icm)(graphics.icm)(outputcustom.icm)]
+		ARCOProf 1 sub get setoutputprofile
+	} if} if
+	} stopped cleartomark
+
+	userdict /ARCRGBSc known not {userdict /ARCRGBSc 1 put} if
+	[{
+	ARCRGBSc 1 ge {ARCRGBSc 8 le {
+		[(srgb.icm)(applergb.icm)(gammab.icm)(gammaa.icm)(gammad.icm)(gammac.icm)(rgbcustom.icm)(tonersave.icm)]
+		ARCRGBSc 1 sub get setrgbsource
+	} if} if
+	} stopped cleartomark
+
+	[{
+	ARCInkSm 0 eq {false}{true} ifelse setinksimulation
+	} stopped cleartomark
+
+	userdict /ARCOType known not {userdict /ARCOType 0 put} if
+	[{
+	ARCOType setimagetype
+	} stopped cleartomark
+
+	[{
+	[1 0 3 2] ARCPureB get setobjectpureblack
+	} stopped cleartomark
+
+	[{
+	ARTextLineControl settxtlinectrl
+	} stopped cleartomark
+
+	[{
+	ARTextLineKnockout settxtlineknockctrl
+	} stopped cleartomark
+
+	[{
+	AREEnhancement 3 eq
+	{AREEnhancement setedgeenhancement}
+	{AREEnhancement setedgeenhancement AREEnhanceValue setedgeenhancementvalue} ifelse
+	} stopped cleartomark"
+*End
+*ARCCMYKS True/On: "
+	userdict /ARCInkSm known not {userdict /ARCInkSm 1 put} if
+
+	userdict /ARRipStyle known not {userdict /ARRipStyle 0 put} if
+	userdict /ARCPPriority known not {userdict /ARCPPriority 0 put} if
+	userdict /ARCMode known not {userdict /ARCMode 0 put} if
+	[{
+	ARRipStyle 1 eq ARCPPriority 0 ne and
+		{<</ProcessColorModel /DeviceRGB>> setpagedevice}
+		{	ARCMode 2 eq
+				{<</ProcessColorModel /DeviceGray>> setpagedevice}
+				{<</ProcessColorModel /DeviceCMYK>> setpagedevice} ifelse
+		} ifelse
+	} stopped cleartomark
+
+	userdict /ARSaveToner known not {userdict /ARSaveToner 0 put} if
+	userdict /ARSmoothing known not {userdict /ARSmoothing 0 put} if
+	[{
+	<</PostRenderingEnhance true /REValue ARSmoothing /TonerSave ARSaveToner>> setpagedevice
+	} stopped cleartomark
+
+	[{
+	ARCPPriority 2 eq
+		{<</HWResolution [1200 1200]>> setpagedevice}
+		{<</HWResolution [600 600]>> setpagedevice} ifelse
+	ARCPPriority 1 eq
+		{<</PixelDepth 4>> setpagedevice}
+		{<</PixelDepth 1>> setpagedevice} ifelse
+	} stopped cleartomark
+
+	userdict /ARCTrapping known not {userdict /ARCTrapping 2 put} if
+	[{
+	ARCTrapping 2 ne {true}{false} ifelse settrapping
+	} stopped cleartomark
+	[{
+	ARCTrapping settrappingvalue
+	} stopped cleartomark
+
+	userdict /ARCSharpness known not {userdict /ARCSharpness 0 put} if
+	[{
+	ARCSharpness setsharpness
+	} stopped cleartomark
+
+	userdict /ARFineText known not {userdict /ARFineText 0 put} if
+	ARCPPriority 0 eq {userdict /ARFineText 0 put} if
+	ARFineText 0 eq
+		{userdict /ARCScreen known not {userdict /ARCScreen 0 put} if}
+		{userdict /ARCScreen known not {userdict /ARCScreen 8 put} if} ifelse
+	[{
+	ARCScreen setscreentype
+	} stopped cleartomark
+
+	userdict /ARCIntent known not {userdict /ARCIntent 0 put} if
+	[{
+	ARCIntent setrenderingintent
+	} stopped cleartomark
+
+	userdict /ARCOverp known not {userdict /ARCOverp 1 put} if
+	[{
+	ARCOverp 1 eq {true}{false} ifelse setblackoverprint
+	} stopped cleartomark
+
+	userdict /ARCNGray known not {userdict /ARCNGray 3 put} if
+	userdict /ARCPureB known not {userdict /ARCPureB 0 put} if
+	ARCPureB ARCNGray gt {userdict /ARCPureB ARCNGray put} if
+	[{
+	[1 0 4 2] ARCNGray get setobjectneutralgray
+	} stopped cleartomark
+
+	userdict /ARCSConv known not {userdict /ARCSConv 1 put} if
+	[{
+	ARCSConv 1 eq {true}{false} ifelse setsrccolorconv
+	} stopped cleartomark
+
+	userdict /ARCOProf known not {userdict /ARCOProf 1 put} if
+	[{
+	ARCOProf 1 ge {ARCOProf 4 le {
+		[(sharp.icm)(standard.icm)(graphics.icm)(outputcustom.icm)]
+		ARCOProf 1 sub get setoutputprofile
+	} if} if
+	} stopped cleartomark
+
+	userdict /ARCRGBSc known not {userdict /ARCRGBSc 1 put} if
+	[{
+	ARCRGBSc 1 ge {ARCRGBSc 8 le {
+		[(srgb.icm)(applergb.icm)(gammab.icm)(gammaa.icm)(gammad.icm)(gammac.icm)(rgbcustom.icm)(tonersave.icm)]
+		ARCRGBSc 1 sub get setrgbsource
+	} if} if
+	} stopped cleartomark
+
+	[{
+	ARCInkSm 0 eq {false}{true} ifelse setinksimulation
+	} stopped cleartomark
+
+	userdict /ARCRetainCMYK known not {userdict /ARCRetainCMYK 0 put} if
+	[{
+	ARCInkSm 1 eq {
+		ARCRetainCMYK 1 eq {true} if setretaincmyk
+	} if
+	} stopped cleartomark
+
+	userdict /ARCSimProfile known not {userdict /ARCSimProfile 0 put} if
+	[{
+	ARCInkSm 1 eq {
+		[(cmykdefault.icm)(japan.icm)(swop.icm)(euro.icm)(cmykcustom.icm)]
+		ARCSimProfile get setcmyksource
+	} if
+	} stopped cleartomark
+
+	userdict /ARCOType known not {userdict /ARCOType 0 put} if
+	[{
+	ARCOType setimagetype
+	} stopped cleartomark
+
+	[{
+	[1 0 3 2] ARCPureB get setobjectpureblack
+	} stopped cleartomark
+
+	[{
+	ARTextLineControl settxtlinectrl
+	} stopped cleartomark
+
+	[{
+	ARTextLineKnockout settxtlineknockctrl
+	} stopped cleartomark
+
+	[{
+	AREEnhancement 3 eq
+	{AREEnhancement setedgeenhancement}
+	{AREEnhancement setedgeenhancement AREEnhanceValue setedgeenhancementvalue} ifelse
+	} stopped cleartomark"
+*End
+*CloseUI: *ARCCMYKS
+*% *****************************************************************************
+
+*% **** Preserve Pure CMYK Colors ********************************************************
+*OpenUI *ARCRetainCMYK/Preserve Pure CMYK Colors: Boolean
+*OrderDependency: 275 AnySetup *ARCRetainCMYK
+*DefaultARCRetainCMYK: False
+*ARCRetainCMYK False/Off: "
+	userdict /ARCRetainCMYK known not {userdict /ARCRetainCMYK 0 put} if"
+*End
+*ARCRetainCMYK True/On: "
+	userdict /ARCRetainCMYK known not {userdict /ARCRetainCMYK 1 put} if"
+*End
+*CloseUI: *ARCRetainCMYK
+*% *****************************************************************************
+
+*% **** Simulation Profile *****************************************************
+*OpenUI *ARCSimProfile/Simulation Profile: PickOne
+*OrderDependency: 275 AnySetup *ARCSimProfile
+*DefaultARCSimProfile: ISDefault
+*ARCSimProfile ISDefault/Default: "
+	userdict /ARCSimProfile known not {userdict /ARCSimProfile 0 put} if"
+*End
+*ARCSimProfile ISJColor/Japan Color: "
+	userdict /ARCSimProfile known not {userdict /ARCSimProfile 1 put} if"
+*End
+*ARCSimProfile ISSWOP/SWOP: "
+	userdict /ARCSimProfile known not {userdict /ARCSimProfile 2 put} if"
+*End
+*ARCSimProfile ISEScale/Euroscale: "
+	userdict /ARCSimProfile known not {userdict /ARCSimProfile 3 put} if"
+*End
+*ARCSimProfile ISCustom/Custom: "
+	userdict /ARCSimProfile known not {userdict /ARCSimProfile 4 put} if"
+*End
+*CloseUI: *ARCSimProfile
+*% *****************************************************************************
+
+*% **** Black Overprint ********************************************************
+*OpenUI *ARCOverp/Black Overprint: Boolean
+*OrderDependency: 240 AnySetup *ARCOverp
+*DefaultARCOverp: True
+*ARCOverp False/Off: "
+	userdict /ARCOverp known not {userdict /ARCOverp 0 put} if"
+*End
+*ARCOverp True/On: "
+	userdict /ARCOverp known not {userdict /ARCOverp 1 put} if"
+*End
+*CloseUI: *ARCOverp
+*% *****************************************************************************
+
+*% **** Source Profile *********************************************************
+*OpenUI *ARCSProfile/Source Profile: PickOne
+*OrderDependency: 270 AnySetup *ARCSProfile
+*DefaultARCSProfile: SPGamma22
+*ARCSProfile SPNone/None: "
+	userdict /ARCSConv known not {userdict /ARCSConv 0 put} if
+	userdict /ARCOProf known not {userdict /ARCOProf 0 put} if
+	userdict /ARCRGBSc known not {userdict /ARCRGBSc 0 put} if"
+*End
+*ARCSProfile SPGamma30/Gamma3.0: "
+	userdict /ARCSConv known not {userdict /ARCSConv 1 put} if
+	userdict /ARCRGBSc known not {userdict /ARCRGBSc 5 put} if"
+*End
+*ARCSProfile SPGamma26/Gamma2.6: "
+	userdict /ARCSConv known not {userdict /ARCSConv 1 put} if
+	userdict /ARCRGBSc known not {userdict /ARCRGBSc 6 put} if"
+*End
+*ARCSProfile SPGamma22/Gamma2.2: "
+	userdict /ARCSConv known not {userdict /ARCSConv 1 put} if
+	userdict /ARCRGBSc known not {userdict /ARCRGBSc 1 put} if"
+*End
+*ARCSProfile SPGamma20/Gamma2.0: "
+	userdict /ARCSConv known not {userdict /ARCSConv 1 put} if
+	userdict /ARCRGBSc known not {userdict /ARCRGBSc 3 put} if"
+*End
+*ARCSProfile SPGamma18/Gamma1.8: "
+	userdict /ARCSConv known not {userdict /ARCSConv 1 put} if
+	userdict /ARCRGBSc known not {userdict /ARCRGBSc 2 put} if"
+*End
+*ARCSProfile SPGamma16/Gamma1.6: "
+	userdict /ARCSConv known not {userdict /ARCSConv 1 put} if
+	userdict /ARCRGBSc known not {userdict /ARCRGBSc 4 put} if"
+*End
+*ARCSProfile SPCustom/Custom: "
+	userdict /ARCSConv known not {userdict /ARCSConv 1 put} if
+	userdict /ARCRGBSc known not {userdict /ARCRGBSc 7 put} if"
+*End
+*CloseUI: *ARCSProfile
+*% *****************************************************************************
+
+*% **** Rendering Intent *******************************************************
+*OpenUI *ARCIntent/Rendering Intent: PickOne
+*OrderDependency: 210 AnySetup *ARCIntent
+*DefaultARCIntent: IPerceptual
+*ARCIntent IPerceptual/Perceptual Matching: "
+	userdict /ARCIntent known not {userdict /ARCIntent 0 put} if"
+*End
+*ARCIntent IRelative/Relative Colorimetric: "
+	userdict /ARCIntent known not {userdict /ARCIntent 1 put} if"
+*End
+*ARCIntent ISaturation/Saturation Matching: "
+	userdict /ARCIntent known not {userdict /ARCIntent 2 put} if"
+*End
+*ARCIntent IAbsolute/Absolute Colorimetric: "
+	userdict /ARCIntent known not {userdict /ARCIntent 3 put} if"
+*End
+*CloseUI: *ARCIntent
+*% *****************************************************************************
+
+*% **** Output Profile *********************************************************
+*OpenUI *ARCOProfile/Output Profile: PickOne
+*OrderDependency: 275 AnySetup *ARCOProfile
+*DefaultARCOProfile: OPDefault
+*ARCOProfile OPDefault/Default: "
+	userdict /ARCOProf known not {userdict /ARCOProf 1 put} if"
+*End
+*ARCOProfile OPPhoto/Photo: "
+	userdict /ARCOProf known not {userdict /ARCOProf 2 put} if"
+*End
+*ARCOProfile OPGraphics/Graphics: "
+	userdict /ARCOProf known not {userdict /ARCOProf 3 put} if"
+*End
+*ARCOProfile OPCustom/Custom: "
+	userdict /ARCOProf known not {userdict /ARCOProf 4 put} if"
+*End
+*CloseUI: *ARCOProfile
+*% *****************************************************************************
+
+*CloseGroup: ImageQuality2
+
+*OpenGroup: TrimmingSettings/Trimming
+
+*% **** Trimming ***************************************************************
+*OpenUI *ARTrimming/Width: PickOne
+*OrderDependency: 120 AnySetup *ARTrimming
+*DefaultARTrimming: ARTMNone
+*ARTrimming ARTMNone/None: "<</Trimming 0>> setpagedevice"
+*ARTrimming Trimming2/2 mm. (0.08 in.):		"<</Trimming 1 /TrimmingWidth 20>> setpagedevice"
+*ARTrimming Trimming3/3 mm. (0.12 in.):		"<</Trimming 1 /TrimmingWidth 30>> setpagedevice"
+*ARTrimming Trimming4/4 mm. (0.16 in.):		"<</Trimming 1 /TrimmingWidth 40>> setpagedevice"
+*ARTrimming Trimming5/5 mm. (0.20 in.):		"<</Trimming 1 /TrimmingWidth 50>> setpagedevice"
+*ARTrimming Trimming6/6 mm. (0.24 in.):		"<</Trimming 1 /TrimmingWidth 60>> setpagedevice"
+*ARTrimming Trimming7/7 mm. (0.28 in.):		"<</Trimming 1 /TrimmingWidth 70>> setpagedevice"
+*ARTrimming Trimming8/8 mm. (0.32 in.):		"<</Trimming 1 /TrimmingWidth 80>> setpagedevice"
+*ARTrimming Trimming9/9 mm. (0.36 in.):		"<</Trimming 1 /TrimmingWidth 90>> setpagedevice"
+*ARTrimming Trimming10/10 mm. (0.40 in.):	"<</Trimming 1 /TrimmingWidth 100>> setpagedevice"
+*ARTrimming Trimming11/11 mm. (0.44 in.):	"<</Trimming 1 /TrimmingWidth 110>> setpagedevice"
+*ARTrimming Trimming12/12 mm. (0.48 in.):	"<</Trimming 1 /TrimmingWidth 120>> setpagedevice"
+*ARTrimming Trimming13/13 mm. (0.52 in.):	"<</Trimming 1 /TrimmingWidth 130>> setpagedevice"
+*ARTrimming Trimming14/14 mm. (0.56 in.):	"<</Trimming 1 /TrimmingWidth 140>> setpagedevice"
+*ARTrimming Trimming15/15 mm. (0.60 in.):	"<</Trimming 1 /TrimmingWidth 150>> setpagedevice"
+*ARTrimming Trimming16/16 mm. (0.64 in.):	"<</Trimming 1 /TrimmingWidth 160>> setpagedevice"
+*ARTrimming Trimming17/17 mm. (0.68 in.):	"<</Trimming 1 /TrimmingWidth 170>> setpagedevice"
+*ARTrimming Trimming18/18 mm. (0.72 in.):	"<</Trimming 1 /TrimmingWidth 180>> setpagedevice"
+*ARTrimming Trimming19/19 mm. (0.76 in.):	"<</Trimming 1 /TrimmingWidth 190>> setpagedevice"
+*ARTrimming Trimming20/20 mm. (0.80 in.):	"<</Trimming 1 /TrimmingWidth 200>> setpagedevice"
+*CloseUI: *ARTrimming
+*% *****************************************************************************
+
+*CloseGroup: TrimmingSettings
+
+*OpenGroup: DocumentControl/Document Control
+
+*% **** Document Control *******************************************************
+*OpenUI *ARDocControl/Document Control: Boolean
+*OrderDependency: 300 AnySetup *ARDocControl
+*DefaultARDocControl: False
+*ARDocControl False/Off: "<</DocumentControl 0>> setpagedevice"
+*ARDocControl True/On: "<</DocumentControl 1>> setpagedevice"
+*CloseUI: *ARDocControl
+*% *****************************************************************************
+
+*% **** Document Control Print Color *******************************************
+*OpenUI *ARDocColor/Print Color: PickOne
+*OrderDependency: 310 AnySetup *ARDocColor
+*DefaultARDocColor: DCBlack
+*ARDocColor DCBlack/Black:	"<</PatternColor (Black)>> setpagedevice"
+*ARDocColor DCCyan/Cyan: "
+	userdict /ARCMode known
+	{ARCMode 1 eq
+		{<</PatternColor (Cyan)>> setpagedevice}
+		{<</PatternColor (Black)>> setpagedevice} ifelse}
+	{<</PatternColor (Black)>> setpagedevice} ifelse"
+*End
+*%*ARDocColor DCMagenta/Magenta: "
+*%	userdict /ARCMode known
+*%	{ARCMode 1 eq
+*%		{<</PatternColor (Magenta)>> setpagedevice}
+*%		{<</PatternColor (Black)>> setpagedevice} ifelse}
+*%	{<</PatternColor (Black)>> setpagedevice} ifelse"
+*%*End
+*ARDocColor DCYellow/Yellow: "
+	userdict /ARCMode known
+	{ARCMode 1 eq
+		{<</PatternColor (Yellow)>> setpagedevice}
+		{<</PatternColor (Black)>> setpagedevice} ifelse}
+	{<</PatternColor (Black)>> setpagedevice} ifelse"
+*End
+*CloseUI: *ARDocColor
+*% *****************************************************************************
+
+*CloseGroup: DocumentControl
+
+*% **** Fold *******************************************************************
+*OpenGroup: FoldingSettings/Folding
+*OpenUI *ARFold/Fold: PickOne
+*OrderDependency: 102 AnySetup *ARFold
+*DefaultARFold: FoldNone
+*ARFold FoldNone/None: "<</BundleOpenSide (off)>> setpagedevice"
+*ARFold FoldHalf/Half Fold:		"<</Fold [1 [ARPrintSide]] /BundleOpenSide (off)>> setpagedevice"
+*ARFold FoldC/C-Fold:			"<</Fold [2 [ARPrintSide] [ARFOrientation]] /BundleOpenSide (off)>> setpagedevice"
+*ARFold FoldAccordion/Accordion Fold:	"<</Fold [3 [ARFOrientation]] /BundleOpenSide (off)>> setpagedevice"
+*ARFold FoldDouble/Double Fold:		"<</Fold [4 [ARPrintSide] [ARFOrientation]] /BundleOpenSide (off)>> setpagedevice"
+*ARFold FoldSaddleSingle/Saddle Fold (Single Sheet):		"
+	ARPrintSide 1 eq
+	{<</BundleMode true /BundleNum 0 /BundlePrintSide (outside) /BundleOpenSide (off)>> setpagedevice}
+	{<</BundleMode true /BundleNum 0 /BundlePrintSide (inside) /BundleOpenSide (off)>> setpagedevice} ifelse"
+*End
+*ARFold FoldSaddleMultiple/Saddle Fold (Multiple Sheets):		"
+	ARPrintSide 1 eq
+	{<</BundleMode true /BundleNum 5 /BundlePrintSide (outside) /BundleOpenSide (off)>> setpagedevice}
+	{<</BundleMode true /BundleNum 5 /BundlePrintSide (inside) /BundleOpenSide (off)>> setpagedevice} ifelse"
+*End
+*ARFold FoldCSingle/C-Fold (Single Sheet):			"
+	ARPrintSide 1 eq
+	{	ARFOrientation 1 eq
+			{<</BundleMode true /BundleNum 0 /BundlePrintSide (outside) /BundleOpenSide (left)>> setpagedevice}
+			{<</BundleMode true /BundleNum 0 /BundlePrintSide (outside) /BundleOpenSide (right)>> setpagedevice} ifelse
+	}
+	{	ARFOrientation 1 eq
+			{<</BundleMode true /BundleNum 0 /BundlePrintSide (inside) /BundleOpenSide (left)>> setpagedevice}
+			{<</BundleMode true /BundleNum 0 /BundlePrintSide (inside) /BundleOpenSide (right)>> setpagedevice} ifelse
+	} ifelse"
+*End
+*ARFold FoldCMultiple/C-Fold (Multiple Sheets):		"
+	ARPrintSide 1 eq
+	{	ARFOrientation 1 eq
+			{<</BundleMode true /BundleNum 5 /BundlePrintSide (outside) /BundleOpenSide (left)>> setpagedevice}
+			{<</BundleMode true /BundleNum 5 /BundlePrintSide (outside) /BundleOpenSide (right)>> setpagedevice} ifelse
+	}
+	{	ARFOrientation 1 eq
+			{<</BundleMode true /BundleNum 5 /BundlePrintSide (inside) /BundleOpenSide (left)>> setpagedevice}
+			{<</BundleMode true /BundleNum 5 /BundlePrintSide (inside) /BundleOpenSide (right)>> setpagedevice} ifelse
+	} ifelse"
+*End
+*CloseUI: *ARFold
+*% *****************************************************************************
+
+*% **** Print Side *************************************************************
+*OpenUI *ARPrintSide/Print Side: PickOne
+*OrderDependency: 101 AnySetup *ARPrintSide
+*DefaultARPrintSide: FoldInside
+*ARPrintSide FoldInside/Inside: "userdict /ARPrintSide 0 put"
+*ARPrintSide FoldOutside/Outside: "userdict /ARPrintSide 1 put"
+*CloseUI: *ARPrintSide
+*% *****************************************************************************
+
+*% **** Fold Orientation *******************************************************
+*OpenUI *ARFOrientation/Fold Orientation: PickOne
+*OrderDependency: 101 AnySetup *ARFOrientation
+*DefaultARFOrientation: FoldLeft
+*ARFOrientation FoldLeft/Open Left:	"userdict /ARFOrientation 1 put"
+*ARFOrientation FoldRight/Open Right:	"userdict /ARFOrientation 0 put"
+*CloseUI: *ARFOrientation
+*% *****************************************************************************
+
+*CloseGroup: FoldingSettings
+
+*OpenGroup: FoldingSettings2/Folding (Z-Fold)
+
+*% **** Folding A3 *************************************************************
+*OpenUI *FoldingA3/Z-Fold (A3): Boolean
+*OrderDependency: 100 AnySetup *FoldingA3
+*DefaultFoldingA3: False
+*FoldingA3 False/Off:	"/ARIndex 0 def"
+*FoldingA3 True/On:	"userdict /ARFoldingA3 1 put /ARIndex 1 def"
+*CloseUI: *FoldingA3
+*% *****************************************************************************
+
+*% **** Folding B4 *************************************************************
+*OpenUI *FoldingB4/Z-Fold (B4): Boolean
+*OrderDependency: 102 AnySetup *FoldingB4
+*DefaultFoldingB4: False
+*FoldingB4 False/Off:	""
+*FoldingB4 True/On:	"userdict /ARFoldingB4 1 put /ARIndex ARIndex 1 add def"
+*CloseUI: *FoldingB4
+*% *****************************************************************************
+
+*% **** Folding A4R ************************************************************
+*OpenUI *FoldingA4R/Z-Fold (A4R): Boolean
+*OrderDependency: 104 AnySetup *FoldingA4R
+*DefaultFoldingA4R: False
+*FoldingA4R False/Off:	""
+*FoldingA4R True/On:	"userdict /ARFoldingA4R 1 put /ARIndex ARIndex 1 add def"
+*CloseUI: *FoldingA4R
+*% *****************************************************************************
+
+*% **** Folding 16K **********************************************************cmd
+*OpenUI *Folding16K/Z-Fold (16K): Boolean
+*OrderDependency: 107 AnySetup *Folding16K
+*DefaultFolding16K: False
+*Folding16K False/Off:	""
+*Folding16K True/On:	""
+*CloseUI: *Folding16K
+*% *****************************************************************************
+
+*% **** Folding Ledger *********************************************************
+*OpenUI *FoldingLedger/Z-Fold (Ledger): Boolean
+*OrderDependency: 108 AnySetup *FoldingLedger
+*DefaultFoldingLedger: False
+*FoldingLedger False/Off:	""
+*FoldingLedger True/On:		"userdict /ARFoldingLedger 1 put /ARIndex ARIndex 1 add def"
+*CloseUI: *FoldingLedger
+*% *****************************************************************************
+
+*% **** Folding Legal **********************************************************
+*OpenUI *FoldingLegal/Z-Fold (Legal): Boolean
+*OrderDependency: 110 AnySetup *FoldingLegal
+*DefaultFoldingLegal: False
+*FoldingLegal False/Off:	""
+*FoldingLegal True/On:		"userdict /ARFoldingLegal 1 put /ARIndex ARIndex 1 add def"
+*CloseUI: *FoldingLegal
+*% *****************************************************************************
+
+*% **** Folding LetterR ********************************************************
+*OpenUI *FoldingLetterR/Z-Fold (LetterR): Boolean
+*OrderDependency: 112 AnySetup *FoldingLetterR
+*DefaultFoldingLetterR: False
+*FoldingLetterR False/Off: "
+  ARIndex 0 ne {
+    /tmp ARIndex 1 add array def
+    tmp 0 0 put /ARIndex 1 def
+    userdict /ARFoldingA3 known {tmp ARIndex [842 1191] put /ARIndex ARIndex 1 add def} if
+    userdict /ARFoldingB4 known {tmp ARIndex [729 1032] put /ARIndex ARIndex 1 add def} if
+    userdict /ARFoldingA4R known {tmp ARIndex [595 842] put /ARIndex ARIndex 1 add def} if
+    userdict /ARFoldingLedger known {tmp ARIndex [792 1224] put /ARIndex ARIndex 1 add def} if
+    userdict /ARFoldingLegal known {tmp ARIndex [612 1008] put /ARIndex ARIndex 1 add def} if
+    <</Fold tmp>> setpagedevice
+  } if"
+*End
+*FoldingLetterR True/On: "
+  /ARIndex ARIndex 1 add def
+  ARIndex 0 ne {
+    /tmp ARIndex 1 add array def
+    tmp 0 0 put /ARIndex 1 def
+    userdict /ARFoldingA3 known {tmp ARIndex [842 1191] put /ARIndex ARIndex 1 add def} if
+    userdict /ARFoldingB4 known {tmp ARIndex [729 1032] put /ARIndex ARIndex 1 add def} if
+    userdict /ARFoldingA4R known {tmp ARIndex [595 842] put /ARIndex ARIndex 1 add def} if
+    userdict /ARFoldingLedger known {tmp ARIndex [792 1224] put /ARIndex ARIndex 1 add def} if
+    userdict /ARFoldingLegal known {tmp ARIndex [612 1008] put /ARIndex ARIndex 1 add def} if
+    tmp ARIndex [612 792] put
+    <</Fold tmp>> setpagedevice
+  } if"
+*End
+*CloseUI: *FoldingLetterR
+*% *****************************************************************************
+*CloseGroup: FoldingSettings2
+
+*DefaultFont: Courier
+*Font AlbertusMT: Standard "(002.003)" Standard ROM
+*Font AlbertusMT-Italic: Standard "(002.003)" Standard ROM
+*Font AlbertusMT-Light: Standard "(002.003)" Standard ROM
+*Font AntiqueOlive-Bold: Standard "(002.003)" Standard ROM
+*Font AntiqueOlive-Compact: Standard "(002.003)" Standard ROM
+*Font AntiqueOlive-Italic: Standard "(002.003)" Standard ROM
+*Font AntiqueOlive-Roman: Standard "(002.003)" Standard ROM
+*Font Apple-Chancery: Standard "(002.003)" Standard ROM
+*Font Arial-BoldItalicMT: Standard "(000.000)" Standard Disk
+*Font Arial-BoldMT: Standard "(000.000)" Standard Disk
+*Font Arial-ItalicMT: Standard "(000.000)" Standard Disk
+*Font ArialMT: Standard "(000.000)" Standard Disk
+*Font AvantGarde-Book: Standard "(002.003)" Standard ROM
+*Font AvantGarde-BookOblique: Standard "(002.003)" Standard ROM
+*Font AvantGarde-Demi: Standard "(002.003)" Standard ROM
+*Font AvantGarde-DemiOblique: Standard "(002.003)" Standard ROM
+*Font Bodoni: Standard "(002.003)" Standard ROM
+*Font Bodoni-Bold: Standard "(002.003)" Standard ROM
+*Font Bodoni-BoldItalic: Standard "(002.003)" Standard ROM
+*Font Bodoni-Italic: Standard "(002.003)" Standard ROM
+*Font Bodoni-Poster: Standard "(002.003)" Standard ROM
+*Font Bodoni-PosterCompressed: Standard "(002.003)" Standard ROM
+*Font Bookman-Demi: Standard "(002.003)" Standard ROM
+*Font Bookman-DemiItalic: Standard "(002.003)" Standard ROM
+*Font Bookman-Light: Standard "(002.003)" Standard ROM
+*Font Bookman-LightItalic: Standard "(002.003)" Standard ROM
+*Font Carta: Special "(002.003)" Standard ROM
+*Font Chicago: Standard "(002.003)" Standard ROM
+*Font Clarendon: Standard "(002.003)" Standard ROM
+*Font Clarendon-Bold: Standard "(002.003)" Standard ROM
+*Font Clarendon-Light: Standard "(002.003)" Standard ROM
+*Font CooperBlack: Standard "(002.003)" Standard ROM
+*Font CooperBlack-Italic: Standard "(002.003)" Standard ROM
+*Font Copperplate-ThirtyThreeBC: Standard "(002.003)" Standard ROM
+*Font Copperplate-ThirtyTwoBC: Standard "(002.003)" Standard ROM
+*Font Coronet-Regular: Standard "(002.003)" Standard ROM
+*Font Courier: Standard "(002.003)" Standard ROM
+*Font Courier-Bold: Standard "(002.003)" Standard ROM
+*Font Courier-BoldOblique: Standard "(002.003)" Standard ROM
+*Font Courier-Oblique: Standard "(002.003)" Standard ROM
+*Font Eurostile: Standard "(002.003)" Standard ROM
+*Font Eurostile-Bold: Standard "(002.003)" Standard ROM
+*Font Eurostile-BoldExtendedTwo: Standard "(002.003)" Standard ROM
+*Font Eurostile-ExtendedTwo: Standard "(002.003)" Standard ROM
+*Font Geneva: Standard "(002.003)" Standard ROM
+*Font GillSans: Standard "(002.003)" Standard ROM
+*Font GillSans-Bold: Standard "(002.003)" Standard ROM
+*Font GillSans-BoldCondensed: Standard "(002.003)" Standard ROM
+*Font GillSans-BoldItalic: Standard "(002.003)" Standard ROM
+*Font GillSans-Condensed: Standard "(002.003)" Standard ROM
+*Font GillSans-ExtraBold: Standard "(002.003)" Standard ROM
+*Font GillSans-Italic: Standard "(002.003)" Standard ROM
+*Font GillSans-Light: Standard "(002.003)" Standard ROM
+*Font GillSans-LightItalic: Standard "(002.003)" Standard ROM
+*Font Goudy: Standard "(002.003)" Standard ROM
+*Font Goudy-Bold: Standard "(002.003)" Standard ROM
+*Font Goudy-BoldItalic: Standard "(002.003)" Standard ROM
+*Font Goudy-ExtraBold: Standard "(002.003)" Standard ROM
+*Font Goudy-Italic: Standard "(002.003)" Standard ROM
+*Font Helvetica: Standard "(002.003)" Standard ROM
+*Font Helvetica-Bold: Standard "(002.003)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(002.003)" Standard ROM
+*Font Helvetica-Condensed: Standard "(002.003)" Standard ROM
+*Font Helvetica-Condensed-Bold: Standard "(002.003)" Standard ROM
+*Font Helvetica-Condensed-BoldObl: Standard "(002.003)" Standard ROM
+*Font Helvetica-Condensed-Oblique: Standard "(002.003)" Standard ROM
+*Font Helvetica-Narrow: Standard "(002.003)" Standard ROM
+*Font Helvetica-Narrow-Bold: Standard "(002.003)" Standard ROM
+*Font Helvetica-Narrow-BoldOblique: Standard "(002.003)" Standard ROM
+*Font Helvetica-Narrow-Oblique: Standard "(002.003)" Standard ROM
+*Font Helvetica-Oblique: Standard "(002.003)" Standard ROM
+*Font HoeflerText-Black: Standard "(002.003)" Standard ROM
+*Font HoeflerText-BlackItalic: Standard "(002.003)" Standard ROM
+*Font HoeflerText-Italic: Standard "(002.003)" Standard ROM
+*Font HoeflerText-Ornaments: Special "(002.003)" Standard ROM
+*Font HoeflerText-Regular: Standard "(002.003)" Standard ROM
+*Font JoannaMT: Standard "(002.003)" Standard ROM
+*Font JoannaMT-Bold: Standard "(002.003)" Standard ROM
+*Font JoannaMT-BoldItalic: Standard "(002.003)" Standard ROM
+*Font JoannaMT-Italic: Standard "(002.003)" Standard ROM
+*Font LetterGothic: Standard "(002.003)" Standard ROM
+*Font LetterGothic-Bold: Standard "(002.003)" Standard ROM
+*Font LetterGothic-BoldSlanted: Standard "(002.003)" Standard ROM
+*Font LetterGothic-Slanted: Standard "(002.003)" Standard ROM
+*Font LubalinGraph-Book: Standard "(002.003)" Standard ROM
+*Font LubalinGraph-BookOblique: Standard "(002.003)" Standard ROM
+*Font LubalinGraph-Demi: Standard "(002.003)" Standard ROM
+*Font LubalinGraph-DemiOblique: Standard "(002.003)" Standard ROM
+*Font Marigold: Standard "(002.003)" Standard ROM
+*Font Monaco: Standard "(002.003)" Standard ROM
+*Font MonaLisa-Recut: Standard "(002.003)" Standard ROM
+*Font NewCenturySchlbk-Bold: Standard "(002.003)" Standard ROM
+*Font NewCenturySchlbk-BoldItalic: Standard "(002.003)" Standard ROM
+*Font NewCenturySchlbk-Italic: Standard "(002.003)" Standard ROM
+*Font NewCenturySchlbk-Roman: Standard "(002.003)" Standard ROM
+*Font NewYork: Standard "(002.003)" Standard ROM
+*Font Optima: Standard "(002.003)" Standard ROM
+*Font Optima-Bold: Standard "(002.003)" Standard ROM
+*Font Optima-BoldItalic: Standard "(002.003)" Standard ROM
+*Font Optima-Italic: Standard "(002.003)" Standard ROM
+*Font Oxford: Standard "(002.003)" Standard ROM
+*Font Palatino-Bold: Standard "(002.003)" Standard ROM
+*Font Palatino-BoldItalic: Standard "(002.003)" Standard ROM
+*Font Palatino-Italic: Standard "(002.003)" Standard ROM
+*Font Palatino-Roman: Standard "(002.003)" Standard ROM
+*Font StempelGaramond-Bold: Standard "(002.003)" Standard ROM
+*Font StempelGaramond-BoldItalic: Standard "(002.003)" Standard ROM
+*Font StempelGaramond-Italic: Standard "(002.003)" Standard ROM
+*Font StempelGaramond-Roman: Standard "(002.003)" Standard ROM
+*Font Symbol: Special "(002.003)" Standard ROM
+*Font Tekton: Standard "(002.003)" Standard ROM
+*Font Times-Bold: Standard "(002.003)" Standard ROM
+*Font Times-BoldItalic: Standard "(002.003)" Standard ROM
+*Font Times-Italic: Standard "(002.003)" Standard ROM
+*Font Times-Roman: Standard "(002.003)" Standard ROM
+*Font TimesNewRomanPS-BoldItalicMT: Standard "(000.000)" Standard Disk
+*Font TimesNewRomanPS-BoldMT: Standard "(000.000)" Standard Disk
+*Font TimesNewRomanPS-ItalicMT: Standard "(000.000)" Standard Disk
+*Font TimesNewRomanPSMT: Standard "(000.000)" Standard Disk
+*Font Univers: Standard "(002.003)" Standard ROM
+*Font Univers-Bold: Standard "(002.003)" Standard ROM
+*Font Univers-BoldExt: Standard "(002.003)" Standard ROM
+*Font Univers-BoldExtObl: Standard "(002.003)" Standard ROM
+*Font Univers-BoldOblique: Standard "(002.003)" Standard ROM
+*Font Univers-Condensed: Standard "(002.003)" Standard ROM
+*Font Univers-CondensedBold: Standard "(002.003)" Standard ROM
+*Font Univers-CondensedBoldOblique: Standard "(002.003)" Standard ROM
+*Font Univers-CondensedOblique: Standard "(002.003)" Standard ROM
+*Font Univers-Extended: Standard "(002.003)" Standard ROM
+*Font Univers-ExtendedObl: Standard "(002.003)" Standard ROM
+*Font Univers-Light: Standard "(002.003)" Standard ROM
+*Font Univers-LightOblique: Standard "(002.003)" Standard ROM
+*Font Univers-Oblique: Standard "(002.003)" Standard ROM
+*Font Wingdings-Regular: Special "(000.000)" Standard Disk
+*Font ZapfChancery-MediumItalic: Standard "(002.003)" Standard ROM
+*Font ZapfDingbats: Special "(002.003)" Standard ROM
+
+*% End of Sharp-BP-80C70-ps.ppd.

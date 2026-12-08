@@ -4,6 +4,13 @@
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
   services.flatpak.enable = true;
 
+  services.printing = {
+    enable = true;
+    drivers = [
+      (pkgs.writeTextDir "share/cups/model/sharp-bp-80C70.ppd" (builtins.readFile ./80C70.ppd))
+    ];
+  };
+
   networking.firewall = {
     allowedUDPPorts = [ 50110 ];
     allowedUDPPortRanges = [
