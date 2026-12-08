@@ -10,7 +10,6 @@
 
     disko.url = "github:nix-community/disko";
     agenix.url = "github:ryantm/agenix";
-    tangled.url = "git+https://tangled.org/tangled.org/core";
     nixos-mailserver.url = "git+https://gitlab.com/simple-nixos-mailserver/nixos-mailserver.git?ref=main";
     impermanence.url = "github:nix-community/impermanence";
 
