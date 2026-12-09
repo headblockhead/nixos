@@ -497,9 +497,14 @@
                 hw-address = "0c:fe:45:1d:e6:66";
                 ip-address = "172.27.20.14";
               }
+              #{
+              #hostname = "officepi";
+              #hw-address = "00:0b:81:87:e5:5f";
+              #ip-address = "172.27.20.15";
+              #}
               {
                 hostname = "officepi";
-                hw-address = "00:0b:81:87:e5:5f";
+                hw-address = "b8:27:eb:e4:f6:90";
                 ip-address = "172.27.20.15";
               }
               {
