@@ -212,7 +212,7 @@
           allowedTCPPorts = [
             26 # SSH
 
-            6666 # MPD
+            6600 # mpd
             5354 # zeroconf, TODO: NEEDED?
           ];
           allowedUDPPorts = [
@@ -637,6 +637,11 @@
     enable = true;
 
     settings = {
+      http = {
+        enabled = true;
+        bind_to_address = "0.0.0.0";
+        port = 1780;
+      };
       tcp-streaming = {
         enabled = true;
         bind_to_address = "0.0.0.0";
