@@ -1,5 +1,4 @@
 {
-  lib,
   pkgs,
   inputs,
   config,
@@ -213,7 +212,6 @@
             26 # SSH
 
             6600 # mpd
-            5354 # zeroconf, TODO: NEEDED?
           ];
           allowedUDPPorts = [
             5353 # mDNS
@@ -240,6 +238,7 @@
             5060 # asterisk
             8072 # avaya-setup
 
+            6600 # mpd
             1704 # snapserver streaming
             1705 # snapserver control
           ];
@@ -660,8 +659,7 @@
         send_to_muted = true;
 
         source = [
-          "pipe:///run/snapserver/mpd?name=MPD"
-          "process://${lib.getExe pkgs.librespot}?name=Spotify&params=--zeroconf-port=5354%20--backend=pipe%20--bitrate=320%20--format=S32%20--volume-ctrl=fixed%20--initial-volume=100%20--name=Snapcast%20--group"
+          "pipe:///run/snapserver/mpd?name=mpd"
         ];
       };
     };
