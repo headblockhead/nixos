@@ -206,6 +206,13 @@
           allowedTCPPorts = [
             26 # SSH
           ];
+          allowedUDPPorts = [
+            # NOTE: This would not normally be considered secure,
+            # however, this device is behind another network's NAT.
+            # The mDNS port is allowed here so that devices on the other network
+            # can discover this machine's services.
+            5353 # mDNS
+          ];
         };
         wg = {
           allowedTCPPorts = [ ];
@@ -603,6 +610,9 @@
     nssmdns6 = true;
     settings = {
       server.allow-interfaces = [
+        # Insecure, see NOTE in firewall config above.
+        "ethernet5"
+
         "brlan"
         "briot"
         "brsrv"
@@ -610,4 +620,5 @@
       reflector.enable-reflector = true;
     };
   };
+
 }
