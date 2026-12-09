@@ -1,4 +1,4 @@
-{ pkgs, config, ... }:
+{ pkgs, ... }:
 {
   # For OBS virtual camera.
   #boot.extraModulePackages = with config.boot.kernelPackages; [
@@ -6,6 +6,7 @@
   #];
   environment.systemPackages = with pkgs; [
     # Audio
+    euphonica
     spotify
     audacity
     easyeffects
