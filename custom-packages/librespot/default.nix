@@ -23,16 +23,16 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "librespot";
-  version = "c8c1c8904a5ada940d17e0919a2db60b816654f3";
+  version = "15e02e86c72d96dd39d548e3749f00abe39ffdde";
 
   src = fetchFromGitHub {
     owner = "librespot-org";
     repo = "librespot";
     rev = "${version}";
-    hash = "sha256-ft6lZGAl105C+4j9O8erGilTMDsmACJuWfKNuTp3sgY=";
+    hash = "sha256-sNWmPvr33HXeo1hMFGfcaAy8OSmiCVBGXwMygUoa0bM=";
   };
 
-  cargoHash = "sha256-Kf3w6tD/MQaXXegtiCkFbUcYwr4OMw6ipLxNLxJ2NTQ=";
+  cargoHash = "sha256-d9MuDt8XBaW6DT69ehd/wP7b/K+qf6xycNTbUVJ0HEM=";
 
   nativeBuildInputs = [
     pkg-config

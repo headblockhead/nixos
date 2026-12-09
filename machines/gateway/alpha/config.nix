@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   inputs,
   config,
@@ -203,14 +204,18 @@
       trustedInterfaces = [ "brlan" ]; # Allow all input from LAN.
       interfaces = {
         ethernet5 = {
+          # NOTE: Opening some of these ports would not normally be considered secure,
+          # however, this device is behind another network's NAT.
+          # Those ports are allowed here so that devices on the other network
+          # can use this machine's services.
+
           allowedTCPPorts = [
             26 # SSH
+
+            6666 # MPD
+            5354 # zeroconf, TODO: NEEDED?
           ];
           allowedUDPPorts = [
-            # NOTE: This would not normally be considered secure,
-            # however, this device is behind another network's NAT.
-            # The mDNS port is allowed here so that devices on the other network
-            # can discover this machine's services.
             5353 # mDNS
           ];
         };
@@ -234,6 +239,9 @@
             53 # DNS
             5060 # asterisk
             8072 # avaya-setup
+
+            1704 # snapserver streaming
+            1705 # snapserver control
           ];
           allowedUDPPorts = [
             53 # DNS
@@ -497,14 +505,9 @@
                 hw-address = "0c:fe:45:1d:e6:66";
                 ip-address = "172.27.20.14";
               }
-              #{
-              #hostname = "officepi";
-              #hw-address = "00:0b:81:87:e5:5f";
-              #ip-address = "172.27.20.15";
-              #}
               {
                 hostname = "officepi";
-                hw-address = "b8:27:eb:e4:f6:90";
+                hw-address = "00:0b:81:87:e5:5f";
                 ip-address = "172.27.20.15";
               }
               {
@@ -623,6 +626,59 @@
         "brsrv"
       ];
       reflector.enable-reflector = true;
+      publish = {
+        disable-publishing = false;
+        disable-user-service-publishing = false;
+      };
+    };
+  };
+
+  services.snapserver = {
+    enable = true;
+
+    settings = {
+      tcp-streaming = {
+        enabled = true;
+        bind_to_address = "0.0.0.0";
+        port = 1704;
+      };
+      tcp-control = {
+        enabled = true;
+        bind_to_address = "0.0.0.0";
+        port = 1705;
+      };
+      stream = {
+        buffer = 800; # ms of buffering on clients before playback
+        stream_buffer = 200; # ms of buffering for reading from streams
+        codec = "pcm";
+        sampleformat = "44100:32:2";
+        send_to_muted = true;
+
+        source = [
+          "pipe:///run/snapserver/mpd?name=MPD"
+          "process://${lib.getExe pkgs.librespot}?name=Spotify&params=--zeroconf-port=5354%20--backend=pipe%20--bitrate=320%20--format=S32%20--volume-ctrl=fixed%20--initial-volume=100%20--name=Snapcast%20--group"
+        ];
+      };
+    };
+  };
+
+  services.mpd = {
+    enable = true;
+    dataDir = "/var/lib/mpd";
+
+    settings = {
+      bind_to_address = "any";
+      port = 6600;
+
+      audio_output = [
+        {
+          type = "fifo";
+          name = "Snapcast";
+          path = "/run/snapserver/mpd";
+          format = "44100:32:2";
+          mixer_type = "software";
+        }
+      ];
     };
   };
 
