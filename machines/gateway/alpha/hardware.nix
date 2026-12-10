@@ -10,7 +10,7 @@
   swapDevices = [
     {
       device = "/var/lib/swap";
-      size = 8 * 1024;
+      size = 2 * 1024;
       options = [ "discard" ];
     }
   ];
