@@ -34,6 +34,7 @@ inputs.nixpkgs.lib.nixosSystem {
     programs.fzf
     programs.zsh
     services.haproxy
+    services.journald
     services.keepalived
     services.openssh
     users.users

@@ -47,6 +47,7 @@ inputs.nixpkgs.lib.nixosSystem {
     programs.fzf
     programs.zsh
     services.grafana
+    services.journald
     services.openssh
     services.prometheus.prometheus
     services.prometheus.exporters.node

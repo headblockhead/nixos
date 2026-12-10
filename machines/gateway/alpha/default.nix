@@ -41,6 +41,7 @@ inputs.nixpkgs.lib.nixosSystem {
     nix.settings
     programs.fzf
     programs.zsh
+    services.journald
     services.openssh
     users.users
   ];
