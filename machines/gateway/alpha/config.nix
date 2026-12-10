@@ -634,6 +634,7 @@
 
   services.snapserver = {
     enable = true;
+    openFirewall = false;
 
     settings = {
       http = {
@@ -652,22 +653,27 @@
         port = 1705;
       };
       stream = {
-        buffer = 800; # ms of buffering on clients before playback
-        stream_buffer = 200; # ms of buffering for reading from streams
-        codec = "pcm";
+        buffer = 300; # ms of buffering on clients before playback
+        stream_buffer = 10; # ms of buffering for reading from streams
+        codec = "flac";
         sampleformat = "44100:32:2";
         send_to_muted = true;
 
         source = [
-          "pipe:///run/snapserver/mpd?name=mpd"
+          "pipe:///run/mpd/snapfifo?name=mpd&mode=read"
         ];
       };
     };
   };
 
+  # mpd creates the fifo file
+  systemd.services.snapserver.wants = [ "mpd.service" ];
+  systemd.services.snapserver.after = [ "mpd.service" ];
+
   services.mpd = {
     enable = true;
     dataDir = "/var/lib/mpd";
+    openFirewall = false;
 
     settings = {
       bind_to_address = "any";
@@ -677,9 +683,10 @@
         {
           type = "fifo";
           name = "Snapcast";
-          path = "/run/snapserver/mpd";
+          path = "/run/mpd/snapfifo";
           format = "44100:32:2";
           mixer_type = "software";
+          always_on = true;
         }
       ];
     };
