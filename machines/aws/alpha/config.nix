@@ -265,7 +265,7 @@
         $TTL 86400
 
         edwardh.dev. IN SOA ns.edwardh.dev. admin.edwardh.dev. (
-          2026102901 	; Serial, MUST be updated every change
+          2026121101 	; Serial, MUST be updated every change
           1800        ; Refresh period
           900         ; Retry period
           604800      ; Expire time
@@ -290,6 +290,8 @@
         bravo.seed            600   IN A      18.135.222.143
         charlie.seed          600   IN A      18.135.222.143
         radicle               600   IN A      18.135.222.143
+        immich                600   IN A      18.135.222.143
+        jellyfin              600   IN A      18.135.222.143
         mail                  600   IN A      18.135.222.143
 
         alpha.seed._radicle-node._tcp    600  IN  SRV  32767 32767 8775 alpha.seed.edwardh.dev.
@@ -510,6 +512,19 @@
             gzip on;
             gzip_types text/html text/css;
             add_header Alt-Svc 'h3=":443"; ma=86400';
+          '';
+        };
+        "immich.edwardh.dev" = proxyVHost true "http://172.27.30.51:2283" // {
+          locations."/".extraConfig = ''
+            client_max_body_size 50000M;
+            proxy_request_buffering off;
+            client_body_buffer_size 1024k;
+          '';
+        };
+        "jellyfin.edwardh.dev" = proxyVHost true "http://172.27.30.51:8096" // {
+          locations."/".extraConfig = ''
+            client_max_body_size 20M;
+            proxy_request_buffering off;
           '';
         };
       };

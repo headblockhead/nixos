@@ -1,6 +1,5 @@
 { config, ... }:
 {
-
   environment.persistence."/persist".directories = [
     {
       directory = config.services.jellyfin.dataDir;
