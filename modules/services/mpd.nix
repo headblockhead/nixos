@@ -32,7 +32,7 @@
           type = "fifo";
           name = "Snapcast";
           path = "/run/mpd/snapfifo";
-          format = "44100:16:2";
+          format = "48000:32:2";
           mixer_type = "software";
           always_on = true;
         }

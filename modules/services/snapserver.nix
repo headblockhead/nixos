@@ -24,7 +24,7 @@
         buffer = 300; # Size of buffer on clients for playback (milliseconds).
         stream_buffer = 10; # Size of buffer on server for source input (milliseconds).
         codec = "flac";
-        sampleformat = "44100:16:2";
+        sampleformat = "48000:32:2";
         send_to_muted = true;
         source = [ ]; # Sources are added by other modules, for example services.mpd.
       };
