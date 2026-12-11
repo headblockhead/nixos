@@ -1,6 +1,5 @@
 { grafanaAlias, config, ... }:
 {
-
   environment.persistence."/persist".directories = [
     {
       directory = config.services.grafana.dataDir;

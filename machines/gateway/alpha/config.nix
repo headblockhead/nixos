@@ -210,8 +210,6 @@
 
           allowedTCPPorts = [
             26 # SSH
-
-            6600 # mpd
           ];
           allowedUDPPorts = [
             5353 # mDNS
@@ -235,17 +233,10 @@
         briot = {
           allowedTCPPorts = [
             53 # DNS
-            5060 # asterisk
-            8072 # avaya-setup
-
-            6600 # mpd
-            1704 # snapserver streaming
-            1705 # snapserver control
           ];
           allowedUDPPorts = [
             53 # DNS
             67 # DHCP
-            5060 # asterisk
             5353 # mDNS
           ];
         };
@@ -396,14 +387,6 @@
           persist = true;
           type = "memfile";
         };
-        option-def = [
-          {
-            name = "avaya";
-            code = 242;
-            space = "dhcp4";
-            type = "string";
-          }
-        ];
         subnet4 = [
           {
             id = 1;
@@ -529,18 +512,6 @@
                 hw-address = "24:78:23:01:57:b1";
                 ip-address = "172.27.20.22";
               }
-              {
-                hostname = "edward-bedroom-phone";
-                hw-address = "00:1b:4f:58:7f:cb";
-                ip-address = "172.27.20.24";
-                option-data = [
-                  {
-                    name = "avaya";
-                    # Commas must be escaped by a double backslash ('\\') in kea.
-                    data = "SIG=2\\,HTTPSRVR=avaya-setup.lan\\,HTTPPORT=8072";
-                  }
-                ];
-              }
             ];
           }
           {
@@ -631,65 +602,4 @@
       };
     };
   };
-
-  services.snapserver = {
-    enable = true;
-    openFirewall = false;
-
-    settings = {
-      http = {
-        enabled = true;
-        bind_to_address = "0.0.0.0";
-        port = 1780;
-      };
-      tcp-streaming = {
-        enabled = true;
-        bind_to_address = "0.0.0.0";
-        port = 1704;
-      };
-      tcp-control = {
-        enabled = true;
-        bind_to_address = "0.0.0.0";
-        port = 1705;
-      };
-      stream = {
-        buffer = 300; # ms of buffering on clients before playback
-        stream_buffer = 10; # ms of buffering for reading from streams
-        codec = "flac";
-        sampleformat = "44100:32:2";
-        send_to_muted = true;
-
-        source = [
-          "pipe:///run/mpd/snapfifo?name=mpd&mode=read"
-        ];
-      };
-    };
-  };
-
-  # mpd creates the fifo file
-  systemd.services.snapserver.wants = [ "mpd.service" ];
-  systemd.services.snapserver.after = [ "mpd.service" ];
-
-  services.mpd = {
-    enable = true;
-    dataDir = "/var/lib/mpd";
-    openFirewall = false;
-
-    settings = {
-      bind_to_address = "any";
-      port = 6600;
-
-      audio_output = [
-        {
-          type = "fifo";
-          name = "Snapcast";
-          path = "/run/mpd/snapfifo";
-          format = "44100:32:2";
-          mixer_type = "software";
-          always_on = true;
-        }
-      ];
-    };
-  };
-
 }

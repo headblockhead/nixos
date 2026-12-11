@@ -1,12 +1,17 @@
 { config, ... }: {
   networking.firewall.allowedTCPPorts = [
-    config.services.radicle.node.listenPort # Radicle p2p
-    config.services.radicle.httpd.listenPort # Radicle JSON API
+    config.services.radicle.node.listenPort
+    config.services.radicle.httpd.listenPort
 
-    config.services.prometheus.port # Prometheus
-    config.services.prometheus.exporters.node.port # Node Exporter
-    config.services.grafana.settings.server.http_port # Grafana
+    config.services.prometheus.port
+    config.services.prometheus.exporters.node.port
+    config.services.grafana.settings.server.http_port
 
-    3000 # PDS
+    config.services.tranquil-pds.settings.server.port
+    config.services.immich.port
+    8096 # Jellyfin
+  ];
+  networking.firewall.allowedUDPPorts = [
+    7359 # Jellyfin
   ];
 }

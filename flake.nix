@@ -106,6 +106,18 @@
             unifi = prev.callPackage ./custom-packages/unifi/default.nix { };
           }
         );
+        fix = (
+          final: prev: {
+            # For Immich, see nixos/nixpkgs#599382
+            pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+              (finalPython: prevPython: {
+                pillow-jxl-plugin = prevPython.pillow-jxl-plugin.overridePythonAttrs {
+                  doCheck = false;
+                };
+              })
+            ];
+          }
+        );
       };
 
       nixosModules = findFiles (f: f) ./modules;

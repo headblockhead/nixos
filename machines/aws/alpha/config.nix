@@ -28,7 +28,7 @@
 
       53 # DNS
 
-      51820 # WireGuard
+      config.networking.wireguard.interfaces.wg.listenPort
     ];
   };
 
@@ -113,11 +113,6 @@
     internalInterfaces = [ "wg" ];
     forwardPorts = [
       {
-        destination = "172.27.30.51:22";
-        proto = "tcp";
-        sourcePort = 22;
-      }
-      {
         destination = "172.27.30.51:8775";
         proto = "tcp";
         sourcePort = 8775;
@@ -134,7 +129,6 @@
       }
     ];
     extraCommands = ''
-      iptables -t nat -A POSTROUTING -d 172.27.30.51 -p tcp --dport 22 -j MASQUERADE
       iptables -t nat -A POSTROUTING -d 172.27.30.51 -p tcp --dport 8775 -j MASQUERADE
       iptables -t nat -A POSTROUTING -d 172.27.30.52 -p tcp --dport 8776 -j MASQUERADE
       iptables -t nat -A POSTROUTING -d 172.27.30.53 -p tcp --dport 8777 -j MASQUERADE

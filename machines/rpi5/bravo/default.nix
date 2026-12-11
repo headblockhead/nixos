@@ -48,10 +48,12 @@ inputs.nixpkgs.lib.nixosSystem {
     programs.zsh
     services.grafana
     services.journald
+    services.mpd
     services.openssh
-    services.prometheus.prometheus
     services.prometheus.exporters.node
+    services.prometheus.prometheus
     services.radicle
+    services.snapserver
     users.users
   ];
 }
