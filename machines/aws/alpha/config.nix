@@ -514,14 +514,14 @@
             add_header Alt-Svc 'h3=":443"; ma=86400';
           '';
         };
-        "immich.edwardh.dev" = proxyVHost true "http://172.27.30.51:2283" // {
+        "immich.edwardh.dev" = lib.recursiveUpdate (proxyVHost true "http://172.27.30.51:2283") {
           locations."/".extraConfig = ''
             client_max_body_size 50000M;
             proxy_request_buffering off;
             client_body_buffer_size 1024k;
           '';
         };
-        "jellyfin.edwardh.dev" = proxyVHost true "http://172.27.30.51:8096" // {
+        "jellyfin.edwardh.dev" = lib.recursiveUpdate (proxyVHost true "http://172.27.30.51:8096") {
           locations."/".extraConfig = ''
             client_max_body_size 20M;
             proxy_request_buffering off;
