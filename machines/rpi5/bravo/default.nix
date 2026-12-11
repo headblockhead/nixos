@@ -12,7 +12,11 @@ inputs.nixpkgs.lib.nixosSystem {
     inherit inputs hostName reverseDomainName;
     nixos-raspberrypi = inputs.nixos-raspberrypi;
     accounts = inputs.nixpkgs.lib.filterAttrs (
-      username: account: builtins.elem username [ "headb" ]
+      username: account:
+      builtins.elem username [
+        "headb"
+        "adrian"
+      ]
     ) accounts;
     radicleAlias = "bravo.seed.edwardh.dev";
     radiclePublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP0xLWlmCVFGuuvKEWaBa55nIIpfvsyUKePXMlACN6+H";

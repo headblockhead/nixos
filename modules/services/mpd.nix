@@ -1,4 +1,4 @@
-{ config, ... }: {
+{ config, accounts, ... }: {
   environment.persistence."/persist".directories = [
     {
       directory = config.services.mpd.dataDir;
@@ -7,6 +7,11 @@
       mode = "750";
     }
   ];
+
+  # Grant all accounts access to the mpd folder.
+  users.users = builtins.mapAttrs (n: v: {
+    extraGroups = [ config.users.users.mpd.group ];
+  }) accounts;
 
   services.snapserver.settings.stream.source = [
     "pipe:///run/mpd/snapfifo?name=mpd&mode=read"
