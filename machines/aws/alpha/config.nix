@@ -32,11 +32,6 @@
     ];
   };
 
-  environment.etc."fail2ban/filter.d/nginx-scraping.conf".text = ''
-    [Definition]
-    failregex = ^.*?<HOST> - \S+ \[[^\]]+\] "(?:GET|POST|HEAD) [^"]*" (?:403|404) 
-    ignoreregex =
-  '';
   services.fail2ban = {
     enable = true;
     bantime = "8h";
@@ -61,16 +56,6 @@
       };
       nginx-bot.settings = {
         enabled = true;
-      };
-      nginx-scraping.settings = {
-        enabled = true;
-        filter = "nginx-scraping";
-        backend = "systemd";
-        journalmatch = "_SYSTEMD_UNIT=nginx.service";
-        port = "http,https";
-        maxretry = 30;
-        findtime = 60;
-        bantime = 3600;
       };
     };
   };
