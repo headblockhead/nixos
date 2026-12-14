@@ -1,6 +1,7 @@
 { config, ... }:
 {
   environment.persistence."/persist".directories = [
+    config.services.postgresql.dataDir
     {
       directory = config.services.immich.mediaLocation;
       user = config.users.users.immich.name;
