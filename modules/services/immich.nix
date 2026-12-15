@@ -1,7 +1,10 @@
-{ config, ... }:
+{ config, inputs, ... }:
 {
+  imports = [
+    "${inputs.self.outPath}/modules/services/postgresql.nix"
+  ];
+
   environment.persistence."/persist".directories = [
-    config.services.postgresql.dataDir
     {
       directory = config.services.immich.mediaLocation;
       user = config.users.users.immich.name;

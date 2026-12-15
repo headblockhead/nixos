@@ -7,17 +7,17 @@
 {
   imports = [
     inputs.agenix.nixosModules.age
+    "${inputs.self.outPath}/modules/services/postgresql.nix"
   ];
 
   age.secrets.tranquil.file = "${inputs.self.outPath}/secrets/${reverseDomainName}.tranquil.age";
 
   environment.persistence."/persist".directories = [
-    config.services.postgresql.dataDir
     {
       directory = config.services.tranquil-pds.dataDir;
       user = config.users.users.tranquil-pds.name;
       group = config.users.users.tranquil-pds.group;
-      mode = "755";
+      mode = "750";
     }
   ];
 

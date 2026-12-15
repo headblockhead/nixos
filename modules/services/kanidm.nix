@@ -16,7 +16,7 @@
       directory = config.services.kanidm.server.settings.db_path;
       user = config.users.users.kanidm.name;
       group = config.users.users.kanidm.group;
-      mode = "755";
+      mode = "750";
     }
   ];
 
