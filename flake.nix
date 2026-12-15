@@ -5,15 +5,19 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-2605.url = "github:NixOS/nixpkgs/nixos-26.05";
 
-    nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi";
+    nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/develop";
     nixos-raspberrypi.inputs.nixpkgs.follows = "nixpkgs";
-
-    disko.url = "github:nix-community/disko";
-    agenix.url = "github:ryantm/agenix";
-    nixos-mailserver.url = "git+https://gitlab.com/simple-nixos-mailserver/nixos-mailserver.git?ref=main";
-    impermanence.url = "github:nix-community/impermanence";
+    disko.url = "github:nix-community/disko/master";
+    disko.inputs.nixpkgs.follows = "nixpkgs";
+    agenix.url = "github:ryantm/agenix/main";
+    agenix.inputs.nixpkgs.follows = "nixpkgs";
+    nixos-mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.11";
+    nixos-mailserver.inputs.nixpkgs.follows = "nixpkgs";
+    impermanence.url = "github:nix-community/impermanence/master";
+    impermanence.inputs.nixpkgs.follows = "nixpkgs";
 
     edwardh-dev.url = "git+https://seed.edwardh.dev/rad:zudXi8ABTLpwYLAce7NR8KntbcZU";
+    edwardh-dev.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =

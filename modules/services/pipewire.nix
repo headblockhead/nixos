@@ -1,9 +1,12 @@
+{ pkgs, ... }:
 {
+  environment.systemPackages = [
+    pkgs.pipewire.jack
+  ];
   services.pipewire = {
     enable = true;
     alsa.enable = true;
     pulse.enable = true;
-    jack.enable = true;
     extraConfig.pipewire."90-clock-rates" = {
       "context.properties" = {
         "default.clock.rate" = 48000;
