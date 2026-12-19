@@ -7,14 +7,6 @@
 {
   imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
-  swapDevices = [
-    {
-      device = "/var/lib/swap";
-      size = 4 * 1024;
-      options = [ "discard" ];
-    }
-  ];
-
   boot.initrd.availableKernelModules = [
     "ahci"
     "ehci_pci"

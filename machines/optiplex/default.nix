@@ -29,7 +29,6 @@ inputs.nixpkgs.lib.nixosSystem {
     conf.passwordless
     conf.utility
     disko.optiplex
-    fileSystems
     hardware.enableRedistributableFirmware
     nix.gc
     nix.registry
