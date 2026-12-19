@@ -253,11 +253,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797284254,
-        "narHash": "sha256-lo/SuPAZv1zgGFZZTJNs5Kq1vcx/NIl75ITmesjDSGk=",
+        "lastModified": 1797644039,
+        "narHash": "sha256-32d+ZcOpfE+6+shGTTLOo6lf35AW7lxBToMZGYeBvt0=",
         "owner": "nvmd",
         "repo": "nixos-raspberrypi",
-        "rev": "1557a96ef107df7bf3ebd088eaeb32f8ca1430e6",
+        "rev": "3609500321209002595a20928ab447423c87e4b8",
         "type": "github"
       },
       "original": {
@@ -285,11 +285,11 @@
     },
     "nixpkgs-2605": {
       "locked": {
-        "lastModified": 1797455030,
-        "narHash": "sha256-Hfj9Ae0p9fi2b+O5NY3ohlPrzF4oZhR4WtuWeVP8AvY=",
+        "lastModified": 1797616968,
+        "narHash": "sha256-pv6XUMHcBT2kuCpkmNAsArwMfWVDijc7woXOC/LqjFI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "5d67bbb77f884d1241d78cc7037efa20762c5294",
+        "rev": "048a61b1bf7f1d58f3103da0f7f4b2da8e5c261c",
         "type": "github"
       },
       "original": {
