@@ -2,7 +2,13 @@
 let
   armUid = 1001;
   armGid = 1001;
-  base = "/persist/arm";
+  base = "/var/lib/arm";
+  armDir = name: {
+    directory = "${base}/${name}";
+    user = config.users.users.arm.name;
+    group = config.users.users.arm.group;
+    mode = "750";
+  };
 in
 {
   users.groups.arm.gid = armGid;
@@ -13,13 +19,18 @@ in
     home = "${base}/home";
   };
 
-  systemd.tmpfiles.rules = [
-    "d ${base}         0755 arm arm -"
-    "d ${base}/home    0755 arm arm -"
-    "d ${base}/music   0755 arm arm -"
-    "d ${base}/logs    0755 arm arm -"
-    "d ${base}/media   0755 arm arm -"
-    "d ${base}/config  0755 arm arm -"
+  environment.persistence."/persist".directories = [
+    {
+      directory = base;
+      user = config.users.users.arm.name;
+      group = config.users.users.arm.group;
+      mode = "750";
+    }
+    (armDir "home")
+    (armDir "music")
+    (armDir "logs")
+    (armDir "media")
+    (armDir "config")
   ];
 
   virtualisation.docker.enable = true;
