@@ -39,6 +39,7 @@ in
       TZ = "Europe/London";
     };
     volumes = [
+      "/dev:/dev"
       "/var/lib/arm/home:/home/arm"
       "/var/lib/arm/music:/home/arm/music"
       "/var/lib/arm/logs:/home/arm/logs"
@@ -46,11 +47,8 @@ in
       "/var/lib/arm/config:/etc/arm/config"
     ];
     extraOptions = [
-      "--privileged"
-      "--device=/dev/sr0:/dev/sr0"
-      "--device=/dev/sr1:/dev/sr1"
-      "--device=/dev/sg1:/dev/sg1"
-      "--device=/dev/sg2:/dev/sg2"
+      "--device-cgroup-rule=b 11:* rwm"
+      "--device-cgroup-rule=c 21:* rwm"
     ];
   };
 }
