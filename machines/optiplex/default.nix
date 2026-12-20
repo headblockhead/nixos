@@ -26,6 +26,7 @@ inputs.nixpkgs.lib.nixosSystem {
 
     boot.loader.systemd-boot
     conf.en-gb
+    conf.impermanence
     conf.passwordless
     conf.utility
     disko.optiplex
@@ -38,5 +39,6 @@ inputs.nixpkgs.lib.nixosSystem {
     services.journald
     services.openssh
     users.users
+    virtualisation.docker
   ];
 }
