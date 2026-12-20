@@ -1,31 +1,23 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 let
-  armUid = 1001;
-  armGid = 1001;
-  base = "/var/lib/arm";
   armDir = name: {
-    directory = "${base}/${name}";
+    directory = "/var/lib/arm/${name}";
     user = config.users.users.arm.name;
     group = config.users.users.arm.group;
     mode = "750";
   };
 in
 {
-  users.groups.arm.gid = armGid;
+  users.groups.arm.gid = 1001;
   users.users.arm = {
-    uid = armUid;
+    uid = 1001;
     group = "arm";
     isSystemUser = true;
-    home = "${base}/home";
+    home = "/var/lib/arm/home";
   };
 
   environment.persistence."/persist".directories = [
-    {
-      directory = base;
-      user = config.users.users.arm.name;
-      group = config.users.users.arm.group;
-      mode = "750";
-    }
+    (armDir "")
     (armDir "home")
     (armDir "music")
     (armDir "logs")
@@ -40,21 +32,21 @@ in
     image = "automaticrippingmachine/automatic-ripping-machine:latest";
     ports = [ "8080:8080" ];
     environment = {
-      ARM_UID = toString armUid;
-      ARM_GID = toString armGid;
+      ARM_UID = "1001";
+      ARM_GID = "1001";
       TZ = "Europe/London";
     };
     volumes = [
-      "${base}/home:/home/arm"
-      "${base}/music:/home/arm/music"
-      "${base}/logs:/home/arm/logs"
-      "${base}/media:/home/arm/media"
-      "${base}/config:/etc/arm/config"
+      "/var/lib/arm/home:/home/arm"
+      "/var/lib/arm/music:/home/arm/music"
+      "/var/lib/arm/logs:/home/arm/logs"
+      "/var/lib/arm/media:/home/arm/media"
+      "/var/lib/arm/config:/etc/arm/config"
     ];
     extraOptions = [
       "--privileged"
       "--device=/dev/sr0:/dev/sr0"
-      "--device=/dev/sg0:/dev/sg0"
+      "--device=/dev/sr1:/dev/sr1"
     ];
   };
 }
