@@ -21,7 +21,7 @@
         port = 1705;
       };
       stream = {
-        buffer = 300; # Size of buffer on clients for playback (milliseconds).
+        buffer = 2000; # Size of buffer on clients for playback (milliseconds).
         stream_buffer = 10; # Size of buffer on server for source input (milliseconds).
         codec = "flac";
         sampleformat = "48000:32:2";
