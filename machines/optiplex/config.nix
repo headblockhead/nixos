@@ -16,6 +16,8 @@ in
     home = "/var/lib/arm/home";
   };
 
+  boot.kernelModules = [ "sg" ];
+
   environment.persistence."/persist".directories = [
     (armDir "")
     (armDir "home")
@@ -47,6 +49,8 @@ in
       "--privileged"
       "--device=/dev/sr0:/dev/sr0"
       "--device=/dev/sr1:/dev/sr1"
+      "--device=/dev/sg1:/dev/sg1"
+      "--device=/dev/sg2:/dev/sg2"
     ];
   };
 }
