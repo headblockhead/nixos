@@ -13,7 +13,7 @@
         partitions = {
           boot = {
             label = "boot";
-            type = "0700";
+            type = "EF00";
             size = "2048M";
             content = {
               type = "filesystem";
