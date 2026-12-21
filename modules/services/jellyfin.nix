@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, accounts, ... }:
 {
   environment.persistence."/persist".directories = [
     {
@@ -7,6 +7,15 @@
       group = config.users.users.jellyfin.group;
       mode = "750";
     }
+  ];
+
+  # Grant all accounts access to the jellyfin folder.
+  users.users = builtins.mapAttrs (n: v: {
+    extraGroups = [ config.users.users.jellyfin.group ];
+  }) accounts;
+
+  systemd.tmpfiles.rules = [
+    "d ${config.services.jellyfin.dataDir}/media 750 jellyfin jellyfin -"
   ];
 
   services.jellyfin = {
