@@ -1,12 +1,17 @@
 { config, accounts, ... }:
+let
+  jellyfinDir = directory: {
+    inherit directory;
+    user = config.users.users.jellyfin.name;
+    group = config.users.users.jellyfin.group;
+    mode = "750";
+  };
+in
 {
   environment.persistence."/persist".directories = [
-    {
-      directory = config.services.jellyfin.dataDir;
-      user = config.users.users.jellyfin.name;
-      group = config.users.users.jellyfin.group;
-      mode = "750";
-    }
+    (jellyfinDir config.services.jellyfin.dataDir)
+    # Cache must be made persistent to avoid filling the root tmpfs.
+    (jellyfinDir config.services.jellyfin.cacheDir)
   ];
 
   # Grant all accounts access to the jellyfin folder.
@@ -20,9 +25,5 @@
 
   services.jellyfin = {
     enable = true;
-    hardwareAcceleration = {
-      enable = true;
-      device = "/dev/dri/renderD128";
-    };
   };
 }
