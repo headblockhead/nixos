@@ -62,7 +62,6 @@ inputs.nixpkgs.lib.nixosSystem {
     nix.optimise
     nix.registry
     nix.settings
-    programs.alvr
     programs.fzf
     programs.git
     programs.gnupg

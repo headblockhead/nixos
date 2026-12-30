@@ -1,3 +1,0 @@
-{
-  programs.alvr.enable = true;
-}
