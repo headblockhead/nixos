@@ -269,7 +269,7 @@
         iifname brsrv oifname briot accept comment "from srv to iot"
 
         iifname wg oifname brsrv accept comment "from wg to srv"
-        oifname brsrv ct state established,related accept comment "returning to wg"
+        oifname wg ct state established,related accept comment "returning to wg"
       '';
     };
   };
