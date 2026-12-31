@@ -56,7 +56,7 @@ in
         externalAddresses = [ "${radicleAlias}:${builtins.toString radicleNodePort}" ];
         seedingPolicy.default = "block";
         limits = {
-          connection.inbound = 128;
+          connection.inbound = 16; # bandwith is expensive...
           fetchTimeout = 3;
         };
         reserved = [
@@ -83,8 +83,8 @@ in
     before = [ "sysinit-reactivation.target" ];
     serviceConfig = {
       Type = "oneshot";
-      ExecStartPre = "${lib.getExe' pkgs.coreutils "sleep"} 1.5";
-      ExecStart = "${lib.getExe config.services.radicle.package} seed ${builtins.concatStringsSep " " radiclePrefixedRepoIDs}";
+      ExecStartPre = "${lib.getExe' pkgs.coreutils "sleep"} 0.5";
+      ExecStart = "${lib.getExe config.services.radicle.package} seed --no-fetch --scope followed ${builtins.concatStringsSep " " radiclePrefixedRepoIDs}";
       User = config.systemd.services.radicle-node.serviceConfig.User;
       Group = config.systemd.services.radicle-node.serviceConfig.Group;
       Environment = lib.toShellVars {
