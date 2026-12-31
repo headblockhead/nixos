@@ -56,7 +56,7 @@ in
         externalAddresses = [ "${radicleAlias}:${builtins.toString radicleNodePort}" ];
         seedingPolicy.default = "block";
         limits = {
-          connection.inbound = 2048;
+          connection.inbound = 128;
           fetchTimeout = 3;
         };
         reserved = [
