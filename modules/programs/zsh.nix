@@ -15,6 +15,7 @@
   programs.zsh = {
     enable = true;
     histSize = 10000;
+    histFile = ".local/state/zsh/history";
     autosuggestions.enable = true;
     syntaxHighlighting.enable = true;
     ohMyZsh = {
@@ -33,7 +34,7 @@
 
   environment = lib.optionalAttrs (options.environment ? persistence) {
     persistence."/persist".users = builtins.mapAttrs (n: v: {
-      files = [ ".zsh_history" ];
+      directories = [ ".local/state/zsh" ];
     }) accounts;
   };
 }
