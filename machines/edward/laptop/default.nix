@@ -28,7 +28,7 @@ inputs.nixpkgs.lib.nixosSystem {
           "copilot.vim"
         ];
         config.permittedInsecurePackages = [
-          "radicle-node-1.10.3"
+          "radicle-node-1.12.0"
         ];
       };
     }

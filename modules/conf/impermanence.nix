@@ -1,4 +1,4 @@
-{ inputs, accounts, ... }:
+{ inputs, ... }:
 {
   imports = [
     inputs.agenix.nixosModules.age
@@ -21,7 +21,5 @@
       "/etc/ssh/ssh_host_rsa_key.pub"
       "/etc/ssh/ssh_host_rsa_key"
     ];
-    users = builtins.mapAttrs (n: v: {
-    }) accounts;
   };
 }

@@ -29,7 +29,7 @@ inputs.nixpkgs.lib.nixosSystem {
       networking.hostName = hostName;
       nixpkgs = {
         config.permittedInsecurePackages = [
-          "radicle-node-1.10.3"
+          "radicle-node-1.12.0"
         ];
         overlays = builtins.attrValues overlays;
       };

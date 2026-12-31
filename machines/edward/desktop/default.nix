@@ -32,7 +32,7 @@ inputs.nixpkgs.lib.nixosSystem {
           "steam-unwrapped"
         ];
         config.permittedInsecurePackages = [
-          "radicle-node-1.10.3"
+          "radicle-node-1.12.0"
         ];
         config.rocmSupport = true;
       };

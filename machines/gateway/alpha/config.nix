@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   inputs,
   config,
   reverseDomainName,
@@ -169,6 +170,20 @@
     nftables = {
       enable = true;
       flushRuleset = true;
+      tables.wg-return = {
+        family = "ip";
+        content = ''
+          chain prerouting {
+            type filter hook prerouting priority mangle; policy accept;
+            iifname "wg" ct state new ct mark set 0x51
+            ct mark 0x51 meta mark set ct mark
+          }
+          chain forward {
+            type filter hook forward priority filter; policy accept;
+            ct mark 0x51 oifname "ethernet5" drop
+          }
+        '';
+      };
     };
     wireguard = {
       enable = true;
@@ -179,6 +194,7 @@
             "172.27.100.1/24"
             "fdae:a100:5f6a:100::1/64"
           ];
+          allowedIPsAsRoutes = false;
           peers = [
             {
               name = "edwardh-alpha";
@@ -186,11 +202,22 @@
               allowedIPs = [
                 "172.27.100.91/32"
                 "fdae:a100:5f6a:100::91/128"
+
+                "0.0.0.0/0"
               ];
               endpoint = "alpha.edwardh.dev:51820";
               persistentKeepalive = 5;
             }
           ];
+          postSetup = ''
+            ${lib.getExe' pkgs.iproute2 "ip"} route replace default dev wg table 100
+            ${lib.getExe' pkgs.iproute2 "ip"} rule add pref 1000 fwmark 0x51 lookup main suppress_prefixlength 0
+            ${lib.getExe' pkgs.iproute2 "ip"} rule add pref 1001 fwmark 0x51 lookup 100
+          '';
+          postShutdown = ''
+            ${lib.getExe' pkgs.iproute2 "ip"} rule del pref 1000 || true
+            ${lib.getExe' pkgs.iproute2 "ip"} rule del pref 1001 || true
+          '';
         };
       };
     };
@@ -263,13 +290,9 @@
       filterForward = true;
       extraForwardRules = ''
         iifname brlan accept comment "from lan"
-        oifname brlan ct state established,related accept comment "returning to lan"
-
         iifname briot oifname brsrv accept comment "from iot to srv"
         iifname brsrv oifname briot accept comment "from srv to iot"
-
         iifname wg oifname brsrv accept comment "from wg to srv"
-        oifname wg ct state established,related accept comment "returning to wg"
       '';
     };
   };

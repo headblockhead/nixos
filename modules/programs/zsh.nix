@@ -1,4 +1,10 @@
-{ accounts, pkgs, ... }:
+{
+  lib,
+  options,
+  accounts,
+  pkgs,
+  ...
+}:
 {
   systemd.tmpfiles.rules = builtins.attrValues (
     builtins.mapAttrs (n: v: "f /home/${n}/.zprofile") accounts
@@ -23,5 +29,11 @@
       c = "clear";
       ls = "ls --color=tty -A";
     };
+  };
+
+  environment = lib.optionalAttrs (options.environment ? persistence) {
+    persistence."/persist".users = builtins.mapAttrs (n: v: {
+      files = [ ".zsh_history" ];
+    }) accounts;
   };
 }

@@ -76,6 +76,14 @@
         nixpkgs.lib.mapAttrs (name: value: do { inherit name value; }) (
           flatten "" (findDirectories (p: p) path)
         );
+
+      radicle-node =
+        prev:
+        (prev.radicle-node.override ({
+          version = "1.12.0";
+          srcHash = "sha256-hImYypRo+H3b5yqyvXPjBbZarmafm/Qo8LxgbJvhcLc=";
+          cargoHash = "sha256-mxzNhildfyht1r2arIm8g3AhB/BLHFS2F6htaFGuH9E=";
+        }));
     in
     rec {
       overlays = {
@@ -97,7 +105,9 @@
             };
           in
           {
-            radicle-tui = previousPkgs.radicle-tui;
+            radicle-tui = previousPkgs.radicle-tui.override ({
+              radicle-node = radicle-node prev;
+            });
           }
         );
         replace = (
@@ -108,20 +118,10 @@
               withAvahi = true;
             };
             unifi = prev.callPackage ./custom-packages/unifi/default.nix { };
+            radicle-node = radicle-node prev;
           }
         );
-        fix = (
-          final: prev: {
-            # For Immich, see nixos/nixpkgs#599382
-            pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
-              (finalPython: prevPython: {
-                pillow-jxl-plugin = prevPython.pillow-jxl-plugin.overridePythonAttrs {
-                  doCheck = false;
-                };
-              })
-            ];
-          }
-        );
+        fix = (final: prev: { });
       };
 
       nixosModules = findFiles (f: f) ./modules;

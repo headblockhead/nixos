@@ -54,11 +54,20 @@ in
       node = {
         alias = radicleAlias;
         externalAddresses = [ "${radicleAlias}:${builtins.toString radicleNodePort}" ];
-        seedingPolicy = {
-          default = "block";
-          scope = "all";
+        seedingPolicy.default = "block";
+        limits = {
+          connection.inbound = 256;
+          fetchTimeout = 3;
         };
-        fetch.signedReferences.featureLevel.minimum = "parent";
+        reserved = [
+          "z6MkspkmSbLaPncabTmC9o4QkGqpXRUd3kFpyS1UXsWYVkbx" # edward-desktop
+          "z6Mkvd2pVJosZJD9hAPwtJGydGY5dzQ8qQcoaQU1dRb6Scab" # edward-laptop
+        ];
+        connect = [
+          "z6Mkfu4JUKbWmXmy9JzbwhuDd7hDscdJeMDW5fCqCC5oz8VK@alpha.seed.edwardh.dev:8775"
+          "z6MkwVcgj6s24Uzca2SrC7j5LP9RNgECGUk545SF4xcBvA22@bravo.seed.edwardh.dev:8776"
+          "z6MkgrJNVuaLcF8ur45YsqjvUby25MTWok8gnpc8Moma6V32@charlie.seed.edwardh.dev:8777"
+        ];
       };
     };
   };
