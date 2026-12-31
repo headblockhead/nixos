@@ -54,7 +54,10 @@ in
       node = {
         alias = radicleAlias;
         externalAddresses = [ "${radicleAlias}:${builtins.toString radicleNodePort}" ];
-        seedingPolicy.default = "block";
+        seedingPolicy = {
+          default = "block";
+          scope = "followed";
+        };
         limits = {
           connection.inbound = 16; # bandwith is expensive...
           fetchTimeout = 3;
