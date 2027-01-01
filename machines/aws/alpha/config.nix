@@ -28,7 +28,7 @@
 
       53 # DNS
 
-      config.networking.wireguard.interfaces.wg.listenPort
+      #config.networking.wireguard.interfaces.wg.listenPort
     ];
   };
 
@@ -70,7 +70,7 @@
   age.secrets.wg.file = "${inputs.self.outPath}/secrets/${reverseDomainName}.wg.age";
 
   networking.wireguard = {
-    enable = true;
+    enable = false;
     interfaces = {
       wg = {
         privateKeyFile = config.age.secrets.wg.path;
@@ -259,19 +259,19 @@
         edwardh.dev.          600   IN A      18.135.222.143
         calendar              600   IN A      18.135.222.143
         contacts              600   IN A      18.135.222.143
-        pds                   600   IN A      18.135.222.143
+        ;pds                   600   IN A      18.135.222.143
         git                   600   IN A      18.135.222.143
-        grafana               600   IN A      18.135.222.143
-        alpha.grafana         600   IN A      18.135.222.143
-        bravo.grafana         600   IN A      18.135.222.143
-        charlie.grafana       600   IN A      18.135.222.143
-        seed                  600   IN A      18.135.222.143
-        alpha.seed            600   IN A      18.135.222.143
-        bravo.seed            600   IN A      18.135.222.143
-        charlie.seed          600   IN A      18.135.222.143
+        ;grafana               600   IN A      18.135.222.143
+        ;alpha.grafana         600   IN A      18.135.222.143
+        ;bravo.grafana         600   IN A      18.135.222.143
+        ;charlie.grafana       600   IN A      18.135.222.143
+        ;seed                  600   IN A      18.135.222.143
+        ;alpha.seed            600   IN A      18.135.222.143
+        ;bravo.seed            600   IN A      18.135.222.143
+        ;charlie.seed          600   IN A      18.135.222.143
         radicle               600   IN A      18.135.222.143
-        immich                600   IN A      18.135.222.143
-        jellyfin              600   IN A      18.135.222.143
+        ;immich                600   IN A      18.135.222.143
+        ;jellyfin              600   IN A      18.135.222.143
         mail                  600   IN A      18.135.222.143
 
         alpha.seed._radicle-node._tcp    600  IN  SRV  32767 32767 8775 alpha.seed.edwardh.dev.

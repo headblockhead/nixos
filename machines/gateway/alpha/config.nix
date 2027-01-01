@@ -186,7 +186,7 @@
       };
     };
     wireguard = {
-      enable = true;
+      enable = false;
       interfaces = {
         wg = {
           privateKeyFile = config.age.secrets.wg.path;
