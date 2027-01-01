@@ -407,7 +407,7 @@
           http3 = true;
 
           locations."/" = {
-            root = inputs.edwardh-dev.packages.edwardh-dev;
+            root = inputs.edwardh-dev.packages.${pkgs.stdenv.hostPlatform.system}.edwardh-dev;
             extraConfig = ''
               gzip on;
               gzip_types text/html text/css;
