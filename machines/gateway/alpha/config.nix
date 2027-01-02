@@ -33,7 +33,7 @@
     inputs.agenix.nixosModules.age
   ];
 
-  age.secrets.wg.file = "${inputs.self.outPath}/secrets/${reverseDomainName}.wg.age";
+  #age.secrets.wg.file = "${inputs.self.outPath}/secrets/${reverseDomainName}.wg.age";
 
   networking = {
     vlans = {
@@ -170,57 +170,57 @@
     nftables = {
       enable = true;
       flushRuleset = true;
-      tables.wg-return = {
-        family = "ip";
-        content = ''
-          chain prerouting {
-            type filter hook prerouting priority mangle; policy accept;
-            iifname "wg" ct state new ct mark set 0x51
-            ct mark 0x51 meta mark set ct mark
-          }
-          chain forward {
-            type filter hook forward priority filter; policy accept;
-            ct mark 0x51 oifname "ethernet5" drop
-          }
-        '';
-      };
+      #      tables.wg-return = {
+      #family = "ip";
+      #content = ''
+      #chain prerouting {
+      #type filter hook prerouting priority mangle; policy accept;
+      #iifname "wg" ct state new ct mark set 0x51
+      #ct mark 0x51 meta mark set ct mark
+      #}
+      #chain forward {
+      #type filter hook forward priority filter; policy accept;
+      #ct mark 0x51 oifname "ethernet5" drop
+      #}
+      #'';
+      #};
     };
-    wireguard = {
-      enable = false;
-      interfaces = {
-        wg = {
-          privateKeyFile = config.age.secrets.wg.path;
-          ips = [
-            "172.27.100.1/24"
-            "fdae:a100:5f6a:100::1/64"
-          ];
-          allowedIPsAsRoutes = false;
-          peers = [
-            {
-              name = "edwardh-alpha";
-              publicKey = "JOxqaV5gQHbL+op9Amag/H5QjZ2Tvw6eJAdFL+VN5Es=";
-              allowedIPs = [
-                "172.27.100.91/32"
-                "fdae:a100:5f6a:100::91/128"
+    #    wireguard = {
+    #enable = true;
+    #interfaces = {
+    #wg = {
+    #privateKeyFile = config.age.secrets.wg.path;
+    #ips = [
+    #"172.27.100.1/24"
+    #"fdae:a100:5f6a:100::1/64"
+    #];
+    #allowedIPsAsRoutes = false;
+    #peers = [
+    #{
+    #name = "edwardh-alpha";
+    #publicKey = "JOxqaV5gQHbL+op9Amag/H5QjZ2Tvw6eJAdFL+VN5Es=";
+    #allowedIPs = [
+    #"172.27.100.91/32"
+    #"fdae:a100:5f6a:100::91/128"
 
-                "0.0.0.0/0"
-              ];
-              endpoint = "alpha.edwardh.dev:51820";
-              persistentKeepalive = 5;
-            }
-          ];
-          postSetup = ''
-            ${lib.getExe' pkgs.iproute2 "ip"} route replace default dev wg table 100
-            ${lib.getExe' pkgs.iproute2 "ip"} rule add pref 1000 fwmark 0x51 lookup main suppress_prefixlength 0
-            ${lib.getExe' pkgs.iproute2 "ip"} rule add pref 1001 fwmark 0x51 lookup 100
-          '';
-          postShutdown = ''
-            ${lib.getExe' pkgs.iproute2 "ip"} rule del pref 1000 || true
-            ${lib.getExe' pkgs.iproute2 "ip"} rule del pref 1001 || true
-          '';
-        };
-      };
-    };
+    #"0.0.0.0/0"
+    #];
+    #endpoint = "alpha.edwardh.dev:51820";
+    #persistentKeepalive = 5;
+    #}
+    #];
+    #postSetup = ''
+    #${lib.getExe' pkgs.iproute2 "ip"} route replace default dev wg table 100
+    #${lib.getExe' pkgs.iproute2 "ip"} rule add pref 1000 fwmark 0x51 lookup main suppress_prefixlength 0
+    #${lib.getExe' pkgs.iproute2 "ip"} rule add pref 1001 fwmark 0x51 lookup 100
+    #'';
+    #postShutdown = ''
+    #${lib.getExe' pkgs.iproute2 "ip"} rule del pref 1000 || true
+    #${lib.getExe' pkgs.iproute2 "ip"} rule del pref 1001 || true
+    #'';
+    #};
+    #};
+    #};
     firewall = {
       rejectPackets = true;
       logRefusedPackets = true;
@@ -242,10 +242,10 @@
             5353 # mDNS
           ];
         };
-        wg = {
-          allowedTCPPorts = [ ];
-          allowedUDPPorts = [ ];
-        };
+        #wg = {
+        #allowedTCPPorts = [ ];
+        #allowedUDPPorts = [ ];
+        #};
         brinf = {
           allowedTCPPorts = [
             53 # DNS
@@ -292,8 +292,8 @@
         iifname brlan accept comment "from lan"
         iifname briot oifname brsrv accept comment "from iot to srv"
         iifname brsrv oifname briot accept comment "from srv to iot"
-        iifname wg oifname brsrv accept comment "from wg to srv"
       '';
+      #iifname wg oifname brsrv accept comment "from wg to srv"
     };
   };
 
@@ -302,14 +302,14 @@
     wants = [ "network-online.target" ];
   };
 
-  systemd.services.wireguard-wg-peer-edwardh-alpha = {
-    after = [ "bind.service" ];
-    wants = [ "bind.service" ];
-    serviceConfig = {
-      Restart = "on-failure";
-      RestartSec = "5s";
-    };
-  };
+  #  systemd.services.wireguard-wg-peer-edwardh-alpha = {
+  #after = [ "bind.service" ];
+  #wants = [ "bind.service" ];
+  #serviceConfig = {
+  #Restart = "on-failure";
+  #RestartSec = "5s";
+  #};
+  #};
 
   services.radvd = {
     enable = true;

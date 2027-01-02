@@ -39,11 +39,17 @@
                 type = "btrfs";
                 subvolumes = {
                   "/nix" = {
-                    mountOptions = [ "compress=zstd" ];
+                    mountOptions = [
+                      "compress=zstd"
+                      "noatime"
+                    ];
                     mountpoint = "/nix";
                   };
                   "/persist" = {
-                    mountOptions = [ "compress=zstd" ];
+                    mountOptions = [
+                      "compress=zstd"
+                      "x-systemd.growfs"
+                    ];
                     mountpoint = "/persist";
                   };
                   "/var/lib/swap" = {

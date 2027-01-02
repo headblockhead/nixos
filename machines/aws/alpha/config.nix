@@ -67,53 +67,53 @@
     group = "radicale";
     mode = "400";
   };
-  age.secrets.wg.file = "${inputs.self.outPath}/secrets/${reverseDomainName}.wg.age";
+  #age.secrets.wg.file = "${inputs.self.outPath}/secrets/${reverseDomainName}.wg.age";
 
-  networking.wireguard = {
-    enable = false;
-    interfaces = {
-      wg = {
-        privateKeyFile = config.age.secrets.wg.path;
-        listenPort = 51820;
-        ips = [
-          "172.27.100.91/24"
-          "fdae:a100:5f6a:100::91/64"
-        ];
-        peers = [
-          {
-            name = "gateway-alpha";
-            publicKey = "r7b+VwJA6xi9KcyjzrVrF30Zx0PBU1+/5xozZ+BHLVA=";
-            allowedIPs = [
-              "172.27.0.0/16"
-              "fdae:a100:5f6a::/48"
-            ];
-          }
-        ];
-      };
-    };
-  };
-  networking.nat = {
-    enable = true;
-    externalInterface = "ens5";
-    internalInterfaces = [ "wg" ];
-    forwardPorts = [
-      {
-        destination = "172.27.30.51:8775";
-        proto = "tcp";
-        sourcePort = 8775;
-      }
-      {
-        destination = "172.27.30.52:8776";
-        proto = "tcp";
-        sourcePort = 8776;
-      }
-      {
-        destination = "172.27.30.53:8777";
-        proto = "tcp";
-        sourcePort = 8777;
-      }
-    ];
-  };
+  #  networking.wireguard = {
+  #enable = true;
+  #interfaces = {
+  #wg = {
+  #privateKeyFile = config.age.secrets.wg.path;
+  #listenPort = 51820;
+  #ips = [
+  #"172.27.100.91/24"
+  #"fdae:a100:5f6a:100::91/64"
+  #];
+  #peers = [
+  #{
+  #name = "gateway-alpha";
+  #publicKey = "r7b+VwJA6xi9KcyjzrVrF30Zx0PBU1+/5xozZ+BHLVA=";
+  #allowedIPs = [
+  #"172.27.0.0/16"
+  #"fdae:a100:5f6a::/48"
+  #];
+  #}
+  #];
+  #};
+  #};
+  #};
+  #  networking.nat = {
+  #enable = true;
+  #externalInterface = "ens5";
+  #internalInterfaces = [ "wg" ];
+  #forwardPorts = [
+  #{
+  #destination = "172.27.30.51:8775";
+  #proto = "tcp";
+  #sourcePort = 8775;
+  #}
+  #{
+  #destination = "172.27.30.52:8776";
+  #proto = "tcp";
+  #sourcePort = 8776;
+  #}
+  #{
+  #destination = "172.27.30.53:8777";
+  #proto = "tcp";
+  #sourcePort = 8777;
+  #}
+  #];
+  #};
 
   # Avoid trying to use our own non-recursive BIND service.
   networking.resolvconf.useLocalResolver = false;
